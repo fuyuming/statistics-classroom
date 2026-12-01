@@ -1,0 +1,55 @@
+study,source_sheet,source_cell,group,measure,value
+Zhang,Figure2i,C2,Control,change in mean attack duration (%),67.7553567713751
+Zhang,Figure2i,D2,Control,change in mean attack duration (%),54.6153846153846
+Zhang,Figure2i,E2,Control,change in mean attack duration (%),-32.4377252075826
+Zhang,Figure2i,F2,Control,change in mean attack duration (%),-23.3603374633767
+Zhang,Figure2i,G2,Control,change in mean attack duration (%),5.57334523609683
+Zhang,Figure2i,H2,Control,change in mean attack duration (%),25.1819505094614
+Zhang,Figure2i,I2,Control,change in mean attack duration (%),13.5265700483092
+Zhang,Figure2i,C3,D1,change in mean attack duration (%),-40.5564472980203
+Zhang,Figure2i,D3,D1,change in mean attack duration (%),-10.036609794847
+Zhang,Figure2i,E3,D1,change in mean attack duration (%),-3.37552742616036
+Zhang,Figure2i,F3,D1,change in mean attack duration (%),-17.6972281449893
+Zhang,Figure2i,G3,D1,change in mean attack duration (%),-27.5027746947836
+Zhang,Figure2i,H3,D1,change in mean attack duration (%),-20.2569916855631
+Zhang,Figure2i,I3,D1,change in mean attack duration (%),-24.8384253819036
+Zhang,Figure2i,J3,D1,change in mean attack duration (%),-19.9221203366411
+Zhang,Figure2i,K3,D1,change in mean attack duration (%),3.97727272727271
+Zhang,Figure2i,L3,D1,change in mean attack duration (%),-43.1578947368421
+Zhang,Figure2i,C4,D2,change in mean attack duration (%),28.8167938931298
+Zhang,Figure2i,D4,D2,change in mean attack duration (%),-7.69230769230773
+Zhang,Figure2i,E4,D2,change in mean attack duration (%),4.5772409408773
+Zhang,Figure2i,F4,D2,change in mean attack duration (%),1.63783866523806
+Zhang,Figure2i,G4,D2,change in mean attack duration (%),-10.9888306935067
+Zhang,Figure2i,H4,D2,change in mean attack duration (%),-8.97407813070462
+Zhang,Figure2i,I4,D2,change in mean attack duration (%),42.962962962963
+Mohanty,Fig. 2G,C2,HADF,B2M-high CAV-low cells (%),35.9
+Mohanty,Fig. 2G,C3,HADF,B2M-high CAV-low cells (%),35.1
+Mohanty,Fig. 2G,C4,HADF,B2M-high CAV-low cells (%),35.2
+Mohanty,Fig. 2G,C6,HADF EFF + scramble,B2M-high CAV-low cells (%),84.1
+Mohanty,Fig. 2G,C7,HADF EFF + scramble,B2M-high CAV-low cells (%),84.4
+Mohanty,Fig. 2G,C8,HADF EFF + scramble,B2M-high CAV-low cells (%),83.9
+Mohanty,Fig. 2G,C10,HADF EFF + TET1/2/3 siRNA,B2M-high CAV-low cells (%),4
+Mohanty,Fig. 2G,C11,HADF EFF + TET1/2/3 siRNA,B2M-high CAV-low cells (%),4.2
+Mohanty,Fig. 2G,C12,HADF EFF + TET1/2/3 siRNA,B2M-high CAV-low cells (%),3.9
+Murao,Sheet1,R81,Sham,serum ALT (U/L),18
+Murao,Sheet1,S81,IEL-untreated PMNs,serum ALT (U/L),21
+Murao,Sheet1,T81,IEL-pretreated PMNs,serum ALT (U/L),117
+Murao,Sheet1,R82,Sham,serum ALT (U/L),9
+Murao,Sheet1,S82,IEL-untreated PMNs,serum ALT (U/L),19
+Murao,Sheet1,T82,IEL-pretreated PMNs,serum ALT (U/L),71
+Murao,Sheet1,R83,Sham,serum ALT (U/L),14
+Murao,Sheet1,S83,IEL-untreated PMNs,serum ALT (U/L),35
+Murao,Sheet1,T83,IEL-pretreated PMNs,serum ALT (U/L),53
+Murao,Sheet1,R84,Sham,serum ALT (U/L),16
+Murao,Sheet1,S84,IEL-untreated PMNs,serum ALT (U/L),19
+Murao,Sheet1,T84,IEL-pretreated PMNs,serum ALT (U/L),113
+Murao,Sheet1,R85,Sham,serum ALT (U/L),13
+Murao,Sheet1,S85,IEL-untreated PMNs,serum ALT (U/L),26
+Murao,Sheet1,T85,IEL-pretreated PMNs,serum ALT (U/L),56
+Murao,Sheet1,R86,Sham,serum ALT (U/L),9
+Murao,Sheet1,S86,IEL-untreated PMNs,serum ALT (U/L),14
+Murao,Sheet1,T86,IEL-pretreated PMNs,serum ALT (U/L),31
+Murao,Sheet1,R87,Sham,serum ALT (U/L),15
+Murao,Sheet1,S87,IEL-untreated PMNs,serum ALT (U/L),19
+Murao,Sheet1,T87,IEL-pretreated PMNs,serum ALT (U/L),53

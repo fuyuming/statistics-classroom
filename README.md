@@ -1,43 +1,67 @@
 # 明哥的微生物世界 · 统计课堂
 
-本年度医学统计学首课的 R 公开练习：**班级专业构成**与**大数定律的抛硬币模拟**。另附基础语法练习。下载后先完整解压，不要只下载单个脚本。
+按篇号找到你正在读的文章。点题目读正文，点“脚本目录”进入可运行的代码所在文件夹。数据和运行方法见同一行的“数据与说明”。同一篇有多种语言时，建议选一种跟着例题复算。
 
-[下载整个仓库 ZIP](https://github.com/fuyuming/statistics-classroom/archive/refs/heads/main.zip)
+## 第49篇配套练习
 
-## 第二篇：微生物数据的Python与MATLAB入门
+**各组样本量不等，Tukey–Kramer怎样比较均数？Tukey HSD与SNK的整族误报率有何不同？** 用四种支架的数据复算六对比较，再模拟哪些情况下会误报。
 
-新增 [lesson02_microbes](lesson02_microbes/)：人工构造的微生物OD600数据、Python和MATLAB中文注释脚本，以及R对照脚本、基础语法练习和实际结果图。
+[只下载第49篇练习（ZIP）](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article49_tukey_calibration/statistics-classroom-49.zip) · [第49篇脚本目录](stats_classroom/article49_tukey_calibration/code/) · [查看第49篇项目与运行说明](stats_classroom/article49_tukey_calibration/)
 
-请先进入该文件夹，再按其README运行。它与下方首课的专业汇总、抛硬币模拟是不同的教学案例。
+## 已发表文章与练习
 
-## 统计课堂（公众号文章配套代码）
+| 篇号 | 文章 | 脚本目录 | 数据与说明 |
+| --- | --- | --- | --- |
+| 01 | [从死亡记录到AI，统计学这几百年在忙什么？](https://mp.weixin.qq.com/s/MUFc6u-pouYnnDUhW9v5Yw) | [脚本目录](stats_classroom/article01_statistics_history/code/) | [项目说明](stats_classroom/article01_statistics_history/) |
+| 02 | [R 快速入门：配置 R 与 RStudio，跑通第一份数据](https://mp.weixin.qq.com/s/lFp44paco_tPUeeT2YeUyw) | [R](R/) | [示例数据](data/) |
+| 03 | [Python 与 MATLAB 快速入门：配好环境，跑通第一份数据](https://mp.weixin.qq.com/s/U9u2L8d8fuyjFAMSVmkUDg) | [脚本目录](lesson02_microbes/) | [项目说明](lesson02_microbes/) |
+| 04 | [标准差怎么比？右偏数据怎么描述？——聊聊变异系数与几何均数](https://mp.weixin.qq.com/s/7ZHGdDXssCk9Z6hGqT5rOA) | [R](stats_classroom/article04_cv_geometric_mean/R/) · [Python](stats_classroom/article04_cv_geometric_mean/Python/) · [MATLAB](stats_classroom/article04_cv_geometric_mean/MATLAB/) | [项目说明](stats_classroom/article04_cv_geometric_mean/) |
+| 05 | [等待越久，就越容易等到吗？从指数分布讲到威布尔分布](https://mp.weixin.qq.com/s/f3pZEGXboKaAE-4UPSp8wg) | [脚本目录](stats_classroom/article06_exponential_weibull/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/article06_exponential_weibull/) |
+| 06 | [正态、χ²、t、F，为什么统计学总绕不开这几个分布？](https://mp.weixin.qq.com/s/qhCKc6Nokax8YLesDE6KDA) | [脚本目录](stats_classroom/article07_normal_chisq_t_f/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/article07_normal_chisq_t_f/) |
+| 07 | [减去均值之后：为什么正态样本的均值与方差相互独立？](https://mp.weixin.qq.com/s/KuRH3VnO1RQpmIWfYCVutA) | [脚本目录](stats_classroom/article08_mean_variance_independence/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/article08_mean_variance_independence/) |
+| 08 | [期望、方差、协方差：统计公式是怎样一步步推出来的？](https://mp.weixin.qq.com/s/QkG1VROHLoOtyDgxEonrDw) | [脚本目录](stats_classroom/article08_expectation/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/article08_expectation/) |
+| 09 | [置信区间怎么算出来？从抽样分布走到五个具体例题](https://mp.weixin.qq.com/s/vIxZokVK5z4aZEj-QlkH6g) | [脚本目录](stats_classroom/article09_confidence_intervals/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/article09_confidence_intervals/) |
+| 10 | [真实有差异，为什么还检不出来？从鱼苗例子说清统计功效与样本量](https://mp.weixin.qq.com/s/3I6Ei7qgCtH61mVMDH2g9Q) | [脚本目录](stats_classroom/power_sample_size/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/power_sample_size/) |
+| 11 | [P＝0.06，该怎样解释？把P值、效应量和置信区间放在一起看](https://mp.weixin.qq.com/s/ZwcUQoyq5vk4dw5Nhv74Gw) | [脚本目录](stats_classroom/article11_p_effect_ci/code/) | [项目说明](stats_classroom/article11_p_effect_ci/) |
+| 12 | [Bootstrap与置换检验：反复抽样，究竟在模拟什么？](https://mp.weixin.qq.com/s/1nNR1qagwiCCmsYLbylLxA) | [脚本目录](stats_classroom/bootstrap_permutation/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/bootstrap_permutation/) |
+| 13 | [t检验，原来也是回归：从均数比较到 y ~ group](https://mp.weixin.qq.com/s/prfW3gQe7kXAUhqaisG6yw) | [脚本目录](stats_classroom/t_tests_as_regression/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/t_tests_as_regression/) |
+| 14 | [小样本率的置信区间从哪里来？从6/13一步步找到上下限](https://mp.weixin.qq.com/s/RE66xquSoQAtDH3g1_7xjw) | [脚本目录](stats_classroom/small_sample_proportion_intervals/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/small_sample_proportion_intervals/) |
+| 15 | [Wilcoxon 与 Mann–Whitney：V、W、U 分别怎么算？](https://mp.weixin.qq.com/s/M2iEI-LukHM3xKlyFY1GMA) | [脚本目录](stats_classroom/article15_wilcoxon_mann_whitney/code/) | [项目说明](stats_classroom/article15_wilcoxon_mann_whitney/) |
+| 16 | [四格表的卡方检验：为什么自由度是1？](https://mp.weixin.qq.com/s/ZLu8MdeLFrye3bMc5mroDA) | [R](stats_classroom/article16_chisquare_df/R/) · [Python](stats_classroom/article16_chisquare_df/Python/) · [MATLAB](stats_classroom/article16_chisquare_df/MATLAB/) | [项目说明](stats_classroom/article16_chisquare_df/) |
+| 17 | [泊松分布拟合优度检验：432周的数据怎样算？](https://mp.weixin.qq.com/s/DBNa5b1itqEyHBG8GmkWyA) | [脚本目录](stats_classroom/article17_poisson_gof/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/article17_poisson_gof/) |
+| 18 | [McNemar为什么减1？精确检验与mid-P又差在哪？](https://mp.weixin.qq.com/s/pdhCl9mFrJONR23349ESKQ) | [脚本目录](stats_classroom/article18_mcnemar_midp/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/article18_mcnemar_midp/) |
+| 19 | [三个组怎样两两比较？Bonferroni与Holm为什么结论不同？](https://mp.weixin.qq.com/s/Ox3tXlD1XchvU6GSmtiuWg) | [脚本目录](stats_classroom/article19_multiple_comparisons/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/article19_multiple_comparisons/) |
+| 20 | [R怎样模拟卡方检验的P值？](https://mp.weixin.qq.com/s/U58fgYZ5BXBh1HWiLU2F9g) | [脚本目录](stats_classroom/article20_chisq_monte_carlo/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/article20_chisq_monte_carlo/) |
+| 21 | [Fisher精确检验：双侧P值为什么不能直接乘2？](https://mp.weixin.qq.com/s/HKPL2P8PG3v6H652hFwSkA) | [脚本目录](stats_classroom/article21_fisher_two_sided/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/article21_fisher_two_sided/) |
+| 22 | [Tukey检验为什么用q分布？多重比较校正在哪里？](https://mp.weixin.qq.com/s/VE3pGhSa0J2n_NQna0fhqA) | [脚本目录](stats_classroom/article22_tukey_q/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/article22_tukey_q/) |
+| 23 | [Kruskal–Wallis之后，Dunn检验到底在比较什么？](https://mp.weixin.qq.com/s/AdlgKC8VX-G0gSZIapxJuw) | [脚本目录](stats_classroom/article23_dunn_rank/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/article23_dunn_rank/) |
+| 24 | [同一批人测了4次，方差分析怎样保留配对关系？](https://mp.weixin.qq.com/s/bmUiA13aXtBLwvqkV5bf6w) | [脚本目录](stats_classroom/article24_repeated_anova/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/article24_repeated_anova/) |
+| 25 | [样本率为什么能用Z检验？从一个率走到两个独立率之差](https://mp.weixin.qq.com/s/yFWPQNnmvm_OKQO4ZgsEBA) | [脚本目录](stats_classroom/proportion_sampling_difference/%E9%85%8D%E5%A5%97%E9%A1%B9%E7%9B%AE/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/proportion_sampling_difference/) |
+| 26 | [非参数重抽样与蒙特卡洛：Bootstrap与Permutation在模拟什么？](https://mp.weixin.qq.com/s/f7fo2FN6OJKqEPwNLbNqdA) | [R](stats_classroom/article26_single_proportion_resampling/%E9%85%8D%E5%A5%97%E9%A1%B9%E7%9B%AE/R/) · [Python](stats_classroom/article26_single_proportion_resampling/%E9%85%8D%E5%A5%97%E9%A1%B9%E7%9B%AE/Python/) · [MATLAB](stats_classroom/article26_single_proportion_resampling/%E9%85%8D%E5%A5%97%E9%A1%B9%E7%9B%AE/MATLAB/) | [项目说明](stats_classroom/article26_single_proportion_resampling/) |
+| 27 | [配对样本率差怎样分布？从个人变化到多项分布](https://mp.weixin.qq.com/s/HWRYFiDUJDqSPlONx8qCnw) | [脚本目录](stats_classroom/paired_proportion_difference/%E9%85%8D%E5%A5%97%E9%A1%B9%E7%9B%AE/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/paired_proportion_difference/) |
+| 28 | [同一份配对资料，为什么会得到不同的率差置信区间？](https://mp.weixin.qq.com/s/PW70QHqDXeT_bHvkvJDQbw) | [脚本目录](stats_classroom/paired_proportion_exact_ci/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/paired_proportion_exact_ci/) |
+| 29 | [独立样本率之差：置信区间怎样算？](https://mp.weixin.qq.com/s/bDJiRyRskkiC_UbtZ1FEkw) | [脚本目录](stats_classroom/article29_independent_proportion_ci/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/article29_independent_proportion_ci/) |
+| 30 | [独立两率的效应大小：Cohen h为什么先作角变换？](https://mp.weixin.qq.com/s/HLJRiyPfm02OB9uOQqCgUg) | [R](stats_classroom/cohens_h_proportions/R/) · [Python](stats_classroom/cohens_h_proportions/Python/) · [MATLAB](stats_classroom/cohens_h_proportions/MATLAB/) | [项目说明](stats_classroom/cohens_h_proportions/) |
+| 31 | [超几何分布从哪里来？从不放回抽样到Fisher精确检验](https://mp.weixin.qq.com/s?__biz=MzkxODE4ODY2OA==&mid=2247484381&idx=1&sn=c2192c555df84a97ef526ff2beebd923) | [脚本目录](stats_classroom/article31_hypergeometric/%E9%85%8D%E5%A5%97%E9%A1%B9%E7%9B%AE/article31_hypergeometric/) | [项目说明](stats_classroom/article31_hypergeometric/) |
+| 32 | [RR、OR的标准误从哪里来？为什么在对数尺度构造区间？](https://mp.weixin.qq.com/s?__biz=MzkxODE4ODY2OA==&mid=2247484386&idx=1&sn=5d2501dbd9e8e814b25f9cc36d15a5e2) | [脚本目录](stats_classroom/rr_or_log_wald/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/rr_or_log_wald/) |
+| 33 | [独立与配对，究竟怎样区分？](https://mp.weixin.qq.com/s?__biz=MzkxODE4ODY2OA==&mid=2247484396&idx=1&sn=e79a13a1d2294f2f5e4e5fb73a888000) | [脚本目录](stats_classroom/article33_independent_paired/scripts/) | [项目说明](stats_classroom/article33_independent_paired/) |
+| 34 | [配对率差之外：两种检测的结果有多一致？](https://mp.weixin.qq.com/s?__biz=MzkxODE4ODY2OA==&mid=2247484402&idx=1&sn=741a9ec14c1f003097e58733dfcbc119) | [脚本目录](stats_classroom/article34_paired_kappa/scripts/) | [项目说明](stats_classroom/article34_paired_kappa/) |
+| 35 | [卡方检验之后，怎样把P值、关联效应量和置信区间一起报告？](https://mp.weixin.qq.com/s?__biz=MzkxODE4ODY2OA==&mid=2247484411&idx=1&sn=bae476cc01e8402397401c0b2ac30859) | [脚本目录](stats_classroom/article35_association_strength/scripts/) | [项目说明](stats_classroom/article35_association_strength/) |
+| 36 | [P值调整后就是q值吗？——从多重检验到假发现率](https://mp.weixin.qq.com/s?__biz=MzkxODE4ODY2OA==&mid=2247484416&idx=1&sn=43d2ef481eaed5800801dec9200efd54) | [脚本目录](stats_classroom/article36_p_adjust_qvalue/scripts/) | [项目说明](stats_classroom/article36_p_adjust_qvalue/) |
+| 37 | [分类计数数据多重比较的方法怎样选择？](https://mp.weixin.qq.com/s?__biz=MzkxODE4ODY2OA==&mid=2247484421&idx=1&sn=7556401303a3091e6fa3c9c4d7db9b25) | [脚本目录](stats_classroom/article37_categorical_posthoc/scripts/) | [项目说明](stats_classroom/article37_categorical_posthoc/) |
+| 38 | [怎样检验重复测量分类计数资料的差异？](https://mp.weixin.qq.com/s?__biz=MzkxODE4ODY2OA==&mid=2247484438&idx=1&sn=e101f05b7b086c2f68a4ed0f34e6bcab) | [脚本目录](article38_paired_categorical/scripts/) | [项目说明](article38_paired_categorical/) |
+| 39 | [轻度判成中度，与轻度判成重度，能算同样的不一致吗？](https://mp.weixin.qq.com/s?__biz=MzkxODE4ODY2OA==&mid=2247484439&idx=1&sn=42cbab135c06cf9e8a0e5976990ce1dc) | [脚本目录](stats_classroom/article39_weighted_kappa/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/article39_weighted_kappa/) |
+| 40 | [趋势检验为什么能写成Logistic回归？从一道例题认识模型与结果](https://mp.weixin.qq.com/s?__biz=MzkxODE4ODY2OA==&mid=2247484440&idx=1&sn=99a2a7c674f7e5eaaf32de4c0ecd4459) | [脚本目录](stats_classroom/article40_trend_logistic/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/article40_trend_logistic/) |
+| 41 | [双向有序表怎样做条件模拟？从线性关联统计量到Monte Carlo P值](https://mp.weixin.qq.com/s?__biz=MzkxODE4ODY2OA==&mid=2247484441&idx=1&sn=44f7e9946aad2ba3f56b35d6e737b52c) | [脚本目录](stats_classroom/article41_ordinal_conditional_mc/scripts/) | [项目说明](stats_classroom/article41_ordinal_conditional_mc/) |
+| 42 | [为什么有些统计检验，我们反而希望P＞0.05？](https://mp.weixin.qq.com/s?__biz=MzkxODE4ODY2OA==&mid=2247484446&idx=1&sn=eef00281c9f28e75dc739f9782fca604&chksm=c0cf5c40e2569898fc600103b5fcf0ac17144ff55b182edfe57feb976b478175a20510550840) | [脚本目录](stats_classroom/article42_diagnostic_tests/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/article42_diagnostic_tests/) |
+| 43 | [方差分析的正态性、方差齐性：指什么，一定要检验吗？](https://mp.weixin.qq.com/s?__biz=MzkxODE4ODY2OA==&mid=2247484471&idx=1&sn=387aaca70c8ff45a1f09d6f5bd43e9e0) | [脚本目录](stats_classroom/anova_assumptions_residuals/%E9%85%8D%E5%A5%97%E9%A1%B9%E7%9B%AE/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/anova_assumptions_residuals/) |
+| 44 | [每组5个够不够？ANOVA的功效与样本量怎样确定？](https://mp.weixin.qq.com/s?__biz=MzkxODE4ODY2OA==&mid=2247484472&idx=1&sn=09aeb22056b903f77abf379e849aced3) | [脚本目录](stats_classroom/article44_anova_power/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/article44_anova_power/) |
+| 45 | [方差不齐，三个组的均数怎样比较？——Welch与Games–Howell算同一道题](https://mp.weixin.qq.com/s?__biz=MzkxODE4ODY2OA==&mid=2247484473&idx=1&sn=898c383108971c306312cd91972ed5ac) | [R](stats_classroom/article45_welch_games_howell/%E7%BB%83%E4%B9%A0%E9%A1%B9%E7%9B%AE/R/) · [Python](stats_classroom/article45_welch_games_howell/%E7%BB%83%E4%B9%A0%E9%A1%B9%E7%9B%AE/Python/) · [MATLAB](stats_classroom/article45_welch_games_howell/%E7%BB%83%E4%B9%A0%E9%A1%B9%E7%9B%AE/MATLAB/) | [项目说明](stats_classroom/article45_welch_games_howell/) |
+| 46 | [多组均数怎样比较？LSD、Tukey、Dunnett和SNK怎么选](https://mp.weixin.qq.com/s?__biz=MzkxODE4ODY2OA==&mid=2247484474&idx=1&sn=cd39c4f9d8982968fdb741c8e15aee6b) | [脚本目录](stats_classroom/article46_posthoc_selection/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/article46_posthoc_selection/) |
+| 47 | [方差分析的差异有多大？η²、ω²与偏η²怎样理解？](https://mp.weixin.qq.com/s?__biz=MzkxODE4ODY2OA==&mid=2247484475&idx=1&sn=91bca6085aa708964f977a70314404cf) | [R](stats_classroom/article47_anova_effect_sizes/%E7%BB%83%E4%B9%A0%E9%A1%B9%E7%9B%AE/R/) · [Python](stats_classroom/article47_anova_effect_sizes/%E7%BB%83%E4%B9%A0%E9%A1%B9%E7%9B%AE/Python/) · [MATLAB](stats_classroom/article47_anova_effect_sizes/%E7%BB%83%E4%B9%A0%E9%A1%B9%E7%9B%AE/MATLAB/) | [项目说明](stats_classroom/article47_anova_effect_sizes/) |
+| 48 | [Kruskal–Wallis检验：H统计量从哪里来，精确P值与χ²近似怎样算？](stats_classroom/article48_kruskal_wallis/%E5%85%AC%E4%BC%97%E5%8F%B7%E7%A8%BF.md)（仓库正文） | [脚本目录](stats_classroom/article48_kruskal_wallis/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/article48_kruskal_wallis/) |
 
-统计课堂系列各篇文章的配套代码统一放在 [stats_classroom](stats_classroom/)：
-
-| 公众号 | 主题 | 代码 |
-|---|---|---|
-| 04 | 变异系数（CV）与几何均数／几何标准差（GM／GSD）——课堂上没展开的两节（先发） | [stats_classroom/article04_cv_geometric_mean](stats_classroom/article04_cv_geometric_mean/) |
-| 08 | 减去均值之后：为什么正态样本的均值与方差相互独立？（V2科学修订稿、三语言代码与共享模拟数据） | [stats_classroom/article08_mean_variance_independence](stats_classroom/article08_mean_variance_independence/) |
-| 15 | Wilcoxon 与 Mann–Whitney：原始秩和、U与符号秩统计量（R、Python、MATLAB三语言） | [stats_classroom/article15_wilcoxon_mann_whitney](stats_classroom/article15_wilcoxon_mann_whitney/) |
-| 16 | 四格表的卡方检验：期望数、自由度1与两率比较（R、Python、MATLAB三语言） | [stats_classroom/article16_chisquare_df](stats_classroom/article16_chisquare_df/) |
-| 17 | 泊松分布拟合优度：尾部合并、分组MLE与自由度（R、Python、MATLAB三语言） | [stats_classroom/article17_poisson_gof](stats_classroom/article17_poisson_gof/) |
-| 18 | McNemar精确检验与mid-P：边界概率、连续性校正与条件错误率（R、Python、MATLAB三语言） | [stats_classroom/article18_mcnemar_midp](stats_classroom/article18_mcnemar_midp/) |
-| 19 | 三组比较、Bonferroni与Holm：比较族、家族错误率及P值、效应量和置信区间（R、Python、MATLAB三语言） | [stats_classroom/article19_multiple_comparisons](stats_classroom/article19_multiple_comparisons/) |
-| 20 | R怎样模拟卡方检验的P值？ | [stats_classroom/article20_chisq_monte_carlo](stats_classroom/article20_chisq_monte_carlo/) |
-| 23 | Kruskal–Wallis之后，Dunn检验到底在比较什么？ | [stats_classroom/article23_dunn_rank](stats_classroom/article23_dunn_rank/) |
-| 24 | 同一批人测了4次，方差分析怎样保留配对关系？ | [stats_classroom/article24_repeated_anova](stats_classroom/article24_repeated_anova/) |
-| 25 | 样本率与率差的抽样分布、正态近似及精确推断（R、Python、MATLAB配套） | [stats_classroom/proportion_sampling_difference](stats_classroom/proportion_sampling_difference/) |
-| 26 | 非参数重抽样与蒙特卡洛：Bootstrap与Permutation在模拟什么？ | [stats_classroom/article26_single_proportion_resampling](stats_classroom/article26_single_proportion_resampling/) |
-| 27 | 配对样本率差怎样分布？从个人变化到多项分布（新手三语言配套） | [stats_classroom/paired_proportion_difference](stats_classroom/paired_proportion_difference/) |
-| 31 | 超几何分布从哪里来？从不放回抽样到Fisher精确检验（两例三语言配套） | [stats_classroom/article31_hypergeometric](stats_classroom/article31_hypergeometric/) |
-| 34 | 配对率差之外：两种检测的结果有多一致？（R、Python、MATLAB配套） | [stats_classroom/article34_paired_kappa](stats_classroom/article34_paired_kappa/) |
-| 39 | 轻度判成中度，与轻度判成重度，能算同样的不一致吗？（R、Python、MATLAB配套） | [stats_classroom/article39_weighted_kappa](stats_classroom/article39_weighted_kappa/) |
-| 40 | 趋势检验为什么能写成Logistic回归？从一道例题认识模型与结果（R、Python、MATLAB配套） | [stats_classroom/article40_trend_logistic](stats_classroom/article40_trend_logistic/) |
-| 41 | 双向有序表怎样做条件模拟？从线性关联统计量到Monte Carlo P值（R、Python、MATLAB配套） | [stats_classroom/article41_ordinal_conditional_mc](stats_classroom/article41_ordinal_conditional_mc/) |
-| 42 | 为什么有些统计检验，我们反而希望P＞0.05？（诊断检验、残差图与三语配套） | [stats_classroom/article42_diagnostic_tests](stats_classroom/article42_diagnostic_tests/) |
-| 46 | 多组均数怎样比较？LSD、Tukey、Dunnett和SNK怎么选（R、Python、MATLAB配套） | [stats_classroom/article46_posthoc_selection](stats_classroom/article46_posthoc_selection/) |
-
-请进入对应文件夹，再按该文件夹的 README 运行。
+[下载整个仓库（ZIP）](https://github.com/fuyuming/statistics-classroom/archive/refs/heads/main.zip)
 
 ## 《Statistical Rethinking》精读（公众号文章配套代码）
 
@@ -62,7 +86,7 @@
 跑一遍脚本就能逐项对照。
 R 代码按 tidyverse 语法写。请进入对应文件夹，再按该文件夹的 README 运行。
 
-## 首课：开始运行
+## 第02篇 R 入门练习的运行步骤
 
 1. 安装 [R](https://cran.r-project.org/) 和 [RStudio Desktop](https://posit.co/download/rstudio-desktop/)。
 2. 双击根目录的 `医学统计学.Rproj`。
