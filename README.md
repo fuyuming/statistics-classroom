@@ -2,9 +2,9 @@
 
 按篇号找到你正在读的文章。点题目读正文，点“脚本目录”进入可运行的代码所在文件夹。数据和运行方法见同一行的“数据与说明”。同一篇有多种语言时，建议选一种跟着例题复算。
 
-## 第49篇配套练习
+## 第49篇正文与练习
 
-**各组样本量不等，Tukey–Kramer怎样比较均数？Tukey HSD与SNK的整族误报率有何不同？** 用四种支架的数据复算六对比较，再模拟哪些情况下会误报。
+**[各组样本量不等，Tukey–Kramer怎样比较均数？Tukey HSD与SNK的整族误报率有何不同？](stats_classroom/article49_tukey_calibration/公众号稿.md)** 用四种支架的数据复算六对比较，再模拟哪些情况下会误报。
 
 [只下载第49篇练习（ZIP）](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article49_tukey_calibration/statistics-classroom-49.zip) · [第49篇脚本目录](stats_classroom/article49_tukey_calibration/code/) · [查看第49篇项目与运行说明](stats_classroom/article49_tukey_calibration/)
 

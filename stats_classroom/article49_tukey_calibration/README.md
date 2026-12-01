@@ -1,6 +1,6 @@
 # 统计课堂49：不等组量的Tukey–Kramer、Tukey HSD与SNK的整族误报
 
-[只下载第49篇三语练习（ZIP）](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article49_tukey_calibration/statistics-classroom-49.zip) · [随文演算：每组5个试件的课堂例题](随文演算.md)
+[阅读第49篇全文](公众号稿.md) · [只下载第49篇三语练习（ZIP）](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article49_tukey_calibration/statistics-classroom-49.zip) · [随文演算：每组5个试件的课堂例题](随文演算.md)
 
 先保持整个`article49_tukey_calibration`文件夹结构，再任选一种语言。数据均随项目提供，第一次不需要改参数，也不需要已有运行结果。
 
