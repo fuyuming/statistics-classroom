@@ -3,7 +3,7 @@
 
 % 先把Current Folder设为“第51篇练习”，再从第1节依次运行。
 % 第1—5节复现正文，第6节为换单位练习；%开头是注释。
-% 第2、6节需调用R，安装与路径配置见README。
+% 第2、6节调用同目录的shapiro_wilk.m，无需额外安装或配置R。
 
 %% 1. 读取数据与原值描述
 project_dir = fileparts(mfilename('fullpath'));
@@ -36,26 +36,31 @@ fprintf('原尺度A-B均数差=%.6f ng/mL\n',raw_diff);
 
 %% 2. 原值/ln值 Shapiro-Wilk 与 log 方差
 d.ln_value = log(v);
-% MATLAB R2025a没有内置swtest；此处透明调用项目内R原生shapiro.test。
-% 下面是R后端配置与调用，可先整节运行；路径无需写进统计计算。
-% system执行外部命令；status=0表示调用成功，sw保存R算出的W和P。
-rscript_cmd = getenv('ARTICLE51_RSCRIPT');
-if isempty(rscript_cmd)
-    rscript_cmd = 'Rscript';
+% MATLAB R2025a没有内置swtest；本项目附带shapiro_wilk.m，使用同一近似方法。
+% addpath确保从整文件入口运行时也能找到同目录函数。
+addpath(project_dir);
+sw_group = strings(6,1);
+sw_scale = strings(6,1);
+sw_W = zeros(6,1);
+sw_p = zeros(6,1);
+row = 0;
+for g = ["A","B","C"]
+    x = v(groups==g);
+    z = d.ln_value(groups==g);
+    [raw_W,raw_p] = shapiro_wilk(x);
+    [log_W,log_p] = shapiro_wilk(z);
+    row = row + 1;
+    sw_group(row) = g;
+    sw_scale(row) = "raw";
+    sw_W(row) = raw_W;
+    sw_p(row) = raw_p;
+    row = row + 1;
+    sw_group(row) = g;
+    sw_scale(row) = "ln";
+    sw_W(row) = log_W;
+    sw_p(row) = log_p;
 end
-backend = fullfile(project_dir,'shapiro_check.R');
-temp_csv = [tempname,'.csv'];
-quoted_r = ['"',strrep(rscript_cmd,'"','\"'),'"'];
-quoted_backend = ['"',strrep(backend,'"','\"'),'"'];
-quoted_input = ['"',strrep(csv_path,'"','\"'),'"'];
-quoted_output = ['"',strrep(temp_csv,'"','\"'),'"'];
-command = sprintf('%s %s %s %s',quoted_r,quoted_backend,quoted_input,quoted_output);
-[status,command_output] = system(command);
-if status ~= 0
-    error('Shapiro-Wilk后端失败。请安装R并设置ARTICLE51_RSCRIPT；输出：%s',command_output);
-end
-sw = readtable(temp_csv,'TextType','string');
-delete(temp_csv);
+sw = table(sw_group,sw_scale,sw_W,sw_p,'VariableNames',{'group','scale','W','p'});
 disp(sw)
 log_variances = zeros(3,1);
 for j = 1:3
@@ -154,21 +159,29 @@ fprintf('×1000后KW原值H=%.10f P=%.10f；ln值H=%.10f P=%.10f\n',raw1000_tabl
 assert(abs(p_anova1000-F_p)<1e-12);
 assert(abs(p_t1000-p_native_t)<1e-12 && max(abs(ci_t1000-ci_native_t))<1e-12);
 assert(abs(GMR1000-GMR)<1e-12 && max(abs(GMR_CI1000-GMR_CI))<1e-12);
-% 换单位后重新调用同一Shapiro后端，并与原结果逐项核对。
-scaled_input = [tempname,'.csv'];
-scaled_output = [tempname,'.csv'];
-scaled_data = table(groups,v1000,'VariableNames',{'group','value'});
-writetable(scaled_data,scaled_input);
-quoted_scaled_input = ['"',strrep(scaled_input,'"','\"'),'"'];
-quoted_scaled_output = ['"',strrep(scaled_output,'"','\"'),'"'];
-[scaled_status,scaled_command_output] = system(sprintf('%s %s %s %s',quoted_r,quoted_backend,quoted_scaled_input,quoted_scaled_output));
-if scaled_status ~= 0
-    delete(scaled_input);
-    error('换单位后的Shapiro后端失败：%s',scaled_command_output);
+% 换单位后直接重新调用同一附带函数，并与原结果逐项核对。
+sw1000_group = strings(6,1);
+sw1000_scale = strings(6,1);
+sw1000_W = zeros(6,1);
+sw1000_p = zeros(6,1);
+row = 0;
+for g = ["A","B","C"]
+    x1000 = v1000(groups==g);
+    z1000 = logv1000(groups==g);
+    [raw1000_W,raw1000_p] = shapiro_wilk(x1000);
+    [log1000_W,log1000_p] = shapiro_wilk(z1000);
+    row = row + 1;
+    sw1000_group(row) = g;
+    sw1000_scale(row) = "raw";
+    sw1000_W(row) = raw1000_W;
+    sw1000_p(row) = raw1000_p;
+    row = row + 1;
+    sw1000_group(row) = g;
+    sw1000_scale(row) = "ln";
+    sw1000_W(row) = log1000_W;
+    sw1000_p(row) = log1000_p;
 end
-sw1000 = readtable(scaled_output,'TextType','string');
-delete(scaled_input);
-delete(scaled_output);
+sw1000 = table(sw1000_group,sw1000_scale,sw1000_W,sw1000_p,'VariableNames',{'group','scale','W','p'});
 disp(sw1000)
 assert(max(abs(sw1000.W-sw.W))<1e-10 && max(abs(sw1000.p-sw.p))<1e-10);
 raw_diff1000 = mean(v1000(groups=="A"))-mean(v1000(groups=="B"));

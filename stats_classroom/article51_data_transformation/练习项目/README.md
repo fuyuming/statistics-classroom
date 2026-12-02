@@ -43,27 +43,13 @@ python -m pip install -r requirements.txt
 
 ### MATLAB
 
-1. 安装MATLAB及Statistics and Machine Learning Toolbox，并另行安装R。
+1. 安装MATLAB及Statistics and Machine Learning Toolbox。项目附带`shapiro_wilk.m`，无需另行安装或配置R。
 2. 将Current Folder设为“第51篇练习”，打开`article51.m`。这里的文件夹是读取CSV的基准，无需加入永久搜索路径。
-3. 第2节和第6节会用附带的`shapiro_check.R`调用R的`shapiro.test()`。在MATLAB命令窗口先检查：
+3. 从`%% 1.`开始，用Run Section依次运行，或运行整文件。也可在MATLAB命令窗口执行`article51`。
 
-```matlab
-[status, info] = system('Rscript --version');
-disp(info)
-```
+MATLAB R2025a没有内置`swtest`；本项目统一使用附带的`shapiro_wilk.m`计算Shapiro–Wilk，保证三语练习使用一致的近似方法。[MathWorks官方文档](https://www.mathworks.com/help/stats/swtest.html)显示内置`swtest`自R2026b起提供；本练习不需要升级MATLAB或配置R。其余t检验、ANOVA与Kruskal–Wallis使用统计与机器学习工具箱函数。
 
-`status`为0且显示R版本即可。若找不到Rscript，给出自己机器上的完整路径，然后重试第2节。例如：
-
-```matlab
-% macOS示例；请按自己的安装位置修改。
-setenv('ARTICLE51_RSCRIPT','/usr/local/bin/Rscript')
-% Windows示例（把版本号及目录换成实际位置）。
-% setenv('ARTICLE51_RSCRIPT','C:\Program Files\R\R-4.6.1\bin\Rscript.exe')
-```
-
-4. 从`%% 1.`开始，用Run Section依次运行，或运行整文件。也可在MATLAB命令窗口执行`article51`。
-
-MATLAB的Shapiro–Wilk结果来自上述R后端；其余t检验、ANOVA与Kruskal–Wallis使用MATLAB函数。后端调用是配置部分，初学时可先整节运行，再读W和P的输出。
+附带函数的用法为`[W,p] = shapiro_wilk(x)`：输入本组原值或ln值，返回W和P，无需先读懂函数内部算法。算法依据、R源码改编说明见函数注释，许可见`LICENSE-shapiro-wilk.txt`。
 
 ## 六节分别看什么？
 
@@ -94,4 +80,4 @@ MATLAB的Shapiro–Wilk结果来自上述R后端；其余t检验、ANOVA与Krusk
 
 实际核验环境：Rscript 4.6.1；Python 3.12、pandas 3.0.1、NumPy 2.4.3、SciPy 1.17.1；MATLAB R2025a。
 
-找不到CSV时，检查当前目录是否含`数据.csv`；提示某个变量不存在时，从第1节重新按顺序运行；MATLAB提示Shapiro后端失败时，检查Rscript路径与同目录的`shapiro_check.R`。输入须为有限正值，每组3至5000个观测；本例每组5个。
+找不到CSV时，检查当前目录是否含`数据.csv`；提示某个变量不存在时，从第1节重新按顺序运行；MATLAB提示`shapiro_wilk`未定义时，确认`shapiro_wilk.m`与`article51.m`在同一目录。输入须为有限正值，每组3至5000个观测；本例每组5个。

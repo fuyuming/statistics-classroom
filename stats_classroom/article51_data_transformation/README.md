@@ -15,4 +15,4 @@
 
 log ANOVA F=0.718344270534，P=0.507380735406；A/B几何均数比0.420733，95%CI为0.015929至11.112683；KW原值/log值H均为1.28。R、Python、MATLAB使用同一份数据并按六节练习，最后通过换单位检验结果关系。
 
-MATLAB R2025a的Shapiro–Wilk环节调用附带R后端，其余t、ANOVA与KW为MATLAB原生函数；安装方法见运行说明。当前实跑环境为Rscript4.6.1、Python3.12/SciPy1.17.1、MATLAB R2025a。
+MATLAB R2025a的Shapiro–Wilk环节使用练习项目附带的shapiro_wilk.m，无需安装或配置R；其余t、ANOVA与KW为MATLAB原生函数。安装方法见运行说明。当前实跑环境为Rscript4.6.1、Python3.12/SciPy1.17.1、MATLAB R2025a。

@@ -30,7 +30,7 @@ SS_within=62.100174576707 df_within=12 MSE=5.175014548059
 F=0.718344270534 右尾P=0.507380735406
             Df Sum Sq Mean Sq F value Pr(>F)
 group        2   7.43   3.717   0.718  0.507
-Residuals   12  62.10   5.175               
+Residuals   12  62.10   5.175
   group geometric_mean
 1     A       12.19755
 2     B       28.99119
