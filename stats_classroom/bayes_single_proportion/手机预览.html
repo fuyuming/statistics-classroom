@@ -95,27 +95,10 @@ body{background:#fff;color:#242830}main{max-width:680px;border-top:0}h1{color:#2
 <p class="caption"><em>式（6f）｜积分表示区间面积。本例可用原函数3p²−2p³代入两端，得到0.648−0.352=0.296，即29.6%。</em></p>
 <p>因此，<strong>密度高度1.5与区间概率29.6%回答不同问题</strong>。后面的参数区间与目标概率，也都由相应面积得到。</p>
 <h3>5. R的d、p、q、r分别在做什么？</h3>
-<p>分布名称前面的字母，告诉我们要对这个分布做什么。表2把四种常用任务放在一起；以Beta(2,2)为例，分布相同，调用的功能不同<sup>[6]</sup>。</p>
+<p>R通常用d、p、q、r四个前缀区分分布函数的任务，表2以Beta分布为例说明<sup>[6]</sup>。</p>
 <p class="caption"><em>表2｜R分布函数的四类前缀。</em></p>
-<table><thead><tr><th>前缀</th><th>含义</th><th>Beta例子</th></tr></thead><tbody><tr><td>d</td><td>求密度或概率质量</td><td><code>dbeta(0.5, 2, 2)</code></td></tr><tr><td>p</td><td>给横轴值，求左侧累计概率</td><td><code>pbeta(0.6, 2, 2)</code></td></tr><tr><td>q</td><td>给累计概率，求分位点</td><td><code>qbeta(0.975, 2, 2)</code></td></tr><tr><td>r</td><td>从分布中生成随机数</td><td><code>rbeta(5, 2, 2)</code></td></tr></tbody></table>
-<p>四个字母分别来自density、probability、quantile和random。</p>
-<p><strong>d的结果要结合分布类型读。</strong> 对Beta这样的连续分布，<code>dbeta()</code>返回密度高度，刚才的值是1.5；对二项这样的离散分布，<code>dbinom()</code>返回某个计数的概率质量，例如<code>dbinom(1, 1, 0.3)</code>给出一次投掷出现一次正面的概率0.3，对应硬币例中的H₁。</p>
-<p><strong>p与q是两个方向的计算。</strong> <code>pbeta(0.6, 2, 2)</code>从横轴上的0.6出发，返回左侧累计概率0.648；<code>qbeta(0.975, 2, 2)</code>从累计概率0.975出发，返回横轴分位点约0.905701。把计算得到的分位点再交给<code>pbeta()</code>，约回到0.975。</p>
-<p>在R中实际计算：</p>
-<pre><code>c(d = dbeta(0.5, 2, 2),
-  p = pbeta(0.6, 2, 2),
-  q = qbeta(0.975, 2, 2))</code></pre>
-<p>输出为：</p>
-<pre><code>        d         p         q
-1.5000000 0.6480000 0.9057007</code></pre>
-<p>区间概率则由两个累计概率相减。<code>pbeta(0.4, 2, 2)</code>得到0.352，因此0.4到0.6之间的面积为0.648−0.352=0.296，与式（6f）一致。</p>
-<p><strong>r生成的是随机取值。</strong> <code>rbeta(5, 2, 2)</code>中的5表示生成5个数，后面的2、2是两个形状参数。用固定种子，可以在同一R环境中重复这次生成过程：</p>
-<pre><code>set.seed(20261201)
-round(rbeta(5, 2, 2), 6)</code></pre>
-<p>本次输出为：</p>
-<pre><code>[1] 0.590767 0.543724 0.684711 0.491027 0.659190</code></pre>
-<p>这些数都是从Beta(2,2)中生成的概率参数取值。前面的d、p、q计算分布的确定性质，r则让我们得到可以进一步汇总和画图的随机样本。</p>
-<p>这套命名同样出现在<code>dnorm/pnorm/qnorm/rnorm</code>、<code>dbinom/pbinom/qbinom/rbinom</code>和<code>dgamma/pgamma/qgamma/rgamma</code>中。换一个分布名称，四种基本任务仍然对应密度或质量、累计概率、分位点与随机生成。</p>
+<table><thead><tr><th>前缀</th><th>含义</th><th>Beta例子</th></tr></thead><tbody><tr><td>d</td><td>求密度或概率质量</td><td><code>dbeta(0.5, 2, 2)</code></td></tr><tr><td>p</td><td>求左侧累计概率</td><td><code>pbeta(0.6, 2, 2)</code></td></tr><tr><td>q</td><td>给累计概率，求分位点</td><td><code>qbeta(0.975, 2, 2)</code></td></tr><tr><td>r</td><td>从分布中生成随机数</td><td><code>rbeta(5, 2, 2)</code></td></tr></tbody></table>
+<p>对Beta这样的连续分布，d给出密度高度；区间概率则由两个累计概率相减。前面的例子中，<code>dbeta(0.5, 2, 2)</code>得到1.5，<code>pbeta(0.6, 2, 2) - pbeta(0.4, 2, 2)</code>得到0.296。</p>
 <h3>6. 本例为什么从Beta(1,1)开始？</h3>
 <p>回到45/100的分析，这次采用<strong>Beta(1,1)</strong>作为先验。代入式（6），p与1−p的指数都为0，得到0到1上高度为1的均匀密度。</p>
 <p>它表示：在p这个尺度上，等长区间具有相同的先验概率。例如，0.2—0.3和0.7—0.8各有10%的先验概率。连续分布中，某个精确取值的概率为0，我们通过区间面积表达概率。</p>
