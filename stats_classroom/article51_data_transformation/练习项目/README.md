@@ -1,41 +1,97 @@
-# 统计课堂 51：数据变换与变换后分析练习
+# 统计课堂51：数据变换与变换后分析练习
 
-## 题干与设计
+任选R、Python、MATLAB中的一种即可。第一次先按第1—5节复现正文，再做第6节换单位练习；各节共用前面生成的变量，请按顺序运行。
 
-题目：假设测量三种储存条件 A、B、C 下同一分析物浓度（单位 **ng/mL**），原尺度有右尾较长的特征；按 log尺度组内近似正态、同方差模型演示“适当转换→log 组内误差近似正态并满足独立和方差条件→log 尺度 t/ANOVA”。第2节逐组运行 Shapiro-Wilk 作诊断，用来描述当前输入与模型假设的关系，不是通过/不通过门槛，也不按P值机械选择变换；n=5时检出力有限。数据是课堂假设数据，不是实际研究结果：三组各 5 个**独立**样本，行号不配对。
+## 题目与数据
 
-`数据.csv` 保留 15 个教学数据：A=(1,3,10,30,300)，B=(2,8,20,80,800)，C=(5,15,50,200,2000)。不要把行号当作配对关系。
+假设测量三种储存条件A、B、C下同一分析物的浓度，单位为ng/mL，每组5个独立样本。`数据.csv`有两列：`group`是组别，`value`是浓度。三组数值为：
 
-## 按节运行
+- A：1、3、10、30、300。
+- B：2、8、20、80、800。
+- C：5、15、50、200、2000。
 
-- R：双击本目录的 `统计课堂51.Rproj`（不恢复旧工作空间，也不自动保存工作空间），在 RStudio 依次运行 `article51.R` 的数字节标题，或从本目录执行 `Rscript article51.R`。只用 base R。
-- Python：在 Spyder 打开 `article51.py`，按 `# %%` 区块依次运行；也可运行 `python article51.py`。需要 Python 3、`pandas`、`numpy`、`scipy`。没有 `__file__` 时脚本使用当前工作目录。
-- MATLAB：在 MATLAB R2025a 将本目录设为 Current Folder，打开 `article51.m`，按 `%%` 区块运行，或运行整文件。需要 Statistics and Machine Learning Toolbox；Shapiro-Wilk由项目内 `shapiro_check.R` 调用R原生 `shapiro.test`，需先安装R。默认查找 `Rscript`；也可在MATLAB中设置通用路径示例 `setenv('ARTICLE51_RSCRIPT','/usr/local/bin/Rscript')`（Windows中将路径替换为实际安装位置，例如 `C:\Program Files\R\R-4.6.1\bin\Rscript.exe`）。找不到或执行失败会明确报错；这不是三套独立的Shapiro实现，其余t/ANOVA/KW使用MATLAB原生函数。
+这是构造的课堂数据，行号不代表配对。练习任务是对照原值与ln值的形态和方差，再按log尺度独立、组内近似正态、同方差的模型完成分析。正态性还应结合正文Q–Q图判断，不能只看一次检验的P值。
 
-每种语言顺序相同：①原值/样本方差；②原值与ln值逐组Shapiro-Wilk及ln方差；③三组 log ANOVA；④反变换几何均数及预先固定A/B的t/区间；⑤原值与ln值KW；⑥改单位练习。脚本在控制台显示结果，不自动写出文件；函数关键参数见就近注释。
+## 先打开哪一个文件？
 
-打开方式：RStudio 打开本目录的 `.Rproj` 后打开 `article51.R`；Spyder 将本目录设为工作目录后打开 `article51.py`；MATLAB 将本目录设为 Current Folder 后打开 `article51.m`。三者都先按第1节到第6节顺序运行，再用整文件入口复核。MATLAB 的 Current Folder 是相对路径基准，不等同于永久搜索路径。
+### R / RStudio
 
-实际核验环境：Rscript 4.6.1；Python 3.12、pandas 3.0.1、NumPy 2.4.3、SciPy 1.17.1；MATLAB R2025a。若自己的版本不同，先运行 `Rscript --version` 或在 MATLAB 命令窗口输入 `version` 查看。
+1. 安装R与RStudio。此脚本只使用R自带函数，不需要另装包。
+2. 双击解压目录中的`统计课堂51.Rproj`，再打开`article51.R`。项目会把工作目录设为当前目录。
+3. 从`# 1.`开始选中该节代码运行，再依次运行下一节。也可以点Source运行整文件。运行前不需要加载旧工作空间。
 
-对正数取自然对数是严格单调变换，因此观测排序、平均秩和 KW 的 H（含并列校正）不变；但均数、差值和区间是在不同尺度上的量。
+终端运行时，先进入解压后的项目目录，再输入：
 
-## 统计要点
+```sh
+cd "/你的解压位置/第51篇练习"
+Rscript article51.R
+```
 
-A/B等方差t区间使用预先指定的A、B误差和`df=8`，不使用整体ANOVA的`df=12`。KW零假设是各组同分布；只有形状与离散程度相同时，才解释为位置/中位数差异。三语调用原生Shapiro（Python/R；MATLAB经R后端）、t、ANOVA和KW函数核对。
+### Python / Spyder
 
-## 可改动练习
+1. 在Spyder所用Python解释器的终端安装依赖：
 
-第6节自动创建一份数值乘1000的数据（ng/mL改成pg/mL），按新单位数值取log，参照量改为1 pg/mL。依次运行第1到第6节，观察：原尺度 A−B 均数差应乘1000；脚本重新计算 log ANOVA、GMR、CI、原值与ln值KW及SW，并核对结果不变。不要把这组假设数据写成实际研究结论。
+```sh
+cd "/你的解压位置/第51篇练习"
+python -m pip install -r requirements.txt
+```
 
-## 预期关键数值（便于自查）
+2. 在Spyder中将工作目录设为“第51篇练习”，打开`article51.py`；若刚安装依赖，先重启内核。
+3. 从`# %% 1.`开始，用Run current cell依次运行各节。也可以在上述终端输入`python article51.py`运行整文件。
 
-原尺度各组样本方差为 A=`16835.7`、B=`120312`、C=`753042.5`；最大/最小方差比约 `44.7289`。ln后方差为 A=`4.83230785`、B=`5.24549051`、C=`5.44724528`，最大/最小比约 `1.1273`。逐组 Shapiro–Wilk 的原值 P 约 `.0013`，ln值 P 约 `.90–.94`；P值只描述本例诊断结果，不能说证明总体正态，也不是机械选择变换的门槛。
+需要Python 3、pandas、NumPy和SciPy；SciPy至少1.11，脚本使用其t检验置信区间功能。
 
-log ANOVA：总均值 `3.364657836078`，`SS_between=7.434884101052`、`df_between=2`、`MS_between=3.717442050526`；`SS_within=62.100174576707`、`df_within=12`、`MSE=5.175014548059`；`F=.718344270534`、右尾 `P=.507380735406`。A/B `D=-.8657564`，合并误差 `df=8`，`t=-.6098147`，双侧 `P=.5589032`，log区间 `(-4.139600,2.408087)`；`GMR=.420733`，区间 `(.015929,11.112683)`。KW原值与ln值均为 `H=1.280000`、`P=.527292424`。
+### MATLAB
 
-## 安装依赖与再次练习
+1. 安装MATLAB及Statistics and Machine Learning Toolbox，并另行安装R。
+2. 将Current Folder设为“第51篇练习”，打开`article51.m`。这里的文件夹是读取CSV的基准，无需加入永久搜索路径。
+3. 第2节和第6节会用附带的`shapiro_check.R`调用R的`shapiro.test()`。在MATLAB命令窗口先检查：
 
-R脚本只用随R提供的stats函数。Python缺包时，在Spyder所用解释器的终端运行 `python -m pip install -r requirements.txt`，再重启内核。MATLAB先确认已安装Statistics and Machine Learning Toolbox。
+```matlab
+[status, info] = system('Rscript --version');
+disp(info)
+```
 
-先核对第3节log ANOVA，再核对第4节A/B比值区间和第5节KW的H/P，最后运行第6节单位换算练习。Shapiro-Wilk要求每组至少3个且不超过5000个有限值；本例每组5个。也可以复制CSV后只改变C组某个浓度，重新运行：只用A、B估计的区间应保持不变，三组ANOVA和整体秩检验会重新计算；Shapiro与KW在小样本时需谨慎解释。
+`status`为0且显示R版本即可。若找不到Rscript，给出自己机器上的完整路径，然后重试第2节。例如：
+
+```matlab
+% macOS示例；请按自己的安装位置修改。
+setenv('ARTICLE51_RSCRIPT','/usr/local/bin/Rscript')
+% Windows示例（把版本号及目录换成实际位置）。
+% setenv('ARTICLE51_RSCRIPT','C:\Program Files\R\R-4.6.1\bin\Rscript.exe')
+```
+
+4. 从`%% 1.`开始，用Run Section依次运行，或运行整文件。也可在MATLAB命令窗口执行`article51`。
+
+MATLAB的Shapiro–Wilk结果来自上述R后端；其余t检验、ANOVA与Kruskal–Wallis使用MATLAB函数。后端调用是配置部分，初学时可先整节运行，再读W和P的输出。
+
+## 六节分别看什么？
+
+| 节 | 操作 | 输出怎样读 |
+| --- | --- | --- |
+| 1 | 读CSV、计算原值均数和样本方差 | 确认组别与数值；看三组方差差距及A−B均数差。 |
+| 2 | 逐组对原值和ln值做Shapiro–Wilk，计算ln方差 | 对照W、P与最大/最小方差比，并结合正文图形；P>.05表示未拒绝正态，不能证明总体正态。 |
+| 3 | 逐步分解log平方和，再用ANOVA函数核对 | SS为平方和，df为自由度，MS为均方，MSE为组内误差均方；F=组间均方/组内均方。 |
+| 4 | 计算几何均数和事先指定的A/B比值区间 | log差与区间分别取exp；比值相等的参照为1。 |
+| 5 | 对原值和ln值分别做整体秩检验 | 比较两次H和P；正值取ln保留排序，所以结果相同。 |
+| 6 | 将数值乘1000后重新分析 | 原尺度均数差乘1000；log差、ANOVA、比值区间与秩检验结果保持不变。 |
+
+`print`、`cat`、`disp`或`fprintf`用于显示结果。脚本中的`assert`或`stopifnot`核对算法和换单位关系；无报错表示核对通过，与统计检验的显著性判断是两件事。脚本只向控制台显示结果，不自动保存结果文件。
+
+第4节是只用A、B估计共同log方差的两独立组t模型，误差自由度为8；第3节使用全部三组，误差自由度为12。第5节的KW零假设是各组同分布；只有形状与离散程度相同时，才进一步解释为位置或中位数差异。
+
+## 运行后核对这几项
+
+- 原值最大/最小样本方差比约44.7289，ln后约1.1273。
+- 三组原值Shapiro–Wilk P约0.0013，ln值约0.90–0.94。每组仅5例，仍要结合图形与模型判断。
+- log ANOVA：F=0.718344，组间/组内自由度为2和12，P=0.507381。
+- A/B几何均数比为0.420733，95%置信区间为0.015929至11.112683；区间宽且包含1。
+- KW原值与ln值均为H=1.280000、P=0.527292（卡方渐近近似）。
+
+第6节把ng/mL换成pg/mL。运行前先猜测结果，再看脚本重新计算和核对。第二遍还可以复制CSV，仅改变C组的某个浓度：第4节只用A、B，故区间不变；三组整体ANOVA和秩检验会重新计算。修改数据后，应重新运行全部六节并重新判断模型条件。
+
+## 版本与常见问题
+
+实际核验环境：Rscript 4.6.1；Python 3.12、pandas 3.0.1、NumPy 2.4.3、SciPy 1.17.1；MATLAB R2025a。
+
+找不到CSV时，检查当前目录是否含`数据.csv`；提示某个变量不存在时，从第1节重新按顺序运行；MATLAB提示Shapiro后端失败时，检查Rscript路径与同目录的`shapiro_check.R`。输入须为有限正值，每组3至5000个观测；本例每组5个。
