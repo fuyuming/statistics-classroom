@@ -1,0 +1,66 @@
+{
+  "01": [
+    "P(H\\mid D)=\\frac{P(D\\mid H)P(H)}{P(D)}"
+  ],
+  "02": [
+    "P(H\\cap D)=P(D\\mid H)P(H)",
+    "=P(H\\mid D)P(D)"
+  ],
+  "03": [
+    "P(D)=\\sum_j P(D\\mid H_j)P(H_j)"
+  ],
+  "04": [
+    "X\\mid p\\sim\\mathrm{Bin}(n,p)"
+  ],
+  "05": [
+    "L(p)=\\binom{100}{45}p^{45}(1-p)^{55}"
+  ],
+  "06": [
+    "f(p)=\\frac{p^{a-1}(1-p)^{b-1}}{B(a,b)}",
+    "0<p<1,\\quad a>0,\\ b>0"
+  ],
+  "06a": [
+    "\\Gamma(z)=\\int_0^\\infty t^{z-1}e^{-t}\\,dt",
+    "z>0,\\quad\\Gamma(z+1)=z\\Gamma(z)"
+  ],
+  "06b": [
+    "B(a,b)=\\int_0^1t^{a-1}(1-t)^{b-1}\\,dt",
+    "=\\frac{\\Gamma(a)\\Gamma(b)}{\\Gamma(a+b)}"
+  ],
+  "06c": [
+    "g(u)=\\frac{\\lambda^a}{\\Gamma(a)}u^{a-1}e^{-\\lambda u}",
+    "u>0,\\quad a>0,\\ \\lambda>0"
+  ],
+  "06d": [
+    "U\\sim\\mathrm{Gamma}(a,\\mathrm{rate}=\\lambda)",
+    "V\\sim\\mathrm{Gamma}(b,\\mathrm{rate}=\\lambda),\\quad U\\perp V",
+    "Z=\\frac{U}{U+V}\\sim\\mathrm{Beta}(a,b)"
+  ],
+  "06e": [
+    "E(p)=\\frac{a}{a+b}",
+    "\\mathrm{Var}(p)=\\frac{ab}{(a+b)^2(a+b+1)}"
+  ],
+  "06f": [
+    "\\Pr(0.4\\leq p\\leq 0.6)",
+    "=\\int_{0.4}^{0.6}6p(1-p)\\,dp=0.296"
+  ],
+  "07": [
+    "f(p\\mid x)=\\frac{L(p)f(p)}{\\int_0^1 L(u)f(u)\\,du}"
+  ],
+  "08": [
+    "f(p\\mid x)\\propto p^x(1-p)^{n-x}",
+    "\\quad\\cdot p^{a-1}(1-p)^{b-1}",
+    "\\propto p^{(a+x)-1}(1-p)^{(b+n-x)-1}"
+  ],
+  "09": [
+    "p\\mid x\\sim\\mathrm{Beta}(a+x,\\ b+n-x)",
+    "p\\mid(x=45)\\sim\\mathrm{Beta}(46,56)"
+  ],
+  "10": [
+    "\\Pr(0.3560\\leq p\\leq 0.5478\\mid x=45)\\approx 0.95"
+  ],
+  "11": [
+    "\\Pr(Y=y\\mid x)",
+    "=\\int_0^1\\Pr(Y=y\\mid p)f(p\\mid x)\\,dp"
+  ]
+}

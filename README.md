@@ -63,6 +63,12 @@
 
 [下载整个仓库（ZIP）](https://github.com/fuyuming/statistics-classroom/archive/refs/heads/main.zip)
 
+## 统计课&贝叶斯统计
+
+| 篇号 | 文章 | 脚本目录 | 数据与说明 | 独立下载 |
+| --- | --- | --- | --- | --- |
+| 01 基础知识篇 | [100人中45人缓解，总体缓解率有多大？——从一个率走进贝叶斯统计](stats_classroom/bayes_single_proportion/公众号稿.md) | [R / Python / MATLAB](stats_classroom/bayes_single_proportion/配套练习/代码/) | [数据与运行说明](stats_classroom/bayes_single_proportion/配套练习/README.md) | [三语练习ZIP](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/bayes_single_proportion/bayes_single_proportion.zip) |
+
 ## 《Statistical Rethinking》精读（公众号文章配套代码）
 
 精读系列各篇文章的配套代码统一放在 [rethinking](rethinking/)：

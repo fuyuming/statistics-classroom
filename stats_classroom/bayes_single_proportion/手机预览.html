@@ -1,0 +1,231 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>100人中45人缓解，总体缓解率有多大？——从一个率走进贝叶斯统计</title><style>*{box-sizing:border-box}body{margin:0;background:#f1f4f3;color:#27343a;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}main{max-width:720px;margin:24px auto;padding:32px 36px 56px;background:#fff;border-top:5px solid #258dcc}.brand{display:flex;align-items:center;gap:12px;color:#258dcc;font-size:14px;letter-spacing:.04em}.brand img{width:48px;height:48px;border-radius:50%}h1{font-size:30px;line-height:1.45;color:#0000F5;margin:26px 0 20px}h2{font-size:22px;line-height:1.5;color:#0000F5;border-left:4px solid #58b9ed;padding-left:13px;margin:42px 0 20px}h3{font-size:19px;line-height:1.55;color:#0000F5;margin:30px 0 14px}p{font-size:17px;line-height:1.95;margin:19px 0;text-align:justify}strong{color:#27343a;font-weight:700}blockquote{margin:20px 0 30px;padding:10px 18px;background:#f0f8ff;border-left:2px solid #58b9ed}blockquote p{font-size:14px;line-height:1.9;margin:8px 0;color:#53666c}a{color:#258dcc;text-decoration:none;border-bottom:1px solid #b9def5}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;background:#f0f8ff;color:#1769aa;padding:1px 5px;border-radius:4px}pre{background:#f7faf9;border:1px solid #e4ecea;border-radius:6px;padding:12px 14px;overflow-x:auto}pre code{background:none;padding:0;font-size:14px;line-height:1.7}div.formula{background:#f7faf9;border-left:3px solid #58b9ed;padding:12px 16px;margin:20px 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:17px;color:#1769aa;text-align:center;line-height:1.9}ul,ol{font-size:17px;line-height:1.95;margin:18px 0;padding-left:26px}li{margin:8px 0}table{width:100%;border-collapse:collapse;margin:24px 0;font-size:15px}th,td{border-bottom:1px solid #e4ecea;padding:9px 10px;text-align:left;line-height:1.7}th{background:#f0f8ff;color:#1769aa;font-weight:650}footer{border-top:1px solid #dfe8e6;margin-top:36px;padding-top:16px;font-size:12px;color:#758787;line-height:1.8}@media(max-width:600px){body{background:#fff}main{margin:0;padding:24px 22px 40px;border-top-width:4px}h1{font-size:27px}h2{font-size:21px}h3{font-size:18px}p,ul,ol{font-size:16px;line-height:1.95}table{font-size:14px}}main > p img{display:block;width:100%;height:auto;margin:24px 0 8px;border:1px solid #e4ecea}main > p:has(img){margin:25px -12px 4px}main > p:has(img) a{border:0;display:block}main > p.caption > em{display:block;font-size:13px;line-height:1.8;font-style:normal;color:#657a7d;text-align:left;margin:0 0 28px}@media(max-width:600px){main > p:has(img){margin-left:-12px;margin-right:-12px}}a{overflow-wrap:anywhere}table{display:block;overflow-x:auto}blockquote p{font-size:16px}hr{border:0;border-top:1px solid #dfe8e6;margin:30px 0}</style><style>
+body{background:#fff;color:#242830}main{max-width:680px;border-top:0}h1{color:#242830}h2,h3{color:#0000F5}p{text-align:left}sup{font-size:.7em;line-height:0}pre{white-space:pre-wrap;overflow-wrap:anywhere}pre code{font-size:12px}code{overflow-wrap:anywhere}table{display:table;table-layout:fixed;width:100%;font-size:13px}th,td{padding:8px 4px;overflow-wrap:anywhere;text-align:left;vertical-align:top}th:first-child{width:23%}th:nth-child(2){width:20%}th:nth-child(3){width:32%}th:nth-child(4){width:25%}table:first-of-type th:first-child{width:34%}table:first-of-type th:nth-child(2),table:first-of-type th:nth-child(3){width:33%}table:nth-of-type(2) th:first-child{width:12%}table:nth-of-type(2) th:nth-child(2){width:34%}table:nth-of-type(2) th:nth-child(3){width:54%}main>p img{border:0}main>p:has(img){margin-left:0;margin-right:0}main>p.caption>em{font-size:13px;color:#65717e;line-height:1.8}blockquote p{font-size:14px}.brand{color:#44505d}
+@media(max-width:600px){main{padding:22px 18px 40px}h1{font-size:25px}h2{font-size:21px}h3{font-size:18px}p{font-size:16px}table{font-size:12px}}
+</style></head><body><main><div class="brand">明哥的微生物世界 · 统计课&amp;贝叶斯统计</div><h1>100人中45人缓解，总体缓解率有多大？——从一个率走进贝叶斯统计</h1><blockquote><p>明哥的微生物世界 · 统计课&amp;贝叶斯统计 · 01 基础知识篇</p><p>摘要：从贝叶斯公式开始，讲清先验、似然、后验与归一化，用一个硬币例子完成概率更新。再认识Beta分布，把同一更新思路用于100人中45人缓解的数据，计算可信区间、目标概率，并预测下一批20人的缓解人数。</p></blockquote>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/00_%E8%B4%9D%E5%8F%B6%E6%96%AF%E5%B0%81%E9%9D%A2.png" alt="统计课&amp;贝叶斯统计系列封面：从一个率走进贝叶斯统计"></p>
+<p>大家好，我是明哥。</p>
+<p>在本科《概率与医学统计学》的单率部分，我们讨论过一个例子：100人中45人在28天达到缓解标准，怎样估计总体缓解率，并表达估计的不确定性？</p>
+<p>样本率很容易算出来，是45%。继续往下，我们已经能够计算标准误、构造置信区间，也能针对某个参考率进行检验。</p>
+<p>现在，我想沿着同一个问题，系统学习它的贝叶斯分析，并把计算和理解记录下来。这一组文章放进“统计课&amp;贝叶斯统计”系列，从熟悉的数据出发，逐步认识另一种统计推断方式。</p>
+<p>我们先把贝叶斯公式和几个基本概念串起来，再用它回答单率分析的三个问题：<strong>总体缓解率有哪些比较可信的取值？它超过40%的后验概率是多少？再观察20人，可能有多少人缓解？</strong></p>
+<h2>一、先把贝叶斯公式讲明白</h2>
+<p>贝叶斯公式把先验、似然和后验联系起来。我们先从它开始，把每一项的含义和计算顺序理清楚。</p>
+<h3>1. 从观察结果，更新对解释的认识</h3>
+<p>用H表示一个待判断的假设，D表示已经观察到的数据。竖线“｜”读作“在……条件下”：P(H｜D)表示观察到D之后，H成立的概率。</p>
+<p>式（1）就是贝叶斯公式，它把观察数据之前对H的认识，与这份数据在H成立时出现的可能性合在一起<sup>[1]</sup>。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%85%AC%E5%BC%8F01.png" alt="式（1）：贝叶斯公式将先验与似然结合为后验" style="width:145.0px;max-width:100%;height:auto;margin:18px auto 8px"></p>
+<p class="caption"><em>式（1）｜P(H)是先验概率，P(D｜H)在固定D、比较H时构成似然，P(H｜D)是后验概率，P(D)用于归一化。</em></p>
+<p>它来自联合概率的两种写法。式（2）中，“H与D同时发生”既可以从H出发计算，也可以从D出发计算；两边除以P(D)，就得到式（1）。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%85%AC%E5%BC%8F02.png" alt="式（2）：联合概率的两种分解给出贝叶斯公式" style="width:179.33px;max-width:100%;height:auto;margin:18px auto 8px"></p>
+<p class="caption"><em>式（2）｜P(H∩D)表示H与D同时发生的概率。这里P(D)&gt;0。</em></p>
+<h3>2. 先验、似然、后验，各自在说什么？</h3>
+<p><strong>先验P(H)：看到这批数据之前，我们怎样看待H？</strong> 先验把已有认识写成概率。它可以来自先前研究、已有资料，也可以是例题明确给定的初始设定。“先验”是相对于本轮要分析的数据而言的。</p>
+<p><strong>似然P(D｜H)：如果H成立，观察到这份D有多大可能？</strong> 在数据尚未出现时，我们可以给定H，计算不同D的概率；拿到数据以后，就固定已经观察到的D，比较不同H对应的P(D｜H)。这时，同一个表达式被当作H的函数使用，称为似然函数。</p>
+<p><strong>后验P(H｜D)：把这批数据纳入以后，我们怎样看待H？</strong> 它是先验经过数据更新后的结果。先验和后验都针对H，区别在于是否已经纳入当前数据。</p>
+<p><strong>分母P(D)：让更新后的权重加起来等于1。</strong> 如果H₁、H₂、……是一组互斥且覆盖全部可能性的候选假设，就分别计算“先验×似然”。每个乘积正是对应的联合概率P(Hⱼ∩D)，把这些联合权重相加，就得到式（3）。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%85%AC%E5%BC%8F03.png" alt="式（3）：将所有候选假设对应的联合权重相加得到数据的概率" style="width:173.0px;max-width:100%;height:auto;margin:18px auto 8px"></p>
+<p class="caption"><em>式（3）｜j遍历所有候选假设。对同一份D，分母相同，因此可以先比较“先验×似然”的权重，再统一归一化。</em></p>
+<p>由此可以把更新过程记成一句话：<strong>后验正比于似然乘以先验；除以所有候选解释的总权重，得到后验概率。</strong></p>
+<h3>3. 用一个硬币例子，把四项算一遍</h3>
+<p>设拿到一枚硬币，先把它的正面概率简化为两个候选值：H₁为正面概率0.3，H₂为正面概率0.8。这里的下标1、2用于给两个候选解释编号；H₀、H₁的写法则通常用来区分原假设与备择假设。观察这次投掷之前，给H₁的先验概率为0.6，给H₂的先验概率为0.4。</p>
+<p>现在投掷一次，观察到正面，将这份数据记为D。问题是：看到这个正面之后，两个候选解释的概率各是多少？</p>
+<p>在H₁下，正面出现的概率为0.3；在H₂下为0.8。因此，这个正面带来的似然分别为0.3与0.8。将它们分别乘以先验，得到0.6×0.3=0.18与0.4×0.8=0.32。</p>
+<p>按式（3），分母为0.18+0.32=0.50。再用每个权重除以0.50，就得到0.36与0.64。表1把完整更新放在一起。</p>
+<p class="caption"><em>表1｜投掷一次观察到正面后，两个候选解释的概率更新。</em></p>
+<table><thead><tr><th>更新中的量</th><th>H₁：正面概率0.3</th><th>H₂：正面概率0.8</th></tr></thead><tbody><tr><td>先验</td><td>0.60</td><td>0.40</td></tr><tr><td>这次正面的似然</td><td>0.30</td><td>0.80</td></tr><tr><td>先验×似然</td><td>0.18</td><td>0.32</td></tr><tr><td>归一化后的后验</td><td>0.36</td><td>0.64</td></tr></tbody></table>
+<p>原来更支持H₁；观察到正面以后，支持转向了更容易产生正面的H₂。<strong>80%描述的是H₂成立时出现正面的概率，64%描述的是观察到正面以后H₂的后验概率。</strong> 贝叶斯公式将这两个判断方向连接了起来。</p>
+<p>继续获得新数据时，可以把这次的后验作为下一轮的先验，按同一个公式继续更新。接下来，我们把候选取值从两个扩展到0到1的连续范围，分析总体缓解率p。在连续情形中，我们用密度和区间面积表达对p的认识。</p>
+<h2>二、先把数据、参数和问题分清楚</h2>
+<p>沿用课堂情境，设某研究纳入100名符合相同条件的受试者，全部完成28天观察，其中45人按预先规定的标准达到缓解，55人未达到。每人只记录一次“缓解或未缓解”。</p>
+<p>我们关心的是：在同样入选条件、处理和观察期限下，总体中的缓解概率p有多大。本文将这个总体概率简称为“总体缓解率”。</p>
+<p>为进行下面的计算，假定不同受试者的结局相互独立，并共享同一个缓解概率p。</p>
+<p>用X表示100人中的缓解人数，式（4）写出我们的数据模型。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%85%AC%E5%BC%8F04.png" alt="式（4）：给定总体缓解概率p，缓解人数X服从二项分布" style="width:112.0px;max-width:100%;height:auto;margin:18px auto 8px"></p>
+<p class="caption"><em>式（4）｜n为观察人数，p为待估计的总体缓解概率；本例n=100，观察到x=45。</em></p>
+<p>这里要分清：X是在观察之前可能变化的计数；x=45是已经拿到的结果；p是我们希望了解的总体参数。样本率45/100=45%，则是从这份数据算出的统计量。</p>
+<p>再为这个教学情境补充两个具体问题：设项目预先将“总体缓解率超过40%”作为一个参考目标；如果接下来按相同条件再观察20人，希望预测其缓解人数。40%是本例设定的参考线，实际研究应根据专业依据事先确定。</p>
+<h2>三、似然：45/100更支持哪些p？</h2>
+<p>先回到二项分布。假如给定p，就可以计算100人中恰好45人缓解的概率。</p>
+<p>现在，45/100已经观察到了。我们把数据固定，让候选的p发生变化，查看哪些p与这份数据更相容。这样得到的、以p为自变量的函数，就是<strong>似然函数</strong>。式（5）给出本例的写法。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%85%AC%E5%BC%8F05.png" alt="式（5）：固定观察到45人缓解后，以p为自变量的二项似然函数" style="width:172.67px;max-width:100%;height:auto;margin:18px auto 8px"></p>
+<p class="caption"><em>式（5）｜组合数表示45个缓解结局可以出现在100人中的不同位置。观察人数和缓解人数固定后，似然随候选p变化。</em></p>
+<p>例如，只拿p=0.40与p=0.60作一次比较。它们对应的似然之比为1.5的10次方，约57.67。也就是说，<strong>在这个二项模型下，观察到45/100这份数据，对p=0.40的相对支持约为p=0.60的57.67倍。</strong></p>
+<p>这个比值比较的是同一份数据在两个候选p下的相对可能性。要进一步表达参数落入某个范围的后验概率，还需要把观察数据之前对p的认识放进来。</p>
+<h2>四、用Beta分布表达对率的认识</h2>
+<p>开头的硬币例子给两个候选解释分配了先验概率。现在，p可以在0到1之间连续取值，我们用概率密度描述对它的先验认识。Beta分布提供了一种具体写法，下面先看它的对象、形状与概率含义。</p>
+<h3>1. Beta分布描述哪个量？</h3>
+<p>本例中，一名受试者的结局是“缓解或未缓解”，人数X是0到100的整数，而总体缓解概率p可以在0到1之间连续取值。</p>
+<p><strong>Beta分布描述的是这个连续概率参数p的不确定性。</strong> 在这张图上，横轴是候选的p，纵轴是概率密度。它与“100人中缓解多少人”的二项计数分布，处在不同层次。</p>
+<p>先验密度把不同p区间的先验概率写成面积，方差则概括这种参数不确定性。</p>
+<p>Beta分布有两个正的形状参数a、b。式（6）给出其概率密度。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%85%AC%E5%BC%8F06.png" alt="式（6）：Beta分布密度及其两个正的形状参数" style="width:166.67px;max-width:100%;height:auto;margin:18px auto 8px"></p>
+<p class="caption"><em>式（6）｜0&lt;p&lt;1，a&gt;0、b&gt;0。B(a,b)是使密度曲线下面积等于1的归一化常数；在这个范围之外密度为0。</em></p>
+<p>a、b可以取正实数，通过改变它们的大小和比例，调整这条分布曲线<sup>[2]</sup>。</p>
+<h3>2. B(a,b)怎样算，与Gamma有什么关系？</h3>
+<p>Beta密度中的B(a,b)负责把整条曲线的面积调整为1。这个常数可以借助<strong>Gamma函数（伽马函数）</strong>计算。</p>
+<p>对正实数z，Gamma函数按式（6a）定义。它给定一个z，返回一个数<sup>[3]</sup>。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%85%AC%E5%BC%8F06a.png" alt="式（6a）：Gamma函数定义及递推关系" style="width:165.33px;max-width:100%;height:auto;margin:18px auto 8px"></p>
+<p class="caption"><em>式（6a）｜Γ(1)=1，递推关系为Γ(z+1)=zΓ(z)。对正整数n，有Γ(n)=(n−1)!。</em></p>
+<p>例如Γ(2)=1、Γ(4)=6。借助递推关系，阶乘与Gamma函数就联系起来了，Gamma函数还可以处理正的非整数参数。</p>
+<p>接着看式（6b）：Beta函数B(a,b)既可以写成0到1上的积分，也可以写成三个Gamma函数值的比<sup>[3]</sup>。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%85%AC%E5%BC%8F06b.png" alt="式（6b）：Beta函数的积分及Gamma函数表示" style="width:206.0px;max-width:100%;height:auto;margin:18px auto 8px"></p>
+<p class="caption"><em>式（6b）｜a、b均为正数。这个积分正是Beta密度分子在0到1上的总面积。</em></p>
+<p>因此，B(2,2)=Γ(2)Γ(2)/Γ(4)=1/6。把p(1−p)除以1/6，就得到后面要用的密度6p(1−p)。在R中，<code>gamma(4)</code>计算Γ(4)，<code>beta(2, 2)</code>计算B(2,2)，分别得到6和1/6。</p>
+<p><strong>Gamma分布则是一族定义在正实数上的概率分布。</strong> 记U服从形状参数a、率参数λ的Gamma分布，式（6c）给出密度；这里a&gt;0、λ&gt;0<sup>[4]</sup>。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%85%AC%E5%BC%8F06c.png" alt="式（6c）：采用形状与率参数的Gamma分布密度" style="width:139.33px;max-width:100%;height:auto;margin:18px auto 8px"></p>
+<p class="caption"><em>式（6c）｜Gamma函数Γ(a)出现在密度的归一化系数中。该分布均值为a/λ，方差为a/λ²；采用尺度参数时，尺度为1/λ。</em></p>
+<p>例如形状为2、率为1时，均值与方差均为2，在u=1处的密度为e⁻¹≈0.367879。R调用<code>dgamma(1, shape = 2, rate = 1)</code>计算的就是这个密度值。这样也能从函数名看出任务：<code>gamma()</code>计算数学函数Γ，<code>dgamma()</code>计算某个Gamma分布的密度。</p>
+<p>Gamma分布与Beta分布还有一个直接联系：设U、V相互独立，分别服从形状为a和b、<strong>具有相同率λ</strong>的Gamma分布。将U除以U+V，得到的比例Z服从Beta(a,b)，如式（6d）所示<sup>[5]</sup>。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%85%AC%E5%BC%8F06d.png" alt="式（6d）：两个独立且同率的Gamma变量归一化后得到Beta变量" style="width:232.33px;max-width:100%;height:auto;margin:18px auto 8px"></p>
+<p class="caption"><em>式（6d）｜U、V都是正量，Z是第一个量在两者总量中的份额，取值在0到1之间。</em></p>
+<p>这为Beta分布提供了一个构造角度：同率的两个独立Gamma正量，经归一化后形成一个比例。回到本文，Beta分布正是用来表达概率参数p的认识。</p>
+<h3>3. a和b怎样改变中心与集中程度？</h3>
+<p>先用均值和方差概括这条曲线。式（6e）给出两者的计算公式。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%85%AC%E5%BC%8F06e.png" alt="式（6e）：Beta分布的均值与方差" style="width:158.0px;max-width:100%;height:auto;margin:18px auto 8px"></p>
+<p class="caption"><em>式（6e）｜这里的方差描述参数p围绕其均值的不确定性；个体0/1结局的方差p(1−p)描述给定p时的结局波动。</em></p>
+<p>a/(a+b)决定均值。在均值保持相同的条件下，a+b越大，方差越小，曲线会更加集中。我们用图1的三个面板逐步看这些关系。</p>
+<ul><li><strong>上面板：Beta(1,1)与Beta(2,2)。</strong> 两者均值都是0.5。前者在0到1之间平坦；后者更加偏向中间的取值，p越接近0或1，密度越低。</li><li><strong>中面板：Beta(2,2)与Beta(10,10)。</strong> 均值仍然都是0.5，但a+b由4增大到20，曲线明显变窄，表达对p接近0.5更集中的认识。</li><li><strong>下面板：Beta(8,12)与Beta(12,8)。</strong> 两者a+b同为20，均值分别为0.4与0.6，曲线的位置发生变化。a相对于b越大，均值越靠右。</li></ul>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%9B%BE1_Beta%E5%88%86%E5%B8%83.png" alt="图1：Beta分布的密度面积、集中程度和中心位置比较"></p>
+<p class="caption"><em>图1｜横轴是概率参数p，纵轴是Beta概率密度。上面板浅蓝面积对应Beta(2,2)下0.4≤p≤0.6的概率；各条密度曲线在完整0到1范围内的总面积均为1。</em></p>
+<p>Beta分布也可以表达其他形状。例如Beta(0.5,0.5)会向两端聚集，说明它并非只能画成中间隆起的曲线。越接近端点，密度越大并趋于无穷；单个端点的概率仍为0。这里先用图1中的几组参数，把后文要使用的形状关系看清楚。</p>
+<h3>4. 为什么密度可以大于1？</h3>
+<p>以Beta(2,2)为例，式（6）中的归一化常数B(2,2)=1/6，因此密度函数为f(p)=6p(1−p)。将p=0.5代入，密度高度是1.5。</p>
+<p>这个1.5是一个高度。要问“p在0.4到0.6之间的概率是多少”，需要计算图1上面板那一段曲线下的面积。式（6f）给出这次计算。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%85%AC%E5%BC%8F06f.png" alt="式（6f）：Beta(2,2)在0.4到0.6之间的区间概率" style="width:192.0px;max-width:100%;height:auto;margin:18px auto 8px"></p>
+<p class="caption"><em>式（6f）｜积分表示区间面积。本例可用原函数3p²−2p³代入两端，得到0.648−0.352=0.296，即29.6%。</em></p>
+<p>因此，<strong>密度高度1.5与区间概率29.6%回答不同问题</strong>。后面的参数区间与目标概率，也都由相应面积得到。</p>
+<h3>5. R的d、p、q、r分别在做什么？</h3>
+<p>分布名称前面的字母，告诉我们要对这个分布做什么。表2把四种常用任务放在一起；以Beta(2,2)为例，分布相同，调用的功能不同<sup>[6]</sup>。</p>
+<p class="caption"><em>表2｜R分布函数的四类前缀。</em></p>
+<table><thead><tr><th>前缀</th><th>含义</th><th>Beta例子</th></tr></thead><tbody><tr><td>d</td><td>求密度或概率质量</td><td><code>dbeta(0.5, 2, 2)</code></td></tr><tr><td>p</td><td>给横轴值，求左侧累计概率</td><td><code>pbeta(0.6, 2, 2)</code></td></tr><tr><td>q</td><td>给累计概率，求分位点</td><td><code>qbeta(0.975, 2, 2)</code></td></tr><tr><td>r</td><td>从分布中生成随机数</td><td><code>rbeta(5, 2, 2)</code></td></tr></tbody></table>
+<p>四个字母分别来自density、probability、quantile和random。</p>
+<p><strong>d的结果要结合分布类型读。</strong> 对Beta这样的连续分布，<code>dbeta()</code>返回密度高度，刚才的值是1.5；对二项这样的离散分布，<code>dbinom()</code>返回某个计数的概率质量，例如<code>dbinom(1, 1, 0.3)</code>给出一次投掷出现一次正面的概率0.3，对应硬币例中的H₁。</p>
+<p><strong>p与q是两个方向的计算。</strong> <code>pbeta(0.6, 2, 2)</code>从横轴上的0.6出发，返回左侧累计概率0.648；<code>qbeta(0.975, 2, 2)</code>从累计概率0.975出发，返回横轴分位点约0.905701。把计算得到的分位点再交给<code>pbeta()</code>，约回到0.975。</p>
+<p>在R中实际计算：</p>
+<pre><code>c(d = dbeta(0.5, 2, 2),
+  p = pbeta(0.6, 2, 2),
+  q = qbeta(0.975, 2, 2))</code></pre>
+<p>输出为：</p>
+<pre><code>        d         p         q
+1.5000000 0.6480000 0.9057007</code></pre>
+<p>区间概率则由两个累计概率相减。<code>pbeta(0.4, 2, 2)</code>得到0.352，因此0.4到0.6之间的面积为0.648−0.352=0.296，与式（6f）一致。</p>
+<p><strong>r生成的是随机取值。</strong> <code>rbeta(5, 2, 2)</code>中的5表示生成5个数，后面的2、2是两个形状参数。用固定种子，可以在同一R环境中重复这次生成过程：</p>
+<pre><code>set.seed(20261201)
+round(rbeta(5, 2, 2), 6)</code></pre>
+<p>本次输出为：</p>
+<pre><code>[1] 0.590767 0.543724 0.684711 0.491027 0.659190</code></pre>
+<p>这些数都是从Beta(2,2)中生成的概率参数取值。前面的d、p、q计算分布的确定性质，r则让我们得到可以进一步汇总和画图的随机样本。</p>
+<p>这套命名同样出现在<code>dnorm/pnorm/qnorm/rnorm</code>、<code>dbinom/pbinom/qbinom/rbinom</code>和<code>dgamma/pgamma/qgamma/rgamma</code>中。换一个分布名称，四种基本任务仍然对应密度或质量、累计概率、分位点与随机生成。</p>
+<h3>6. 本例为什么从Beta(1,1)开始？</h3>
+<p>回到45/100的分析，这次采用<strong>Beta(1,1)</strong>作为先验。代入式（6），p与1−p的指数都为0，得到0到1上高度为1的均匀密度。</p>
+<p>它表示：在p这个尺度上，等长区间具有相同的先验概率。例如，0.2—0.3和0.7—0.8各有10%的先验概率。连续分布中，某个精确取值的概率为0，我们通过区间面积表达概率。</p>
+<p>选择均匀先验，便于把第一次更新看清楚。后面再换用Beta(8,12)，观察先验改变后结果怎样变化。</p>
+<h2>五、从Beta先验更新到后验</h2>
+<p>回到开头的贝叶斯公式。在连续参数模型中，我们用密度表达先验与后验，并对候选p积分归一化，更新关系写成式（7）。分子仍然是“似然×先验”，分母将整个后验密度的面积调整为1。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%85%AC%E5%BC%8F07.png" alt="式（7）：后验密度等于似然乘先验，再除以归一化积分" style="width:133.67px;max-width:100%;height:auto;margin:18px auto 8px"></p>
+<p class="caption"><em>式（7）｜f(p)是先验密度，L(p)是似然，f(p|x)是给定已观察数据后的后验密度。积分中的u只是遍历0到1的辅助符号。</em></p>
+<p>先不急着计算分母。将二项似然与Beta先验相乘，只保留含p的部分，就得到式（8）。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%85%AC%E5%BC%8F08.png" alt="式（8）：二项似然与Beta先验相乘后，指数相加" style="width:198.67px;max-width:100%;height:auto;margin:18px auto 8px"></p>
+<p class="caption"><em>式（8）｜符号“∝”表示两侧只相差一个与p无关的归一化常数。缓解人数x加入a，未缓解人数n−x加入b。</em></p>
+<p>式（8）右侧仍然具有Beta密度的形式。在给定的似然模型下，如果选用某一分布族作为先验，更新后的后验仍属于这一族，就称其为该模型的<strong>共轭先验（conjugate prior）</strong>。因此，<strong>Beta分布是二项模型中概率参数p的共轭先验</strong><sup>[2]</sup>。</p>
+<p>共轭保留了Beta这个分布族，数据则改变了它的形状参数。这种搭配让本例可以直接写出后验：按式（8）识别两个形状参数，便得到式（9）的一般更新规则与本例结果。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%85%AC%E5%BC%8F09.png" alt="式（9）：一般Beta更新规则，以及本例由Beta(1,1)更新到Beta(46,56)" style="width:199.67px;max-width:100%;height:auto;margin:18px auto 8px"></p>
+<p class="caption"><em>式（9）｜a=1、b=1、x=45、n−x=55，因此后验为Beta(46,56)。</em></p>
+<p>这里的46和56是后验分布的形状参数，分别由原先验参数加上当前的缓解与未缓解人数得到；本次样本量是100。</p>
+<p>为什么两个参数要比45和55各多1？因为Beta密度中p的指数是“第一个参数减1”，1−p的指数是“第二个参数减1”。式（8）得到的指数分别是45和55，对应参数就应当是46和56。</p>
+<p>图2把先验、相对似然和后验分开画出。三个面板共用横轴p，但纵轴含义不同：上、下分别是先验和后验密度；中间是最大值缩放为1的相对似然。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%9B%BE2_%E6%9B%B4%E6%96%B0.png" alt="图2：均匀先验、45/100的相对似然，以及Beta(46,56)后验"></p>
+<p class="caption"><em>图2｜本例采用均匀先验，因此后验形状与似然形状一致，后验还需满足总面积为1。密度曲线的高度可以大于1；概率由一段范围下的面积表示。</em></p>
+<h2>六、用后验回答三个问题</h2>
+<h3>1. 总体缓解率估计为多少？</h3>
+<p>用后验均值作为一个点估计，得到46/(46+56)=45.10%。后验众数则为45%，恰好等于本例的样本率。这里a、b都大于1，众数可按(a−1)/(a+b−2)计算，即45/100。</p>
+<p>两者都是对同一个后验分布的概括。本例均值与众数数值接近，报告时仍应说明采用哪一种点估计；后验分布的宽度，还会告诉我们有多大不确定性。</p>
+<h3>2. 可信区间与置信区间，95%各是什么意思？</h3>
+<p>贝叶斯分析中，这种根据后验分布得到的区间称为<strong>可信区间（credible interval）</strong>，用来概括参数的后验不确定性<sup>[7]</sup>。</p>
+<p>取Beta(46,56)后验的2.5%与97.5%分位点，得到<strong>95%等尾可信区间：35.60%—54.78%</strong>。两侧各留出2.5%的后验概率。</p>
+<p>式（10）把它的概率含义写出来。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%85%AC%E5%BC%8F10.png" alt="式（10）：给定模型、先验和45/100数据后，参数落在所示区间的后验概率为95%" style="width:276.0px;max-width:100%;height:auto;margin:18px auto 8px"></p>
+<p class="caption"><em>式（10）｜端点显示值经过舍入；95%对应未舍入的后验分位点。</em></p>
+<p>完整的解释是：<strong>在本例二项模型、Beta(1,1)先验和已观察数据的条件下，总体缓解率p落在这个区间内的后验概率为95%。</strong></p>
+<p>作为对照，课堂上同样45/100按Wald方法计算的95%置信区间约为35.25%—54.75%。</p>
+<p><strong>可信区间的95%对应当前后验分布的概率；置信区间（confidence interval）的95%对应区间构造方法的重复抽样覆盖水平。</strong> 在频率学派框架下，p是固定参数，反复抽样会得到不同区间；95%的覆盖率描述这些区间在长期重复中覆盖真实p的比例。两个区间即使数值接近，也各有自己的概率解释<sup>[7]</sup>。</p>
+<h3>3. 总体缓解率超过40%的概率是多少？</h3>
+<p>这次直接计算Beta(46,56)密度在0.4右侧的面积，得到<strong>84.98%</strong>。</p>
+<p>图3的上半部分标出这一面积，下半部分标出95%等尾可信区间。两个面板使用同一个后验，但分别回答“超过参考目标的概率”和“参数可能落在哪个范围”。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%9B%BE3_%E5%90%8E%E9%AA%8C%E6%A6%82%E7%8E%87.png" alt="图3：超过40%的后验概率，以及总体缓解率的95%等尾可信区间"></p>
+<p class="caption"><em>图3｜参考线p=0.4来自本例预设目标。84.98%是给定模型、先验和数据后的右尾概率。</em></p>
+<p>因此，我们可以报告：本例的后验均值约45.10%，95%等尾可信区间为35.60%—54.78%，总体缓解率超过40%的后验概率约84.98%。</p>
+<p>84.98%概括了这份数据与先验对“总体缓解率超过40%”的支持程度。</p>
+<p>在R中，<code>qbeta()</code>根据累计概率返回Beta分位点；<code>pbeta()</code>计算左侧累计概率，指定<code>lower.tail = FALSE</code>就得到右尾概率。下面的计算可以直接运行。</p>
+<pre><code>x &lt;- 45
+n &lt;- 100
+a_post &lt;- 1 + x
+b_post &lt;- 1 + n - x
+
+post_mean &lt;- a_post / (a_post + b_post)
+cri &lt;- qbeta(c(0.025, 0.975), a_post, b_post)
+prob_above &lt;- pbeta(0.4, a_post, b_post,
+                    lower.tail = FALSE)
+
+round(c(mean = post_mean, lower = cri[1],
+        upper = cri[2], above_40 = prob_above), 6)</code></pre>
+<p>实际输出为：</p>
+<pre><code>    mean    lower    upper above_40
+0.450980 0.356002 0.547781 0.849785</code></pre>
+<p>这四个数依次对应后验均值、可信区间下限、上限，以及超过40%的后验概率。它们都由同一个后验分布得到。</p>
+<h2>七、换一个先验，结果会怎样？</h2>
+<p>先验应当能够解释其依据，也需要检查其对结论的影响。</p>
+<p>仍然使用相同的100人、45人缓解，并保持独立共同概率的二项模型与40%参考线。仅把先验改成Beta(8,12)：它的均值为40%，分布比Beta(1,1)更加集中。这里用这一设定观察先验对结果的影响。</p>
+<p>按式（9），后验变成Beta(53,67)。表3将两个分析放在一起。</p>
+<p class="caption"><em>表3｜相同45/100数据下，更换先验后的后验摘要。区间均为95%等尾可信区间。</em></p>
+<table><thead><tr><th>先验</th><th>后验均值</th><th>可信区间</th><th>P(p&gt;40%｜数据)</th></tr></thead><tbody><tr><td>Beta(1,1)</td><td>45.10%</td><td>35.60%—54.78%</td><td>84.98%</td></tr><tr><td>Beta(8,12)</td><td>44.17%</td><td>35.43%—53.09%</td><td>82.06%</td></tr></tbody></table>
+<p>均值向40%方向移动，区间也略有收窄，因为第二个先验提供了更集中的信息。这说明先验参与了计算；本例两个结果接近，则说明在这两种设定之间，结论的变化有限。</p>
+<p>历史研究也可以作为先验来源。借用时，要对齐研究对象、处理、结局定义和观察期限，并将历史数据与本次进入似然的数据分开。</p>
+<h2>八、预测下一批20人的缓解人数</h2>
+<p>现在换一个推断对象。设接下来按相同入选条件和处理再纳入20人，每人完成相同的28天观察。用Y表示这20人中的缓解人数，并假定新旧受试者在给定同一个p后条件独立。因此，给定p时，Y服从Bin(20,p)，即20人的二项计数模型。</p>
+<p>刚才的可信区间描述p的不确定性。现在我们要预测Y，而Y即使在p已知时也会随机变化。</p>
+<p>最直接的办法，是把p固定为样本率0.45，再使用Bin(20,0.45)。这样考虑了新一批人的结局波动。</p>
+<p>贝叶斯后验预测还把我们对p的剩余不确定性带进来：对每个候选p计算一个二项预测，再按这个p的后验权重进行加权平均。式（11）表达的就是这一步<sup>[7]</sup>。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%85%AC%E5%BC%8F11.png" alt="式（11）：将给定p的二项预测，按p的后验密度加权积分" style="width:185.67px;max-width:100%;height:auto;margin:18px auto 8px"></p>
+<p class="caption"><em>式（11）｜y可以取0、1、……、20。Beta后验与二项预测组合后，得到Beta–二项后验预测分布。</em></p>
+<p>本例的预测均值为20×46/102，约<strong>9.02人</strong>。这是重复预测意义下的平均人数，实际观察人数始终是整数。</p>
+<p>取预测分布的2.5%和97.5%分位点，得到<strong>4—14人</strong>，包含4和14两个端点。将4、5、……、14人的逐点概率相加，得到约97.97%的预测概率。人数是离散量，这个分位点范围无法像连续分布那样恰好留下中央95%。</p>
+<p>另外，下一批20人中至少10人缓解的后验预测概率约为<strong>41.86%</strong>。这个问题关心未来人数，前面的84.98%关心总体参数是否超过40%，两个概率的对象不同。</p>
+<p>图4画出0到20人的完整预测概率，并与固定p=0.45的二项预测作对照。后验预测保留了参数不确定性，在本例中表现为更分散的分布。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%9B%BE4_%E6%9C%AA%E6%9D%A5%E4%BA%BA%E6%95%B0.png" alt="图4：未来20人的Beta–二项后验预测，与固定p为0.45的二项预测对照"></p>
+<p class="caption"><em>图4｜横轴为未来缓解人数，纵轴为该人数的预测概率。每套分布的全部概率相加均为1。固定p=0.45的二项预测，其对应分位点范围为5—13人。</em></p>
+<p>到这里，同一份数据已经支持了三个层次的回答：用后验描述p，用后验面积回答目标问题，再用后验预测描述尚未出现的新数据。</p>
+<h2>九、真实研究怎样使用后验概率？</h2>
+<p>2024年发表的LUMINOSITY研究是一项多中心、非随机、两阶段Ⅱ期试验，研究Telisotuzumab vedotin治疗既往接受过治疗的晚期非小细胞肺癌。它将确认完全或部分缓解定义为客观缓解，在第一阶段计算“总体客观缓解率超过25%”的后验概率；低于10%时按无效停止，高于70%时进入扩展<sup>[8]</sup>。</p>
+<p>第三次期中分析时，非鳞、EGFR野生型队列该概率为91%，进入扩展；鳞癌队列为9.3%，按无效停止。最终主要分析中，前一人群172人接受给药、161人进入疗效分析，客观缓解率为28.6%，原文报告的95%置信区间为21.7%—36.2%<sup>[8]</sup>。</p>
+<p>这里的期中决策使用贝叶斯后验概率，最终缓解率附的是原文报告的置信区间。</p>
+<p>这个实例展示了后验概率怎样进入研究决策：先规定目标，再用数据更新对总体率的认识，最后根据后验概率决定继续扩展或停止。本文计算“总体缓解率超过40%的概率”，就是这一思路的基本演示。</p>
+<p>原文：<a href="https://doi.org/10.1200/JCO.24.00720" target="_blank" rel="noopener">https://doi.org/10.1200/JCO.24.00720</a></p>
+<h2>本篇讲了哪些知识？</h2>
+<ul><li><strong>贝叶斯公式将先验与似然结合，经归一化得到后验。</strong> 先验表达更新前的认识；似然固定已观察数据，比较候选解释与数据的相容程度；后验表达纳入当前数据后的认识。</li><li><strong>Gamma函数帮助计算Beta密度的归一化常数。</strong> B(a,b)=Γ(a)Γ(b)/Γ(a+b)；Gamma分布描述正连续随机量，将两个独立且同率的Gamma变量中的一个除以二者之和，可构造Beta变量。</li><li><strong>Beta分布可以描述0到1之间的连续比例或概率参数，其曲线高度是密度、区间面积是概率。</strong> 均值由a/(a+b)给出；均值相同时，a+b越大，方差越小。</li><li><strong>Beta是二项模型中概率参数p的共轭先验。</strong> 观察到x次缓解和n−x次未缓解后，后验仍为Beta分布，两个形状参数分别更新为a+x和b+n−x。</li><li><strong>后验均值、可信区间和目标概率，是对同一后验的不同概括。</strong> 可信区间的95%是给定数据、模型和先验后的参数概率，置信区间的95%则对应重复抽样的覆盖水平；目标概率对应预先定义的参数范围。</li><li><strong>R分布函数的d、p、q、r分别对应四种任务。</strong> d求密度或概率质量，p求累计概率，q求分位点，r生成随机数；读函数名时同时辨认分布和任务。</li><li><strong>先验的来源与敏感性都是分析的一部分。</strong> 合理更换先验后结果怎样变化，需要实际计算；历史信息的借用需要可比性依据。</li><li><strong>预测未来人数，需要同时考虑参数不确定性与新数据的随机波动。</strong> 本例将二项预测按Beta后验加权，得到Beta–二项后验预测分布；它与总体率的后验分布回答不同问题。</li></ul>
+<p>回到开头：45/100给出了45%的样本率。贝叶斯分析进一步把对总体率的认识写成一个完整分布，使“估计多大、超过目标的概率多少、未来会出现什么”能够连续地算下去。</p>
+<h2>配套练习</h2>
+<p>这次准备了R、Python和MATLAB三套脚本，用自己熟悉的一种跑通即可。先核对Beta(46,56)、35.60%—54.78%的可信区间和84.98%的目标概率，再看未来20人的完整预测概率表。</p>
+<p>配套练习先复算硬币例子的0.36与0.64，再按同一更新思路进入Beta与单率分析。</p>
+<p>下载配套练习并解压后，先读其中的README。R打开“统计课堂_单率贝叶斯.Rproj”；Python在Spyder中打开“代码/bayes_rate.py”；MATLAB打开“代码/bayes_rate.m”。三份代码按同一问题分节，输入来自同一份汇总数据。</p>
+<p>可以做两个改动练习：保持100人的观察人数，将缓解人数改为60，看看后验与目标概率怎样变化；再保持原来的45/100，只改变未来人数，比较参数后验与人数预测各自发生了什么变化。每次改动前先说明自己改变的是哪一个统计对象。</p>
+<p>本篇完整项目：</p>
+<p><a href="https://github.com/fuyuming/statistics-classroom/tree/main/stats_classroom/bayes_single_proportion" target="_blank" rel="noopener">https://github.com/fuyuming/statistics-classroom/tree/main/stats_classroom/bayes_single_proportion</a></p>
+<p>单独下载本篇三语练习ZIP：</p>
+<p><a href="https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/bayes_single_proportion/bayes_single_proportion.zip" target="_blank" rel="noopener">https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/bayes_single_proportion/bayes_single_proportion.zip</a></p>
+<p>解压后进入“单率贝叶斯_三语练习”，先读README，再打开对应语言的脚本。</p>
+<p>系列仓库入口：</p>
+<p><a href="https://github.com/fuyuming/statistics-classroom" target="_blank" rel="noopener">https://github.com/fuyuming/statistics-classroom</a></p>
+<p>仓库ZIP入口：</p>
+<p><a href="https://github.com/fuyuming/statistics-classroom/archive/refs/heads/main.zip" target="_blank" rel="noopener">https://github.com/fuyuming/statistics-classroom/archive/refs/heads/main.zip</a></p>
+<p>如果下载整个仓库ZIP，解压后进入“stats_classroom/bayes_single_proportion/配套练习”，先读README。</p>
+<p>这里是“明哥的微生物世界”，一起把统计问题读清楚、算明白。</p>
+<h2>参考文献</h2>
+<p>[1] Johnson AA, Ott MQ, Dogucu M. <em>Bayes Rules! An Introduction to Applied Bayesian Modeling</em>. Chapter 2: Bayes’ Rule. <a href="https://www.bayesrulesbook.com/chapter-2.html" target="_blank" rel="noopener">https://www.bayesrulesbook.com/chapter-2.html</a></p>
+<p>[2] Johnson AA, Ott MQ, Dogucu M. <em>Bayes Rules! An Introduction to Applied Bayesian Modeling</em>. Chapter 3: The Beta-Binomial Bayesian Model. <a href="https://www.bayesrulesbook.com/chapter-3.html" target="_blank" rel="noopener">https://www.bayesrulesbook.com/chapter-3.html</a></p>
+<p>[3] R Core Team. Special Functions of Mathematics. <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/Special.html" target="_blank" rel="noopener">https://stat.ethz.ch/R-manual/R-devel/library/base/html/Special.html</a></p>
+<p>[4] R Core Team. The Gamma Distribution. <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/GammaDist.html" target="_blank" rel="noopener">https://stat.ethz.ch/R-manual/R-devel/library/stats/html/GammaDist.html</a></p>
+<p>[5] Duke University. <em>Some Notes on Gamma Processes</em>. 2014, §1.1. <a href="https://www2.stat.duke.edu/courses/Spring14/sta961.01/lec/gamproc.pdf" target="_blank" rel="noopener">https://www2.stat.duke.edu/courses/Spring14/sta961.01/lec/gamproc.pdf</a></p>
+<p>[6] R Core Team. The Beta Distribution. <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Beta.html" target="_blank" rel="noopener">https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Beta.html</a></p>
+<p>[7] Johnson AA, Ott MQ, Dogucu M. <em>Bayes Rules! An Introduction to Applied Bayesian Modeling</em>. Chapter 8: Posterior Inference &amp; Prediction. <a href="https://www.bayesrulesbook.com/chapter-8.html" target="_blank" rel="noopener">https://www.bayesrulesbook.com/chapter-8.html</a></p>
+<p>[8] Camidge DR, Bar J, Horinouchi H, et al. Telisotuzumab Vedotin Monotherapy in Patients With Previously Treated c-Met Protein–Overexpressing Advanced Nonsquamous EGFR-Wildtype Non–Small Cell Lung Cancer in the Phase II LUMINOSITY Trial. <em>Journal of Clinical Oncology</em>. 2024;42(25):3000–3011. <a href="https://doi.org/10.1200/JCO.24.00720" target="_blank" rel="noopener">https://doi.org/10.1200/JCO.24.00720</a></p></main></body></html>

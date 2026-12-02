@@ -1,0 +1,12 @@
+"metric","value"
+"Gamma_2",1
+"Gamma_4",6
+"Beta_2_2",0.166666666666667
+"Beta_2_2_gamma_ratio",0.166666666666667
+"Gamma_density_shape2_rate1_x1",0.367879441171442
+"Beta_density_2_2_x0.5",1.5
+"Beta_cdf_2_2_x0.4",0.352
+"Beta_cdf_2_2_x0.6",0.648
+"Beta_interval_2_2_0.4_0.6",0.296
+"Beta_q_2_2_0.975",0.905700675949754
+"Beta_cdf_at_q_2_2_0.975",0.975
