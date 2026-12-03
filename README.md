@@ -2,6 +2,18 @@
 
 按篇号找到你正在读的文章。点题目读正文，点“脚本目录”进入可运行的代码所在文件夹。数据和运行方法见同一行的“数据与说明”。同一篇有多种语言时，建议选一种跟着例题复算。
 
+## 第51篇正文与练习
+
+**[数据变换怎么选？从平方根、对数到变换后的检验](stats_classroom/article51_data_transformation/公众号稿.md)** 用三种储存条件的独立样本，对照原值与ln值的形态、方差、ANOVA、t检验与秩检验。
+
+[只下载第51篇练习（ZIP）](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article51_data_transformation/article51.zip) · [第51篇脚本目录](stats_classroom/article51_data_transformation/练习项目/) · [数据与运行说明](stats_classroom/article51_data_transformation/练习项目/README.md)
+
+## 第50篇正文与练习
+
+**[只有两个组，单因素方差分析为什么会得到F＝t²？](stats_classroom/article50_two_groups_t_f/公众号稿.md)** 从组间与组内平方和推导两组F＝t²，再用同一数据对应共同方差与Welch两套分析。
+
+[只下载第50篇练习（ZIP）](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article50_two_groups_t_f/%E7%AC%AC50%E7%AF%87%E7%BB%83%E4%B9%A0.zip) · [第50篇脚本目录](stats_classroom/article50_two_groups_t_f/练习项目/代码/) · [数据与运行说明](stats_classroom/article50_two_groups_t_f/练习项目/README.md)
+
 ## 第49篇正文与练习
 
 **[各组样本量不等，Tukey–Kramer怎样比较均数？Tukey HSD与SNK的整族误报率有何不同？](stats_classroom/article49_tukey_calibration/公众号稿.md)** 用四种支架的数据复算六对比较，再模拟哪些情况下会误报。
