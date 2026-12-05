@@ -90,6 +90,7 @@ Hc = H / C;
 H_from_B = B / s0_squared;
 Hc_from_B = B / sc_squared;
 C_from_variance = sc_squared / s0_squared;
+% tol仅用于浮点数值核对，不是显著性水平alpha。
 tol = 1e-10;
 fprintf('实际秩方差/基准方差=%.10f；与C一致：%d\n', ...
     C_from_variance,abs(C_from_variance-C)<tol);
@@ -105,8 +106,7 @@ fprintf('B/s0_squared=%.11f; B/sc_squared=%.11f; 方差路径与秩和路径一�
 %% 5. 原生KW核对：第二个返回值是统计结果表
 % 'off'关闭原生图；原生统计量已做并列校正。
 [P_native, native_table] = kruskalwallis(x, g, 'off');
-% 结果表第2行是组间比较，第5列是 Chi-sq，交叉处就是并列校正后的 H。
-% native_table是单元格结果表；第2行第5列是并列校正后的H。
+% native_table第2行第5列是组间 Chi-sq，即并列校正后的H。
 % 花括号{}取出格中的数值，供下面格式化显示。
 H_native = native_table{2,5};
 fprintf('MATLAB原生：Hc=%.8f; P=%.10g\n', H_native,P_native);
@@ -120,8 +120,8 @@ disp('平均秩描述方向；整体P尚未定位具体组对。');
 %% 6. 完整四级构成：Pearson χ²与期望频数
 counts34 = zeros(3,4);
 for i = 1:height(d)
-    % 逻辑索引按组名定位行，等级定位列。
-    counts34(groups == d.group(i), d.level(i)) = d.count(i);
+    % 逻辑索引按组名定位行、等级定位列，并累加而非覆盖频数。
+    counts34(groups == d.group(i), d.level(i)) = counts34(groups == d.group(i), d.level(i)) + d.count(i);
 end
 disp('完整四级频数表（行=方案，列=疗效等级）：');
 disp(array2table(counts34,'VariableNames',{'无效','好转','显效','痊愈'},'RowNames',cellstr(groups)));
@@ -141,10 +141,15 @@ disp('带CSV组名/疗效名的3x4期望频数E：');
 disp(array2table(expected34,'VariableNames',{'无效','好转','显效','痊愈'},'RowNames',cellstr(groups)));
 disp('带CSV组名/疗效名的3x4各格贡献Q=(O-E)^2/E：');
 disp(array2table(Q34,'VariableNames',{'无效','好转','显效','痊愈'},'RowNames',cellstr(groups)));
-q34_ok = abs(sum(Q34,'all') - chi34) < 1e-10;
+q34_ok = abs(sum(Q34,'all') - chi34) < tol;
 fprintf('3x4 sum(Q)=%.12f；与原生X2差=%.3g；一致：%d\n',sum(Q34,'all'),abs(sum(Q34,'all')-chi34),q34_ok);
 west_i = find(groups == "西药组",1);
 fprintf('正文示范格（完整西药组-显效）：O=%g; E=%.12f; Q=%.12f\n',counts34(west_i,3),expected34(west_i,3),Q34(west_i,3));
+if p34 < alpha
+    fprintf('按alpha=%.2f，拒绝三组总体的四类疗效构成相同的原假设（Pearson整体P=%.10g）。\n',alpha,p34);
+else
+    fprintf('按alpha=%.2f，尚无充分证据拒绝三组总体的四类疗效构成相同（Pearson整体P=%.10g）。\n',alpha,p34);
+end
 
 %% 7. 严格单调改编码：间隔变化，顺序和频数不变
 new_codes = [1; 2; 5; 10];
@@ -152,5 +157,8 @@ x_recoded = new_codes(x);
 [P_recoded, recoded_table] = kruskalwallis(x_recoded, g, 'off');
 H_recoded = recoded_table{2,5};
 fprintf('改为1,2,5,10：Hc=%.8f; P=%.10g\n', H_recoded,P_recoded);
-fprintf('改编码与原编码的H差=%.3g; P差=%.3g\n', H_recoded-H_native,P_recoded-P_native);
+h_diff = H_recoded-H_native;
+p_diff = P_recoded-P_native;
+fprintf('改编码与原编码的H差=%.3g; P差=%.3g；数值核对一致（tol=%.1g）：%d\n', h_diff,p_diff,tol,abs(h_diff)<tol && abs(p_diff)<tol);
+disp('严格递增改编码保留所有秩次和并列关系，因此KW统计量与P应保持不变。');
 

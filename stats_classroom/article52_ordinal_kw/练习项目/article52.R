@@ -57,6 +57,7 @@ Hc <- H / C
 H_from_B <- B / s0_squared
 Hc_from_B <- B / sc_squared
 C_from_variance <- sc_squared / s0_squared
+# tol仅用于浮点数值核对，不是显著性水平alpha。
 tol <- 1e-10
 cat(sprintf("实际秩方差/基准方差=%.10f；与C一致：%s\n",
             C_from_variance, abs(C_from_variance-C) < tol))
@@ -83,8 +84,8 @@ cat("平均秩描述方向；整体P尚未定位具体组对。\n")
 # ---- 6. 完整四级构成：Pearson χ²与期望频数 ----
 counts34 <- matrix(0, nrow=length(groups), ncol=4, dimnames=list(groups, c("无效","好转","显效","痊愈")))
 for (i in seq_len(nrow(d))) {
-  # 用组名和等级作为行列索引，把频数放回3×4表。
-  counts34[d$group[i], d$level[i]] <- d$count[i]
+  # 用组名和等级定位，并累加频数；重复组-等级行也不会覆盖。
+  counts34[d$group[i], d$level[i]] <- counts34[d$group[i], d$level[i]] + d$count[i]
 }
 print(counts34)
 # correct=FALSE明确采用未作连续性校正的Pearson检验。
@@ -104,6 +105,11 @@ full_q_ok <- abs(sum(q_full) - unname(fit_full$statistic)) < tol
 cat(sprintf("完整3x4 sum(Q)=%.12f；与原生X²差=%.3g；一致：%s\n", sum(q_full), abs(sum(q_full)-unname(fit_full$statistic)), full_q_ok))
 west_i <- match("西药组", groups)
 cat(sprintf("正文示范格（完整西药组-显效）：O=%g; E=%.12f; Q=%.12f\n", counts34[west_i,3], expected_full[west_i,3], q_full[west_i,3]))
+if (fit_full$p.value < alpha) {
+  cat(sprintf("按alpha=%.2f，拒绝三组总体的四类疗效构成相同的原假设（Pearson整体P=%.10g）。\n", alpha, fit_full$p.value))
+} else {
+  cat(sprintf("按alpha=%.2f，尚无充分证据拒绝三组总体的四类疗效构成相同（Pearson整体P=%.10g）。\n", alpha, fit_full$p.value))
+}
 
 # ---- 7. 严格单调改编码：改变间隔，保留顺序与频数 ----
 # R索引从1开始，原编码可直接作为1,2,5,10向量的下标。
@@ -111,5 +117,8 @@ new_codes <- c(1, 2, 5, 10)
 x_recoded <- new_codes[x]
 recoded <- kruskal.test(x_recoded, g)
 print(recoded)
-cat("改编码与原编码的H差：", unname(recoded$statistic - native$statistic), "\n")
-cat("改编码与原编码的P差：", recoded$p.value - native$p.value, "\n")
+h_diff <- unname(recoded$statistic - native$statistic)
+p_diff <- recoded$p.value - native$p.value
+cat("改编码与原编码的H差：", h_diff, "；P差：", p_diff,
+    "；数值核对一致（tol=", tol, "）：", abs(h_diff) < tol && abs(p_diff) < tol, "\n", sep = "")
+cat("严格递增改编码保留所有秩次和并列关系，因此KW统计量与P应保持不变。\n")

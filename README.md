@@ -4,7 +4,7 @@
 
 ## 第52篇练习
 
-**四级疗效怎样比较？从构成比到Kruskal–Wallis检验** 从254人的四级频数表复算构成χ²、中秩、H与并列校正，再核对改编码后的结果。
+**四级疗效怎样比较？从构成比到Kruskal–Wallis检验** 从254人的四级频数表复算构成χ²、中秩、H与并列校正，再核对改编码后的结果。R、Python、MATLAB均原生计算，按七节练习对照正文，运行说明和预期输出见下方README。
 
 [只下载第52篇练习（ZIP）](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article52_ordinal_kw/%E7%BB%9F%E8%AE%A1%E8%AF%BE%E5%A0%8252_%E6%9C%89%E5%BA%8F%E7%AD%89%E7%BA%A7%E4%B8%8EKW_%E7%BB%83%E4%B9%A0.zip) · [第52篇脚本目录](stats_classroom/article52_ordinal_kw/练习项目/) · [数据与运行说明](stats_classroom/article52_ordinal_kw/练习项目/README.md) · [项目目录](stats_classroom/article52_ordinal_kw/)
 
@@ -78,6 +78,7 @@
 | 46 | [多组均数怎样比较？LSD、Tukey、Dunnett和SNK怎么选](https://mp.weixin.qq.com/s?__biz=MzkxODE4ODY2OA==&mid=2247484474&idx=1&sn=cd39c4f9d8982968fdb741c8e15aee6b) | [脚本目录](stats_classroom/article46_posthoc_selection/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/article46_posthoc_selection/) |
 | 47 | [方差分析的差异有多大？η²、ω²与偏η²怎样理解？](https://mp.weixin.qq.com/s?__biz=MzkxODE4ODY2OA==&mid=2247484475&idx=1&sn=91bca6085aa708964f977a70314404cf) | [R](stats_classroom/article47_anova_effect_sizes/%E7%BB%83%E4%B9%A0%E9%A1%B9%E7%9B%AE/R/) · [Python](stats_classroom/article47_anova_effect_sizes/%E7%BB%83%E4%B9%A0%E9%A1%B9%E7%9B%AE/Python/) · [MATLAB](stats_classroom/article47_anova_effect_sizes/%E7%BB%83%E4%B9%A0%E9%A1%B9%E7%9B%AE/MATLAB/) | [项目说明](stats_classroom/article47_anova_effect_sizes/) |
 | 48 | [Kruskal–Wallis检验：H统计量从哪里来，精确P值与χ²近似怎样算？](stats_classroom/article48_kruskal_wallis/%E5%85%AC%E4%BC%97%E5%8F%B7%E7%A8%BF.md)（仓库正文） | [脚本目录](stats_classroom/article48_kruskal_wallis/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/article48_kruskal_wallis/) |
+| 52 | 四级疗效怎样比较？从构成比到Kruskal–Wallis检验 | [R / Python / MATLAB脚本](stats_classroom/article52_ordinal_kw/练习项目/) | [数据与运行说明](stats_classroom/article52_ordinal_kw/练习项目/README.md) · [独立ZIP](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article52_ordinal_kw/%E7%BB%9F%E8%AE%A1%E8%AF%BE%E5%A0%8252_%E6%9C%89%E5%BA%8F%E7%AD%89%E7%BA%A7%E4%B8%8EKW_%E7%BB%83%E4%B9%A0.zip) |
 
 [下载整个仓库（ZIP）](https://github.com/fuyuming/statistics-classroom/archive/refs/heads/main.zip)
 

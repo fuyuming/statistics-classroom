@@ -86,6 +86,7 @@ Hc = H / C
 H_from_B = B / s0_squared
 Hc_from_B = B / sc_squared
 C_from_variance = sc_squared / s0_squared
+# tol仅用于浮点数值核对，不是显著性水平alpha。
 tol = 1e-10
 print(f"实际秩方差/基准方差={C_from_variance:.10f}；与C一致：{abs(C_from_variance-C)<tol}")
 # 三组对应自由度2；sf取卡方分布的右尾概率。
@@ -97,12 +98,12 @@ print(f"B={B:.11f}; s0_squared={s0_squared:.11f}; sc_squared={sc_squared:.11f}; 
 print(f"B/s0_squared={H_from_B:.11f}; B/sc_squared={Hc_from_B:.11f}; 方差路径与秩和路径一致：H={abs(H_from_B-H)<tol}，Hc={abs(Hc_from_B-Hc)<tol}")
 
 # %% 5. 由原生KW函数核对：它的statistic已经做了并列校正
+# 按组拆成三个数组，作为SciPy kruskal的三个位置参数。
 samples = []
 for name in groups:
     samples.append(x[g == name])
-# samples 按组保存三个数组。这里的 * 把它们分别传入函数，等同于
+# *samples将列表中的三个数组分别传入，等同于
 # kruskal(samples[0], samples[1], samples[2])。
-# samples是三个组的数组组成的列表；*把它展开为kruskal的三个组参数。
 # 返回对象的statistic是已校正H，pvalue是卡方近似P。
 native = kruskal(*samples)
 print(f"SciPy原生：Hc={native.statistic:.8f}; P={native.pvalue:.10g}")
@@ -123,6 +124,7 @@ counts34 = pd.crosstab(
 # reindex明确行列顺序；列标签1、2、3、4依次为无效、好转、显效、痊愈。
 counts34 = counts34.reindex(index=groups, columns=[1, 2, 3, 4], fill_value=0)
 print(counts34)
+# 返回值依次为Pearson X2、P、自由度、期望频数；correction=False关闭连续性校正。
 stat, pvalue, df_tab, expected = chi2_contingency(counts34.to_numpy(), correction=False)
 print(f"完整构成3x4 X2={stat:.12f}; df={df_tab}; P={pvalue:.12g}; min_expected={expected.min():.12f}")
 # E=(行合计×列合计)/N；Q=(O-E)^2/E是每格对Pearson X²的贡献。
@@ -133,9 +135,13 @@ print("完整构成3x4期望频数E（行=方案，列=疗效等级）：")
 print(expected_df.to_string(float_format=lambda z: f"{z:.12f}"))
 print("完整构成3x4各格贡献Q=(O-E)^2/E：")
 print(q_df.to_string(float_format=lambda z: f"{z:.12f}"))
-q_matches = np.isclose(q_df.to_numpy().sum(), stat, rtol=0, atol=1e-10)
+q_matches = np.isclose(q_df.to_numpy().sum(), stat, rtol=0, atol=tol)
 print(f"完整构成3x4 sum(Q)={q_df.to_numpy().sum():.12f}；与原生X²差={abs(q_df.to_numpy().sum()-stat):.3g}；一致：{str(q_matches).lower()}")
 print(f"正文示范格（完整西药组-显效）：O={counts34.loc['西药组',3]:g}; E={expected_df.loc['西药组','显效']:.12f}; Q={q_df.loc['西药组','显效']:.12f}")
+if pvalue < alpha:
+    print(f"按alpha={alpha}，拒绝三组总体的四类疗效构成相同的原假设（Pearson整体P={pvalue:.10g}）。")
+else:
+    print(f"按alpha={alpha}，尚无充分证据拒绝三组总体的四类疗效构成相同（Pearson整体P={pvalue:.10g}）。")
 
 # %% 7. 改编码练习：只改变间隔，保留次序和所有频数
 # 数组索引从0开始，所以原编码1/2/3/4先减1。
@@ -146,4 +152,7 @@ for name in groups:
     recoded_samples.append(x_recoded[g == name])
 recoded = kruskal(*recoded_samples)
 print(f"改为1,2,5,10：Hc={recoded.statistic:.8f}; P={recoded.pvalue:.10g}")
-print(f"与原编码的H差={recoded.statistic-native.statistic:.3g}; P差={recoded.pvalue-native.pvalue:.3g}")
+h_diff = recoded.statistic - native.statistic
+p_diff = recoded.pvalue - native.pvalue
+print(f"与原编码的H差={h_diff:.3g}; P差={p_diff:.3g}；数值核对一致（tol={tol}）：{bool(abs(h_diff) < tol and abs(p_diff) < tol)}")
+print("严格递增改编码保留所有秩次和并列关系，因此KW统计量与P应保持不变。")
