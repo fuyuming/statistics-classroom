@@ -1,0 +1,2 @@
+seed,n_draws,margin,credible_level,null_prior_a,null_prior_b,prior_prob_H1
+20261205,1000000,0.10,0.95,1,1,0.5

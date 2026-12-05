@@ -1,0 +1,231 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>45%和60%，差异有多大？——两个独立率的贝叶斯比较</title><style>*{box-sizing:border-box}body{margin:0;background:#f1f4f3;color:#27343a;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}main{max-width:720px;margin:24px auto;padding:32px 36px 56px;background:#fff;border-top:5px solid #258dcc}.brand{display:flex;align-items:center;gap:12px;color:#258dcc;font-size:14px;letter-spacing:.04em}.brand img{width:48px;height:48px;border-radius:50%}h1{font-size:30px;line-height:1.45;color:#0000F5;margin:26px 0 20px}h2{font-size:22px;line-height:1.5;color:#0000F5;border-left:4px solid #58b9ed;padding-left:13px;margin:42px 0 20px}h3{font-size:19px;line-height:1.55;color:#0000F5;margin:30px 0 14px}p{font-size:17px;line-height:1.95;margin:19px 0;text-align:justify}strong{color:#27343a;font-weight:700}blockquote{margin:20px 0 30px;padding:10px 18px;background:#f0f8ff;border-left:2px solid #58b9ed}blockquote p{font-size:14px;line-height:1.9;margin:8px 0;color:#53666c}a{color:#258dcc;text-decoration:none;border-bottom:1px solid #b9def5}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;background:#f0f8ff;color:#1769aa;padding:1px 5px;border-radius:4px}pre{background:#f7faf9;border:1px solid #e4ecea;border-radius:6px;padding:12px 14px;overflow-x:auto}pre code{background:none;padding:0;font-size:14px;line-height:1.7}div.formula{background:#f7faf9;border-left:3px solid #58b9ed;padding:12px 16px;margin:20px 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:17px;color:#1769aa;text-align:center;line-height:1.9}ul,ol{font-size:17px;line-height:1.95;margin:18px 0;padding-left:26px}li{margin:8px 0}table{width:100%;border-collapse:collapse;margin:24px 0;font-size:15px}th,td{border-bottom:1px solid #e4ecea;padding:9px 10px;text-align:left;line-height:1.7}th{background:#f0f8ff;color:#1769aa;font-weight:650}footer{border-top:1px solid #dfe8e6;margin-top:36px;padding-top:16px;font-size:12px;color:#758787;line-height:1.8}@media(max-width:600px){body{background:#fff}main{margin:0;padding:24px 22px 40px;border-top-width:4px}h1{font-size:27px}h2{font-size:21px}h3{font-size:18px}p,ul,ol{font-size:16px;line-height:1.95}table{font-size:14px}}main > p img{display:block;width:100%;height:auto;margin:24px 0 8px;border:1px solid #e4ecea}main > p:has(img){margin:25px -12px 4px}main > p:has(img) a{border:0;display:block}main > p.caption > em{display:block;font-size:13px;line-height:1.8;font-style:normal;color:#657a7d;text-align:left;margin:0 0 28px}@media(max-width:600px){main > p:has(img){margin-left:-12px;margin-right:-12px}}a{overflow-wrap:anywhere}table{display:block;overflow-x:auto}blockquote p{font-size:16px}hr{border:0;border-top:1px solid #dfe8e6;margin:30px 0}</style><style>
+body{background:#fff;color:#242830}main{max-width:680px;border-top:0}h1{color:#242830}h2,h3{color:#0000F5}p{text-align:left}sup{font-size:.7em;line-height:0}pre{white-space:pre-wrap;overflow-wrap:break-word;word-break:normal}pre code{font-size:12px}code{overflow-wrap:anywhere}table{display:table;table-layout:fixed;width:100%;font-size:13px}th,td{padding:8px 4px;overflow-wrap:anywhere;text-align:left;vertical-align:top}main>p img{border:0}main>p:has(img){margin-left:0;margin-right:0}main>p.caption>em{font-size:13px;color:#65717e;line-height:1.8}blockquote p{font-size:14px}.brand{color:#44505d}
+@media(max-width:600px){main{padding:22px 18px 40px}h1{font-size:25px}h2{font-size:21px}h3{font-size:18px}p{font-size:16px}table{font-size:12px}}
+</style><style>sub{font-size:.75em;line-height:0;vertical-align:sub}</style></head><body><main><div class="brand">明哥的微生物世界 · 统计课&amp;贝叶斯统计</div><h1>45%和60%，差异有多大？——两个独立率的贝叶斯比较</h1><blockquote><p>明哥的微生物世界 · 统计课&amp;贝叶斯统计 · 02 独立两率篇</p><p>摘要：从两组各100人、分别45人和60人缓解出发，先得到率差的后验、等尾可信区间和HDI，再计算B组更高、至少高出10个百分点的概率。随后用贝叶斯因子比较“两组共用一个率”与“两组各有一个率”，分清参数估计、后验概率和假设检验。配套提供三语计算与专用函数对照。</p></blockquote>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/00_%E4%B8%A4%E7%8E%87%E5%B0%81%E9%9D%A2.png" alt="统计课&amp;贝叶斯统计02封面：45%和60%，差异有多大"></p>
+<p>大家好，我是明哥。</p>
+<p>上一篇，我们从“100人中45人缓解”出发，学习了怎样用Beta分布表达对一个总体缓解率的认识，并用数据更新它。</p>
+<p>这次把问题向前推进一步：<strong>A组100人中45人缓解，B组100人中60人缓解，我们怎样比较两个总体缓解率？</strong></p>
+<p>它对应本科《概率与医学统计学》中两个独立样本率的比较。在原来的统计学习中，我们会用到两个率的差、置信区间，以及χ²检验等方法。沿着贝叶斯思路，我们先得到两个总体率的后验，再把关心的“差”算出来。</p>
+<p>前半篇先让两组各有一个总体率，估计它们的差；后半篇再引入“两组共用一个率”的模型，用贝叶斯因子比较两个模型。</p>
+<p>样本率相差15个百分点，这个数很直观。但它还没有表达抽样带来的不确定性。我们要进一步回答：差异有哪些比较可信的取值？B组更高的后验概率是多少？如果希望B组至少高出10个百分点，这个目标又有多大把握？</p>
+<h2>一、先把比较的问题写完整</h2>
+<p>设有200名符合相同入选标准的受试者，随机分到A、B两个独立组，各100人。两组分别接受相应处理，全部完成28天观察，按预先规定的同一标准判断是否缓解。每人只记录一次“缓解或未缓解”。这是本文用于学习计算的教学设例。</p>
+<p>表1列出观察结果，分母都是各组完成观察的100人。</p>
+<p class="caption"><em>表1｜两组28天缓解情况。</em></p>
+<table><thead><tr><th>组别</th><th>缓解人数</th><th>未缓解人数</th><th>总人数</th><th>样本缓解率</th></tr></thead><tbody><tr><td>A</td><td>45</td><td>55</td><td>100</td><td>45%</td></tr><tr><td>B</td><td>60</td><td>40</td><td>100</td><td>60%</td></tr></tbody></table>
+<p>用p<sub>A</sub>、p<sub>B</sub>表示在各组对应处理和同样观察条件下的总体缓解概率，本文简称为总体缓解率。给定各自的概率后，组内不同受试者的结局相互独立，并共享该组的缓解概率；两组数据也相互独立。</p>
+<p>令X<sub>A</sub>、X<sub>B</sub>分别表示两组的缓解人数，式（1）把这两个计数问题写成二项模型。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%85%AC%E5%BC%8F01.png" alt="式（1）：两组缓解人数各服从二项分布" style="width:161.0px;max-width:100%;height:auto;margin:18px auto 8px"></p>
+<p class="caption"><em>式（1）｜本例观察到X<sub>A</sub>=45、X<sub>B</sub>=60；每组人数均为100。</em></p>
+<p>我们把比较方向固定为“B减A”，用希腊字母Δ（delta）表示总体率差。式（2）给出定义。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%85%AC%E5%BC%8F02.png" alt="式（2）：总体率差定义为B组总体率减去A组总体率" style="width:88.33px;max-width:100%;height:auto;margin:18px auto 8px"></p>
+<p class="caption"><em>式（2）｜Δ&gt;0表示B组总体缓解率更高；Δ&lt;0表示A组更高。</em></p>
+<p>样本中的差是0.60−0.45=0.15，也就是<strong>15个百分点</strong>。这里“百分点”表示两个百分数的直接相减。本篇统一用它表达差异大小。</p>
+<p>在分析前，例题还约定：把总体缓解率至少增加10个百分点作为关心的目标。因此，我们先在两组各有一个总体率的双率模型H<sub>1</sub>中，计算Δ的后验分布、95%可信区间、P(Δ&gt;0｜D,H<sub>1</sub>)，以及P(Δ&gt;0.10｜D,H<sub>1</sub>)。D表示已经观察到的两组数据。后两项分别问“是否更高”和“是否高出足够多”。</p>
+<h2>二、先分别更新两个总体率</h2>
+<p>沿用上一篇的起点，为p<sub>A</sub>、p<sub>B</sub>分别指定Beta(1,1)先验，并令这两个先验相互独立。Beta(1,1)在0到1上具有均匀密度；独立则表示，先验中对一个率的判断不随另一个率的取值而改变。</p>
+<p>对二项数据，如果先验为Beta(a,b)，观察到n人中x人缓解，后验就是Beta(a+x,b+n−x)。先验和后验都属于Beta家族，这就是这里所说的<strong>共轭先验</strong>。本例的具体更新见式（3）。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%85%AC%E5%BC%8F03.png" alt="式（3）：A组后验为Beta46,56，B组后验为Beta61,41" style="width:210.67px;max-width:100%;height:auto;margin:18px auto 8px"></p>
+<p class="caption"><em>式（3）｜第一个形状参数加上缓解人数，第二个加上未缓解人数。D表示两组已经观察到的全部数据。</em></p>
+<p>两个先验独立，且两组似然分别只涉及本组的概率，联合后验也就分解成两个后验密度的乘积。式（4）写出这种关系，它是后面分别独立抽样的依据<sup>[1]</sup>。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%85%AC%E5%BC%8F04.png" alt="式（4）：两组总体率的联合后验分解为各自后验的乘积" style="width:140.0px;max-width:100%;height:auto;margin:18px auto 8px"></p>
+<p class="caption"><em>式（4）｜f表示密度。给定当前数据后，p<sub>A</sub>与p<sub>B</sub>在这个模型中仍然独立。</em></p>
+<p>现在我们得到的是两条完整的分布。图1将它们画在同一坐标中：A组后验靠左，B组后验靠右，每条曲线的面积都为1。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%9B%BE1_%E4%B8%A4%E7%BB%84%E5%90%8E%E9%AA%8C.png" alt="图1：A与B两组总体缓解率的后验密度"></p>
+<p class="caption"><em>图1｜A组为Beta(46,56)，B组为Beta(61,41)；虚线标出各自的后验均值。</em></p>
+<p>Beta(a,b)的均值为a/(a+b)。因此，A组后验均值为46/102≈45.10%，B组为61/102≈59.80%。两个值都比样本率略向50%靠近，这是本例Beta(1,1)先验参与更新后的结果。</p>
+<p>由期望的线性性质，率差的后验均值可以直接计算，如式（5）所示。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%85%AC%E5%BC%8F05.png" alt="式（5）：总体率差后验均值为15除以102" style="width:144.0px;max-width:100%;height:auto;margin:18px auto 8px"></p>
+<p class="caption"><em>式（5）｜率差的后验均值约为0.1471，即14.71个百分点。</em></p>
+<p>我们已经知道差异的中心在哪里。接下来要得到差异的范围，以及它超过指定阈值的概率。</p>
+<h2>三、从两个后验，得到“差”的后验</h2>
+<p>一个直接的办法是：<strong>从两个后验各抽一个可能的率，组成一对，再计算B减A；重复很多次。</strong></p>
+<p>例如，某一对抽到p<sub>A</sub>=0.44、p<sub>B</sub>=0.59，那么这一对对应的Δ就是0.15。这只是说明运算规则的一对取值。实际计算会按照两条Beta后验各自的密度抽样，使后验密度较高的区间被抽到更多次。</p>
+<p>用s给抽样编号，式（6）表示第s次抽样与作差的过程。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%85%AC%E5%BC%8F06.png" alt="式（6）：每次独立抽取两组后验概率并作差" style="width:134.33px;max-width:100%;height:auto;margin:18px auto 8px"></p>
+<p class="caption"><em>式（6）｜s=1,…,S；每一对中的两个抽样值独立，各次抽样也独立。上标(s)表示抽样编号。</em></p>
+<p>同一编号下的两个率，组成联合后验的一次抽样，作差后就对应一个Δ。患者仍是原来两个独立组，我们在电脑中增加的是对后验的抽样次数。</p>
+<p>图2画出联合后验中抽到的3000对取值。横轴是p<sub>A</sub>，纵轴是p<sub>B</sub>。每个点都对应一个可能的率差。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%9B%BE2_%E9%85%8D%E5%AF%B9%E5%8F%96%E5%B7%AE.png" alt="图2：联合后验抽样中的每个点对应一对总体率"></p>
+<p class="caption"><em>图2｜对角线p<sub>B</sub>=p<sub>A</sub>上方对应Δ&gt;0；直线p<sub>B</sub>=p<sub>A</sub>+0.10上方对应Δ&gt;0.10。</em></p>
+<p>图中的位置关系给出了计算方法：第一条线上方的点所占的比例，近似B更高的概率；第二条线上方的点所占的比例，近似B至少高出10个百分点的概率。图2用3000对抽样作示意，正式计算使用下面全部S对抽样。</p>
+<p>再把所有点对应的Δ单独收集起来，就得到了率差后验的抽样近似。因为两个Beta后验已经明确，我们可以直接从它们抽样。这个过程属于<strong>蒙特卡洛（Monte Carlo）计算</strong>：用大量随机抽样，近似分布及其概率、均值和分位点<sup>[1]</sup>。</p>
+<h2>四、用R计算率差后验</h2>
+<p>下面用S=1,000,000对独立抽样进行计算。随机种子固定为20261205，便于在相同软件环境中复现。</p>
+<p><code>rbeta()</code>的第一个参数是抽样次数，后两个参数是Beta分布的形状参数。上一篇提过的R四个分布函数前缀中，<code>d</code>计算密度或概率质量，<code>p</code>计算累计概率，<code>q</code>计算分位点，<code>r</code>生成随机数<sup>[2]</sup>。这里先用<code>rbeta()</code>从Beta后验抽样，得到差值，再用<code>quantile()</code>对这些差值取经验分位点。</p>
+<pre><code>set.seed(20261205)
+S &lt;- 1000000
+
+p_A &lt;- rbeta(S, 46, 56)
+p_B &lt;- rbeta(S, 61, 41)
+delta &lt;- p_B - p_A
+
+n_above_0 &lt;- sum(delta &gt; 0)
+n_above_10pp &lt;- sum(delta &gt; 0.10)
+above_0 &lt;- n_above_0 / length(delta)
+above_10pp &lt;- n_above_10pp / length(delta)
+
+result &lt;- c(
+  mean = mean(delta),
+  lower = unname(quantile(delta, 0.025)),
+  upper = unname(quantile(delta, 0.975)),
+  above_0 = above_0,
+  above_10pp = above_10pp
+)
+answer &lt;- data.frame(
+  metric = names(result),
+  value = round(unname(result), 6)
+)
+print(answer, row.names = FALSE)</code></pre>
+<p><code>delta &gt; 0</code>逐一判断率差是否大于0，<code>sum()</code>把满足条件的抽样次数加起来，<code>length(delta)</code>给出总抽样次数；两者相除，就是<code>above_0</code>。<code>above_10pp</code>同样计算Δ&gt;0.10的次数占比，其中<code>pp</code>是percentage points（百分点）的缩写。最后的<code>data.frame()</code>把指标名和结果排成两列。</p>
+<p>本节对应的<a href="https://github.com/fuyuming/statistics-classroom/blob/main/stats_classroom/bayes_two_proportions/配套练习/代码/bayes_two_rates.R" target="_blank" rel="noopener">完整R脚本</a>也按这几步计算，并输出<code>probability_counts.csv</code>，列出阈值、满足条件的次数、总抽样次数和比例。</p>
+<p>本次R运行的结果为：</p>
+<pre><code>     metric    value
+       mean 0.146981
+      lower 0.010873
+      upper 0.280304
+    above_0 0.982827
+ above_10pp 0.753391</code></pre>
+<h3>1. 差异有多大？</h3>
+<p><code>mean</code>是抽样近似得到的后验均值0.146981，与式（5）的解析结果0.147059很接近。换成百分点，两者四舍五入后都约为14.7。</p>
+<p><code>lower</code>和<code>upper</code>分别是Δ抽样值的2.5%与97.5%分位点。两侧各留出2.5%的后验概率，中间保留95%，所以这叫<strong>95%等尾可信区间</strong>。本次抽样得到约<strong>1.09—28.03个百分点</strong>。</p>
+<p>在本例的数据、先验和模型条件下，我们对总体率差的后验认识，有约95%的概率落在这个区间中。它同时表达了方向和大小：后验主要支持B组更高，而可能的优势幅度仍有较宽范围。</p>
+<p><strong>可信区间还有另一种常见取法：HDI。</strong> HDI是highest density interval（最高密度区间）的缩写；用于后验分布时，就是最高后验密度区间。对连续单峰的后验分布，95% HDI包含后验密度最高的一段取值，累计后验概率为95%；区间内的密度不低于区间外<sup>[3]</sup>。</p>
+<p>等尾区间让两侧各留相同的概率，HDI则按密度高低选择取值。<strong>两者都属于可信区间</strong>，在偏斜的后验分布中，端点可以明显不同。</p>
+<p>在R中，把刚才的率差抽样交给<code>bayestestR::hdi()</code>，就可以求HDI；所需包的安装方法见文末配套说明。<code>ci=0.95</code>指定后验概率质量，返回的<code>CI_low</code>与<code>CI_high</code>是区间下、上限。</p>
+<pre><code>hdi95 &lt;- bayestestR::hdi(delta, ci = 0.95)
+round(c(
+  lower = hdi95$CI_low,
+  upper = hdi95$CI_high
+), 6)</code></pre>
+<p>本次运行得到：</p>
+<pre><code>   lower    upper 
+0.013275 0.282570 </code></pre>
+<p>换成百分点，<strong>95% HDI约为1.33—28.26个百分点</strong>。它与等尾区间1.09—28.03比较接近，符合本例后验近似对称的形状。</p>
+<p>配套脚本同时展示了计算规则：先把Δ抽样值排序，让一个覆盖约95%样本的窗口沿着排序结果移动，选择最窄窗口的两个端点，近似连续单峰后验的HDI。这里两类区间都基于同一批后验抽样，端点是Monte Carlo近似。</p>
+<h3>2. B组更高的概率是多少？</h3>
+<p>这100万次后验抽样中，有982827次的Δ&gt;0。因此，<code>above_0 = 982827 / 1000000 = 0.982827</code>，约为<strong>98.3%</strong>。</p>
+<p>它表示在双率模型H<sub>1</sub>中，给定当前数据与参数先验，B组总体缓解率高于A组的后验概率。这里计数的是后验抽样次数。</p>
+<p>把上百万个差值画成分布，就得到图3。0右侧的面积，对应这个后验概率。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%9B%BE3_%E7%8E%87%E5%B7%AE%E5%90%8E%E9%AA%8C.png" alt="图3：总体率差的后验分布及0和10个百分点两个阈值"></p>
+<p class="caption"><em>图3｜横轴已换算为百分点；橙色部分为Δ&gt;10个百分点，蓝色与橙色合计为Δ&gt;0。两条横线分别标出95%等尾可信区间与95% HDI，线型与图例对应。</em></p>
+<h3>3. B组至少高出10个百分点的概率是多少？</h3>
+<p>同一批抽样中，有753391次的Δ&gt;0.10。因此，<code>above_10pp = 753391 / 1000000 = 0.753391</code>，约为<strong>75.3%</strong>，对应图3中10个百分点右侧的橙色面积。</p>
+<p>两个概率的差别有明确含义：Δ在0到10个百分点之间时，B组虽然更高，却还没有达到例题设定的目标。这个区域约占后验概率的22.9%。因此，“更高”有很高的后验支持，“高出至少10个百分点”的支持程度则较低。</p>
+<p>这里Δ的后验是连续分布，恰好等于0.10的概率为0，所以“至少0.10”与代码中的“大于0.10”给出相同概率。</p>
+<p>表2把核心问题和结果放在一起，计算均来自同一份率差后验。</p>
+<p class="caption"><em>表2｜双率模型下，本例率差的贝叶斯分析结果。区间和概率为上述R抽样结果的近似值。</em></p>
+<table><thead><tr><th>想回答的问题</th><th>使用的后验量</th><th>本例结果</th></tr></thead><tbody><tr><td>差异中心在哪里？</td><td>Δ的后验均值</td><td>约14.7个百分点</td></tr><tr><td>差异有哪些可信取值？</td><td>Δ的95%等尾可信区间</td><td>约1.09—28.03个百分点</td></tr><tr><td>高密度的可信范围在哪里？</td><td>Δ的95% HDI</td><td>约1.33—28.26个百分点</td></tr><tr><td>B组是否更高？</td><td>P(Δ&gt;0｜D,H<sub>1</sub>)</td><td>约98.3%</td></tr><tr><td>B组是否至少高出10个百分点？</td><td>P(Δ&gt;0.10｜D,H<sub>1</sub>)</td><td>约75.3%</td></tr></tbody></table>
+<h2>五、怎样用贝叶斯因子做假设检验？</h2>
+<p>前面的分析让两组各有一个总体率，分别更新，再推断率差Δ。在这个模型中，B组更高的后验概率约98.3%。</p>
+<p>如果问题改为“数据更支持两组具有相同总体率，还是各有自己的总体率”，我们就需要把两个假设都写成模型。</p>
+<h3>1. 先写清假设，再为每个假设建立模型</h3>
+<p>沿用前面的A组45/100、B组60/100及独立二项观察条件。本例要比较的两个假设是：<strong>H<sub>0</sub>：两组总体率相等；H<sub>1</sub>：两组总体率不相等。</strong> 它们在这个问题中互斥。</p>
+<p>在H<sub>0</sub>下，两组共用一个率p，为它指定Beta(1,1)先验；在H<sub>1</sub>下，两组各有一个率，分别使用相互独立的Beta(1,1)先验。式（7）同时写出假设内容与模型内的先验。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%85%AC%E5%BC%8F07.png" alt="式（7）：共享率模型H0与独立两率模型H1及各自先验" style="width:250.0px;max-width:100%;height:auto;margin:18px auto 8px"></p>
+<p class="caption"><em>式（7）｜H₀规定两率相等，H₁规定两率不等。H₁采用连续联合先验，相等那条线的概率为0；前面的率差后验在H₁中计算。</em></p>
+<p>这里将相等假设H<sub>0</sub>称为原假设，不等假设H<sub>1</sub>称为备择假设。更一般的贝叶斯因子也可以比较不同结构的候选模型，未必都写成“某参数相等或不等”这一对命题。传统p值检验关注H<sub>0</sub>成立时，得到当前或更极端统计量的概率；<strong>贝叶斯因子比较两个模型的边际似然</strong><sup>[4]</sup>。</p>
+<h3>2. 边际似然是什么，它怎样组成BF？</h3>
+<p>先回到“似然”。固定已经观察到的数据，再看不同参数取值分别给这份数据多大概率。例如，在H<sub>0</sub>下，暂取共同率p=0.5，就能计算“A组45/100、B组60/100”这份数据的概率；换一个p，数据概率也会变化。</p>
+<p>检验H<sub>0</sub>时，我们并不知道共同率p究竟是多少。这里为p指定了Beta(1,1)先验，于是可以把所有p取值下的数据概率，按这个先验加权平均。</p>
+<p><strong>边际似然是把一个模型内不同参数取值下的似然，按该模型的参数先验加权平均，得到这份数据在该模型下的概率</strong><sup>[4]</sup>。</p>
+<p>式（8）具体写出H<sub>0</sub>的计算：对0到1之间所有可能的p积分，得到m<sub>0</sub>(D)。在给定模型的参数更新中，它就是贝叶斯公式里用于归一化的分母<sup>[5]</sup>。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%85%AC%E5%BC%8F08.png" alt="式（8）：共享率模型H0的边际似然将未知共同率p按其先验积分掉" style="width:184.33px;max-width:100%;height:auto;margin:18px auto 8px"></p>
+<p class="caption"><em>式（8）｜D是两组已经观察到的计数；π₀(p)是H₀中共同率p的Beta(1,1)先验密度。积分后，p不再留在结果中。</em></p>
+<p>下面把两个边际似然算出来。数据D始终保留“A组45/100、B组60/100”这两个分组计数。先把两个二项组合数的乘积记作C；第一篇介绍过的Beta函数，正好能计算这里的积分。式（9）列出这两个记号。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%85%AC%E5%BC%8F09.png" alt="式（9）：两组二项组合数的公共因子与Beta函数积分定义" style="width:213.33px;max-width:100%;height:auto;margin:18px auto 8px"></p>
+<p class="caption"><em>式（9）｜C保留两组各自的计数方式；B(a,b)是Beta函数。</em></p>
+<p><strong>H<sub>0</sub>共用一个率p。</strong> 两组似然相乘后，缓解人数的指数相加为45+60=105，未缓解人数的指数相加为55+40=95。Beta(1,1)在0到1之间的密度为1，因此按先验平均，就是对这个似然直接积分，见式（10）。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%85%AC%E5%BC%8F10.png" alt="式（10）：共享率模型的似然及边际似然的逐步计算" style="width:212.33px;max-width:100%;height:auto;margin:18px auto 8px"></p>
+<p class="caption"><em>式（10）｜积分中的指数为105和95，对应Beta函数的两个参数为106和96。</em></p>
+<p><strong>H<sub>1</sub>让两组各有一个率。</strong> 两率的先验独立、密度都为1，可以分别对p<sub>A</sub>、p<sub>B</sub>积分，再将结果相乘。式（11）给出计算过程。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%85%AC%E5%BC%8F11.png" alt="式（11）：独立两率模型的边际似然分成两个Beta积分" style="width:237.67px;max-width:100%;height:auto;margin:18px auto 8px"></p>
+<p class="caption"><em>式（11）｜A组的45与55对应B(46,56)，B组的60与40对应B(61,41)。</em></p>
+<p>用R可以直接复算。<code>lchoose(n, x)</code>返回组合数的自然对数，<code>lbeta(a, b)</code>返回Beta函数的自然对数；先将对数相加，再用<code>exp()</code>还原概率，计算较稳定。这里B(1,1)=1，所以均匀先验的归一化常数不改变结果。</p>
+<pre><code># 两组组合数的乘积，先在对数尺度计算。
+log_C &lt;- lchoose(100, 45) +
+  lchoose(100, 60)
+
+# H0：共享率；H1：两个独立率。
+m0 &lt;- exp(log_C + lbeta(106, 96))
+m1 &lt;- exp(log_C +
+  lbeta(46, 56) + lbeta(61, 41))
+
+# 每行是一个模型下，这份分组数据的概率。
+print(data.frame(
+  model = c(&quot;H0&quot;, &quot;H1&quot;),
+  marginal = c(m0, m1)
+), digits = 9, row.names = FALSE)</code></pre>
+<p>实际输出为：</p>
+<pre><code> model       marginal
+    H0 5.95243419e-05
+    H1 9.80296049e-05</code></pre>
+<p>即m<sub>0</sub>(D)≈0.00005952，m<sub>1</sub>(D)≈0.00009803。两个模型计算的是同一份分组数据的概率，所以都保留相同的C；计算它们的比值时，C才会相消。</p>
+<p>现在，每个模型都给出了一个数据概率，便可以比较它们。</p>
+<p><strong>贝叶斯因子（Bayes factor，BF）是两个假设或模型的边际似然之比，用来量化同一份数据对一个假设相对于另一个假设提供了多少证据</strong><sup>[4]</sup>。</p>
+<p>本例用m<sub>1</sub>(D)除以m<sub>0</sub>(D)，得到BF<sub>10</sub>≈1.65。下标10指明“H<sub>1</sub>相对于H<sub>0</sub>”：大于1时数据偏向H<sub>1</sub>，小于1时偏向H<sub>0</sub>。式（12）把这个比值及其与模型赔率的关系写在一起<sup>[4]</sup>。</p>
+<p><img src="%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E5%85%AC%E5%BC%8F12.png" alt="式（12）：贝叶斯因子是两个模型边际似然之比，并将模型先验赔率更新为后验赔率" style="width:139.0px;max-width:100%;height:auto;margin:18px auto 8px"></p>
+<p class="caption"><em>式（12）｜BF把模型先验赔率更新为后验赔率。模型先验概率P(Hⱼ)，与模型内部率参数的Beta先验，分别描述两层认识。</em></p>
+<h3>3. 两独立率的贝叶斯检验，用哪个现成函数？</h3>
+<p><strong>R的BayesFactor包提供现成函数<code>contingencyTableBF()</code>。对于本例两组人数固定、结局为缓解/未缓解的2×2表，它直接计算两率相等与不等的贝叶斯因子</strong><sup>[6]</sup>。</p>
+<p>因为Δ=p<sub>B</sub>−p<sub>A</sub>，所以<strong>检验Δ=0，正是检验p<sub>A</sub>=p<sub>B</sub></strong>。这就把“率差的检验”与这个列联表函数接上了。</p>
+<p>把两组放在两行，把“缓解、未缓解”放在两列，调用函数即可得到BF；再设置两个模型的先验概率各为0.5，按式（12）计算后验模型概率：</p>
+<pre><code>tab &lt;- matrix(c(45, 55, 60, 40),
+              nrow = 2, byrow = TRUE)
+bf &lt;- BayesFactor::contingencyTableBF(
+  tab,
+  sampleType = &quot;indepMulti&quot;,
+  fixedMargin = &quot;rows&quot;,
+  priorConcentration = 1
+)
+BF10 &lt;- as.numeric(
+  BayesFactor::extractBF(
+    bf, onlybf = TRUE
+  )
+)
+prior_H1 &lt;- 0.5
+post_H1 &lt;- BF10 * prior_H1 /
+  (BF10 * prior_H1 + 1 - prior_H1)
+round(c(BF10 = BF10, post_H1 = post_H1), 6)</code></pre>
+<p><code>sampleType=&quot;indepMulti&quot;</code>与<code>fixedMargin=&quot;rows&quot;</code>指定两组人数各自固定、分别观察二元结局的设计。<code>priorConcentration=1</code>在本例中对应式（7）的均匀先验。函数内部完成边际似然的比较，直接输出它们的比值。<code>BF10</code>是贝叶斯因子，<code>post_H1</code>是更新后的H<sub>1</sub>模型概率，输出为：</p>
+<pre><code>    BF10  post_H1 
+1.646883 0.622197 </code></pre>
+<p>即数据在H<sub>1</sub>下的边际概率约为H<sub>0</sub>下的1.65倍。在代码设定的等模型先验下，后验赔率为1.65∶1，H<sub>1</sub>的后验概率约为<strong>62.2%</strong>。</p>
+<p>BF大于1说明证据偏向H<sub>1</sub>，数值大小则说明偏向的程度。表3列出一套常用的经验分级，<strong>10通常是“强证据”的经验起点</strong><sup>[7]</sup>。</p>
+<p class="caption"><em>表3｜BF₁₀大于1时的经验解释。</em></p>
+<table><thead><tr><th>BF₁₀范围</th><th>支持H₁的证据强度</th></tr></thead><tbody><tr><td>1&lt;BF₁₀&lt;3</td><td>微弱</td></tr><tr><td>3≤BF₁₀&lt;10</td><td>中等或可接受</td></tr><tr><td>BF₁₀≥10</td><td>强；数值更大时还可细分为很强、极强</td></tr></tbody></table>
+<p>这些等级是对连续证据强弱的经验描述。<strong>本例BF₁₀≈1.65，处于微弱证据范围：对两率不同的支持较弱，两模型尚难明确区分。</strong> 如果BF₁₀小于1，则可以取倒数，用BF₀₁描述数据对H<sub>0</sub>相对于H<sub>1</sub>的支持。</p>
+<p><strong>98.3%与62.2%回答的是两个问题。</strong> 前者是在已经采用H<sub>1</sub>、允许两率分别变化的条件下，Δ&gt;0的后验概率；后者是在H<sub>0</sub>与H<sub>1</sub>之间比较，双率模型占有多少后验概率。参数的方向性判断，与支持哪个模型，具有不同的条件和计算对象。</p>
+<p>模型内部的参数先验也参与边际似然计算，因此报告BF时，应同时写清假设和先验。</p>
+<h2>六、R、Python和MATLAB分别用什么工具？</h2>
+<p>前面的逐步抽样写法，帮助我们看清每个量怎样产生。实际操作也有专门函数，分清它负责的任务，就容易把它接回研究问题。</p>
+<ul><li><strong>R：</strong><code>bayestestR::hdi()</code>汇总率差的HDI；<code>BayesFactor::contingencyTableBF()</code>完成本例两独立率的BF检验。</li><li><strong>Python：</strong><code>arviz.hdi(delta, hdi_prob=0.95)</code>可以直接汇总率差样本的HDI<sup>[8]</sup>；本例BF也可用<code>scipy.special.betaln()</code>计算式（10）与式（11）的边际似然，并取比值。更一般的模型可以用PyMC建立，计算边际似然后得到BF，PyMC官方示例同时展示了解析与抽样计算<sup>[5]</sup>。</li><li><strong>MATLAB：</strong>本篇用<code>betarnd()</code>独立抽样，用排序滑窗近似HDI，用<code>betaln()</code>计算对数Beta函数并组成两个模型的对数边际似然<sup>[9]</sup>。这些步骤在同一份脚本中依次执行。</li></ul>
+<p>配套项目保留同一组数据和先验：三语都给出等尾区间、HDI、两个目标概率和BF。R与Python还提供专用函数对照节，分别核对区间端点与BF；安装说明放在README中。</p>
+<h2>七、真实研究怎样使用后验比较概率？</h2>
+<p>2026年6月发表在《新英格兰医学杂志》的一项SNAP随机、开放标签非劣效性试验，比较头孢唑林与氟氯西林或氯唑西林治疗成人青霉素耐药、甲氧西林敏感金黄色葡萄球菌菌血症的效果。主要结局是入组后90天内全因死亡，采用层级贝叶斯logistic回归分析<sup>[10]</sup>。</p>
+<p>在可评估90天结局的患者中，头孢唑林组97/645人死亡（15.0%），对照组109/642人死亡（17.0%）。原文报告调整后比值比（OR）的后验中位数为0.81，<strong>95%可信区间为0.59—1.12</strong>。OR比较两组死亡的“优势”p/(1−p)，这里用头孢唑林组的优势除以对照组的优势；OR&lt;1有利于头孢唑林<sup>[10]</sup>。</p>
+<p>研究预先用OR&lt;1.2定义非劣效，用OR&lt;1定义优效，得到相应后验概率99.2%和89.8%。前者问效果是否落在允许的非劣效范围内，后者问死亡是否更少，因此会有不同答案<sup>[10]</sup>。</p>
+<p>研究用调整后的OR表达组间比较，本文用总体率差Δ；连接两者的思路是：<strong>先明确比较量和阈值，再从后验分布计算达到目标的概率。</strong></p>
+<h2>本篇讲了哪些知识？</h2>
+<p>这一篇从一个率走向两个独立率，新增的核心步骤是：先分别更新两组，再得到差的后验。</p>
+<ul><li><strong>两个独立率：</strong>本例独立Beta先验配合分组二项似然，得到两个独立Beta后验。</li><li><strong>一个比较量：</strong>Δ=p<sub>B</sub>−p<sub>A</sub>，数值乘100后用百分点表达。</li><li><strong>一种计算方式：</strong>从两个后验独立抽样，逐对作差，用这些差近似Δ的后验。</li><li><strong>两类可信区间：</strong>等尾区间由两侧分位点确定；HDI按密度高低选择取值。</li><li><strong>两种比较对象：</strong>P(Δ&gt;0｜D,H₁)描述双率模型中的差异方向；贝叶斯因子比较H₀与H₁对数据的相对支持。</li></ul>
+<p>对45/100与60/100这份数据，在双率模型下，率差后验均值约14.7个百分点，95%等尾区间约1.1—28.0个百分点，95% HDI约1.3—28.3个百分点；B组更高的概率约98.3%，至少高出10个百分点的概率约75.3%。用本文明确的两模型及先验作假设检验，BF₁₀约1.65，对两率不同的支持较弱，两模型尚难明确区分。</p>
+<h2>配套练习</h2>
+<p>和第一篇一样，这次准备了R、Python和MATLAB三套脚本，用自己熟悉的一种跑通即可。先核对两组后验Beta(46,56)与Beta(61,41)，再看率差的可信区间、98.3%与75.3%两个概率，最后复算边际似然和BF≈1.65。</p>
+<p>下载练习项目并完整解压后，先读README。RStudio打开“统计课堂_两独立率贝叶斯.Rproj”；Python在Spyder中打开<code>代码/bayes_two_rates.py</code>；MATLAB把项目根目录设为Current Folder，打开<code>代码/bayes_two_rates.m</code>。三份代码读取相同的两份CSV，按“输入、后验更新、抽样比较、可信区间、边际似然与BF”的顺序分节，从第一节向下运行即可。</p>
+<p>每节的注释说明变量与函数的作用，控制台显示关键中间量；各语言的完整数表保存在<code>运行结果</code>下对应的文件夹，可以逐项对应正文。第二次再做一个改动练习：保持两组各100人、28天观察、相同结局定义、独立性及先验不变，把B组缓解人数改为55、目标改为高出5个百分点，观察区间、目标概率和BF怎样变化。</p>
+<p><strong><a href="https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/bayes_two_proportions/bayes_two_proportions.zip" target="_blank" rel="noopener">下载完整三语练习ZIP</a></strong>，或查看<a href="https://github.com/fuyuming/statistics-classroom/blob/main/stats_classroom/bayes_two_proportions/配套练习/代码/bayes_two_rates.R" target="_blank" rel="noopener">完整R脚本</a>与<a href="https://github.com/fuyuming/statistics-classroom/blob/main/stats_classroom/bayes_two_proportions/配套练习/README.md" target="_blank" rel="noopener">项目说明</a>。</p>
+<p>本篇完整项目：<a href="https://github.com/fuyuming/statistics-classroom/tree/main/stats_classroom/bayes_two_proportions" target="_blank" rel="noopener">GitHub目录</a>；系列入口：<a href="https://github.com/fuyuming/statistics-classroom" target="_blank" rel="noopener">statistics-classroom</a>。</p>
+<p>这里是“明哥的微生物世界”，一起把统计问题读清楚、算明白。</p>
+<h2>参考文献</h2>
+<p>[1] University of South Carolina. <em>STAT 705: Test for Binomial Proportions</em>. 第37—39号幻灯片：两个二项比例的贝叶斯后验与Monte Carlo计算。<a href="https://people.stat.sc.edu/hoyen/STAT705/Notes/Lecture1.pdf" target="_blank" rel="noopener">课程讲义</a>。</p>
+<p>[2] R Core Team. <em>The Beta Distribution</em>. R统计函数文档。<a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Beta.html" target="_blank" rel="noopener">官方说明</a>。</p>
+<p>[3] easystats. <em>Highest Density Interval (HDI)</em>. bayestestR函数文档。<a href="https://easystats.github.io/bayestestR/reference/hdi.html" target="_blank" rel="noopener">官方说明</a>。</p>
+<p>[4] Kass RE, Raftery AE. Bayes Factors. <em>Journal of the American Statistical Association</em>. 1995;90(430):773–795. <a href="https://www.stat.cmu.edu/~kass/papers/bayesfactors.pdf" target="_blank" rel="noopener">作者全文</a>。</p>
+<p>[5] PyMC developers. <em>Bayes Factors and Marginal Likelihood</em>. <a href="https://www.pymc.io/projects/examples/en/latest/diagnostics_and_criticism/Bayes_factor.html" target="_blank" rel="noopener">官方示例</a>。</p>
+<p>[6] Morey RD, Jamil T. <em>contingencyTableBF</em>. BayesFactor函数文档。<a href="https://search.r-project.org/CRAN/refmans/BayesFactor/html/contingencyTableBF.html" target="_blank" rel="noopener">官方说明</a>。</p>
+<p>[7] van Doorn J, van den Bergh D, Böhm U, et al. The JASP guidelines for conducting and reporting a Bayesian analysis. <em>Psychonomic Bulletin &amp; Review</em>. 2021;28:813–826. <a href="https://link.springer.com/article/10.3758/s13423-020-01798-5" target="_blank" rel="noopener">doi:10.3758/s13423-020-01798-5</a>。</p>
+<p>[8] ArviZ developers. <em>arviz.hdi</em>. 0.22.0函数文档。<a href="https://python.arviz.org/en/v0.22.0/api/generated/arviz.hdi.html" target="_blank" rel="noopener">官方说明</a>。</p>
+<p>[9] MathWorks. <em>betaln: Logarithm of beta function</em>. <a href="https://www.mathworks.com/help/matlab/ref/betaln.html" target="_blank" rel="noopener">官方说明</a>。</p>
+<p>[10] Staphylococcus aureus Network Adaptive Platform (SNAP) Trial Group. Cefazolin for Methicillin-Susceptible <em>Staphylococcus aureus</em> Bacteremia. <em>N Engl J Med</em>. 2026;394:2329–2339. <a href="https://www.nejm.org/doi/full/10.1056/NEJMoa2506905" target="_blank" rel="noopener">doi:10.1056/NEJMoa2506905</a>。</p></main></body></html>

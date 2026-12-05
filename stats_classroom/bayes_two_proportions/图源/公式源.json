@@ -1,0 +1,56 @@
+{
+  "01": [
+    "X_A\\mid p_A\\sim\\mathrm{Bin}(100,p_A)",
+    "X_B\\mid p_B\\sim\\mathrm{Bin}(100,p_B)"
+  ],
+  "02": [
+    "\\Delta=p_B-p_A"
+  ],
+  "03": [
+    "p_A\\mid D\\sim\\mathrm{Beta}(1+45,1+55)",
+    "=\\mathrm{Beta}(46,56)",
+    "p_B\\mid D\\sim\\mathrm{Beta}(1+60,1+40)",
+    "=\\mathrm{Beta}(61,41)"
+  ],
+  "04": [
+    "f(p_A,p_B\\mid D)",
+    "=f(p_A\\mid D)f(p_B\\mid D)"
+  ],
+  "05": [
+    "E(\\Delta\\mid D)=\\frac{61}{102}-\\frac{46}{102}",
+    "=\\frac{15}{102}\\approx0.147059"
+  ],
+  "06": [
+    "p_A^{(s)}\\sim\\mathrm{Beta}(46,56)",
+    "p_B^{(s)}\\sim\\mathrm{Beta}(61,41)",
+    "\\Delta^{(s)}=p_B^{(s)}-p_A^{(s)}"
+  ],
+  "07": [
+    "H_0:\\ p_A=p_B=p,\\quad p\\sim\\mathrm{Beta}(1,1)",
+    "H_1:\\ p_A\\ne p_B",
+    "p_A\\sim\\mathrm{Beta}(1,1),\\quad p_B\\sim\\mathrm{Beta}(1,1)",
+    "p_A\\perp p_B"
+  ],
+  "08": [
+    "m_0(D)=P(D\\mid H_0)",
+    "=\\int_0^1 P(D\\mid p,H_0)\\pi_0(p)\\,dp"
+  ],
+  "09": [
+    "C=\\binom{100}{45}\\binom{100}{60}",
+    "B(a,b)=\\int_0^1 t^{a-1}(1-t)^{b-1}\\,dt"
+  ],
+  "10": [
+    "L_0(p)=C\\,p^{105}(1-p)^{95}",
+    "m_0(D)=C\\int_0^1p^{105}(1-p)^{95}\\,dp",
+    "=C\\,B(106,96)"
+  ],
+  "11": [
+    "m_1(D)=C\\left[\\int_0^1p_A^{45}(1-p_A)^{55}\\,dp_A\\right]",
+    "\\times\\left[\\int_0^1p_B^{60}(1-p_B)^{40}\\,dp_B\\right]",
+    "=C\\,B(46,56)B(61,41)"
+  ],
+  "12": [
+    "\\mathrm{BF}_{10}=\\frac{m_1(D)}{m_0(D)}",
+    "\\frac{P(H_1\\mid D)}{P(H_0\\mid D)}=\\mathrm{BF}_{10}\\frac{P(H_1)}{P(H_0)}"
+  ]
+}
