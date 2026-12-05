@@ -2,6 +2,12 @@
 
 按篇号找到你正在读的文章。点题目读正文，点“脚本目录”进入可运行的代码所在文件夹。数据和运行方法见同一行的“数据与说明”。同一篇有多种语言时，建议选一种跟着例题复算。
 
+## 第52篇练习
+
+**四级疗效怎样比较？从构成比到Kruskal–Wallis检验** 从254人的四级频数表复算构成χ²、中秩、H与并列校正，再核对改编码后的结果。
+
+[只下载第52篇练习（ZIP）](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article52_ordinal_kw/%E7%BB%9F%E8%AE%A1%E8%AF%BE%E5%A0%8252_%E6%9C%89%E5%BA%8F%E7%AD%89%E7%BA%A7%E4%B8%8EKW_%E7%BB%83%E4%B9%A0.zip) · [第52篇脚本目录](stats_classroom/article52_ordinal_kw/练习项目/) · [数据与运行说明](stats_classroom/article52_ordinal_kw/练习项目/README.md) · [项目目录](stats_classroom/article52_ordinal_kw/)
+
 ## 第51篇正文与练习
 
 **[数据变换怎么选？从平方根、对数到变换后的检验](stats_classroom/article51_data_transformation/公众号稿.md)** 用三种储存条件的独立样本，对照原值与ln值的形态、方差、ANOVA、t检验与秩检验。
