@@ -47,6 +47,9 @@ print(coef(fit_C))
 cat(sprintf("A/B参照拟合值最大差：%.12g；残差最大差：%.12g\n", max(abs(fitted(fit_A) - fitted(fit_B))), max(abs(residuals(fit_A) - residuals(fit_B)))))
 cat("换参照只改变系数的比较对象，不改变每个人的预测和残差。\n")
 
+# C参照也逐人核对；浮点运算可能留下约1e-14的计算舍入误差。
+cat(sprintf("A/C参照拟合值最大差：%.12g；残差最大差：%.12g\n", max(abs(fitted(fit_A) - fitted(fit_C))), max(abs(residuals(fit_A) - residuals(fit_C)))))
+
 # ---- 5. 只含截距与三组模型：SSE、SSB、F与P ----
 # null模型给所有人一个共同均数；group模型给每组一个均数。
 fit_null <- lm(seconds ~ 1, data = d)

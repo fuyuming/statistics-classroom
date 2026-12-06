@@ -51,6 +51,9 @@ print(fit_C.params)
 print(f"A/B参照拟合值最大差：{abs(fit_A.fittedvalues-fit_B.fittedvalues).max():.12g}；残差最大差：{abs(fit_A.resid-fit_B.resid).max():.12g}")
 print("换参照只改变系数的比较对象，不改变每个人的预测和残差。")
 
+# C参照也逐人核对；极小的差（如1e-14）来自计算舍入。
+print(f"A/C参照拟合值最大差：{abs(fit_A.fittedvalues-fit_C.fittedvalues).max():.12g}；残差最大差：{abs(fit_A.resid-fit_C.resid).max():.12g}")
+
 # %% 5. 只含截距与三组模型：SSE、SSB、F与P
 # null模型给所有人一个共同均数；C(group)为三组各估计一个均数。
 fit_null = smf.ols("seconds ~ 1", data=d).fit()

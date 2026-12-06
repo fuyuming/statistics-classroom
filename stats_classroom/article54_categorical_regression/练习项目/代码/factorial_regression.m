@@ -56,6 +56,11 @@ residual_B = d.seconds - fitted_B;
 fprintf('A/B参照拟合值最大差：%.12g；残差最大差：%.12g\n', max(abs(fitted_A-fitted_B)), max(abs(residual_A-residual_B)));
 disp('换参照只改变系数的比较对象，不改变每个人的预测和残差。');
 
+% C参照也逐人核对；极小的差（如1e-14）来自计算舍入。
+fitted_C = predict(fit_C, d);
+residual_C = d.seconds - fitted_C;
+fprintf('A/C参照拟合值最大差：%.12g；残差最大差：%.12g\n', max(abs(fitted_A-fitted_C)), max(abs(residual_A-residual_C)));
+
 %% 5. 只含截距与三组模型：SSE、SSB、F与P
 % NullModel给所有人一个共同均数；group模型为三组各估计一个均数。
 fit_null = fitlm(d, 'seconds ~ 1');
