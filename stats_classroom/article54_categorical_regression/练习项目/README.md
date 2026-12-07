@@ -5,7 +5,7 @@
 ## 解压后先打开哪个文件
 
 - **R/RStudio**：完整解压后进入`练习项目`目录，双击 `统计课堂54.Rproj`，打开 `代码/factorial_regression.R`。从第1节开始逐节运行（macOS Cmd+Enter、Windows Ctrl+Enter），也可用Source运行全文件。只用基础R，无需安装额外R包。
-- **Python/Spyder**：把本项目根目录设为Spyder工作目录，打开 `代码/factorial_regression.py`，从第1个 `# %%` 开始逐节运行（Shift+Enter）或F5运行全文件。命令行可在项目根目录运行 `python 代码/factorial_regression.py`。首次使用请在当前解释器环境运行 `python -m pip install -r requirements.txt`；需要pandas、SciPy、statsmodels。
+- **Python/Spyder**：把本项目根目录设为Spyder工作目录，打开 `代码/factorial_regression.py`，从第1个 `# %%` 开始逐节运行（Shift+Enter）或F5运行全文件。命令行可在项目根目录运行 `python 代码/factorial_regression.py`。首次使用请在当前解释器环境运行 `python -m pip install -r requirements.txt`；需要NumPy、pandas、SciPy、statsmodels。
 - **MATLAB**：把本项目根目录设为Current Folder，打开 `代码/factorial_regression.m`，从第1个 `%%` 开始逐节运行或直接Run；也可运行 `matlab -batch "run('代码/factorial_regression.m')"`。需要Statistics and Machine Learning Toolbox。加入搜索路径不等于设置Current Folder。
 
 R/Python按节运行时依赖前面各节已创建的变量；MATLAB同样按顺序运行。整文件运行时，R和Python会按脚本位置寻找 `data.csv`，MATLAB会按 `mfilename` 寻找数据，因此不依赖绝对路径。Spyder若没有 `__file__`，请先把项目根目录设为工作目录。
@@ -37,7 +37,7 @@ R/Python按节运行时依赖前面各节已创建的变量；MATLAB同样按顺
 |F；df；P|15.5；(2,9)；0.001215686|
 |C−B；SE；t；双侧P|−1秒；1.154700；−0.866025；0.408969|
 |C−B未调整95%CI|（−3.612114，1.612114）秒|
-|A组共同拟合值为均数/均数+1秒时SSE|8；12秒（原始数据）|
+|A组共同拟合值为均数/均数+1秒时SSE|8；12秒²（原始数据）|
 
 这些数字是独立核对值，不是脚本中的固定输出。脚本从输入重新计算；若改变某个用时或各组人数，均数、系数、SSE、F及区间会随之改变（本项目保留A、B、C三组名称）。
 
@@ -50,7 +50,7 @@ R/Python按节运行时依赖前面各节已创建的变量；MATLAB同样按顺
 |语言|主要函数|依赖|
 |---|---|---|
 |R|`read.csv`、`lm`、`pf`、`pt`、`qt`|基础R|
-|Python|`pandas.read_csv`、`statsmodels.formula.api.ols`、`scipy.stats.f.sf`、`scipy.stats.t.sf/ppf`|`requirements.txt`中的pandas、SciPy、statsmodels|
+|Python|`pandas.read_csv`、`statsmodels.formula.api.ols`、`scipy.stats.f.sf`、`scipy.stats.t.sf/ppf`|`requirements.txt`中的NumPy、pandas、SciPy、statsmodels|
 |MATLAB|`readtable`、`fitlm`、`predict`、`fcdf`、`tcdf`、`tinv`|MATLAB及Statistics and Machine Learning Toolbox|
 
 三套代码各自在本语言中完成读取、拟合和推断，不调用另一种语言。
