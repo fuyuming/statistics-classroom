@@ -38,6 +38,16 @@ fit_A = smf.ols("seconds ~ I_B + I_C", data=d).fit()
 print(fit_A.params)
 print(pd.DataFrame({"id": d["id"], "observed": d["seconds"], "fitted": fit_A.fittedvalues, "residual": fit_A.resid}).to_string(index=False))
 print("这些系数的单位均为秒；拟合值是所属组的平均预测。")
+# 取出A组观测；每个观测等权，平方残差再求和就是该共同拟合值的SSE。
+a_seconds = d.loc[d["group"] == "A", "seconds"]
+a_mean = a_seconds.mean()
+a_fit_mean = a_mean
+a_fit_plus1 = a_mean + 1
+sse_at_mean = ((a_seconds - a_fit_mean) ** 2).sum()
+sse_at_plus1 = ((a_seconds - a_fit_plus1) ** 2).sum()
+print(pd.DataFrame({"common_fitted": [a_fit_mean, a_fit_plus1],
+                    "residual_sse": [sse_at_mean, sse_at_plus1]}).to_string(index=False))
+print(f"A组均数处SSE最小；拟合值偏离均数1秒时，SSE增加A组人数×1²={sse_at_plus1-sse_at_mean:.10f}。")
 
 # %% 4. 换参照组：B及C为参照，核对预测和残差
 # C参照的系数由当前数据计算，不把本例的−5、+1写成固定输出。

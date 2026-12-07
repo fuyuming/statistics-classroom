@@ -41,6 +41,16 @@ fitted_A = predict(fit_A, d);
 residual_A = d.seconds - fitted_A;
 disp(table(d.id, d.seconds, fitted_A, residual_A, 'VariableNames', {'id','observed','fitted','residual'}));
 disp('这些系数的单位均为秒；拟合值是所属组的平均预测。');
+% 取出A组观测；每个观测等权，逐元素平方后求和得到共同拟合值的SSE。
+a_seconds = d.seconds(d.group == 'A');
+a_mean = mean(a_seconds);
+a_fit_mean = a_mean;
+a_fit_plus1 = a_mean + 1;
+sse_at_mean = sum((a_seconds - a_fit_mean).^2);
+sse_at_plus1 = sum((a_seconds - a_fit_plus1).^2);
+disp(table([a_fit_mean; a_fit_plus1], [sse_at_mean; sse_at_plus1], ...
+    'VariableNames', {'common_fitted','residual_sse'}));
+fprintf('A组均数处SSE最小；拟合值偏离均数1秒时，SSE增加A组人数×1²=%.10f。\n', sse_at_plus1-sse_at_mean);
 
 %% 4. 换参照组：B及C为参照，核对预测和残差
 % C参照的系数由当前数据计算，不把本例的−5、+1写成固定输出。

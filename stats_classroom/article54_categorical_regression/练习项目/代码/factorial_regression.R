@@ -34,6 +34,17 @@ fit_A <- lm(seconds ~ I_B + I_C, data = d)
 print(coef(fit_A))
 print(data.frame(id = d$id, observed = d$seconds, fitted = fitted(fit_A), residual = residuals(fit_A)))
 cat("这些系数的单位均为秒；拟合值是所属组的平均预测。\n")
+# 取出A组观测；每个观测等权，平方残差再求和就是该共同拟合值的SSE。
+a_seconds <- d$seconds[d$group == "A"]
+a_mean <- mean(a_seconds)
+a_fit_mean <- a_mean
+a_fit_plus1 <- a_mean + 1
+sse_at_mean <- sum((a_seconds - a_fit_mean)^2)
+sse_at_plus1 <- sum((a_seconds - a_fit_plus1)^2)
+print(data.frame(common_fitted = c(a_fit_mean, a_fit_plus1),
+                 residual_sse = c(sse_at_mean, sse_at_plus1)))
+cat(sprintf("A组均数处SSE最小；拟合值偏离均数1秒时，SSE增加A组人数×1²=%.10f。\n",
+            sse_at_plus1 - sse_at_mean))
 
 # ---- 4. 换参照组：B及C为参照，核对预测和残差 ----
 # C参照的系数由当前数据计算，不写死答案。
