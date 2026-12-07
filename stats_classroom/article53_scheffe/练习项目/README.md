@@ -41,6 +41,8 @@
 
 ## 先核对默认结果，再改alpha
 
+`p_scheffe`与`p_tukey`已分别包含Scheffé与Tukey–Kramer的多重比较调整，直接与alpha比较即可，不再对这三项P重复进行Bonferroni或Holm调整。
+
 默认alpha=0.05，F临界值约3.88529383，S约2.78757738。三项Scheffé区间的同时覆盖率至少为95%。
 
 B−A的q约5.33333333，Tukey–Kramer共同q门槛约3.77292897、调整P约0.00695407、区间约1.17030328～6.82969672 N。Scheffé换到q尺度的门槛约3.94222974，仍使用F界限计算自己的调整P；`scheffe_q_decision`应与`scheffe_decision`给出同样判断。

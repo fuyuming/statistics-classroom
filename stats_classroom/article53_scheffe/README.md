@@ -14,3 +14,5 @@
 数据为本篇构造的假设教学数据，断裂力单位为N，采用独立、正态、共同误差方差模型。k是模型中的组数，ν为误差自由度；t²/(k−1)使用Scheffé的共同F界限校准，单项t²的F(1,ν)关系以对应均数相等的零假设为前提。
 
 方法参考：Rosner, *Fundamentals of Biostatistics*, 8th ed., §12.4, pp.575–576；[NIST Scheffé方法说明](https://www.itl.nist.gov/div898/handbook/prc/section4/prc462.htm)。
+
+两种方法给出的P均已包含多重比较调整，直接与alpha比较即可，无需再作Bonferroni或Holm调整。

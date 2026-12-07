@@ -109,6 +109,7 @@ cat("在模型前提且对应两组总体均数相等的H0下，单项t^2精确�
 cat("F_scheffe=t^2/(k-1)用于调整P，不把它声称为F(k-1,nu)。\n")
 
 ## 6. Tukey–Kramer：将同一对均数差换到q尺度
+# p_scheffe与p_tukey已各自包含多重比较调整，直接与alpha比较，无需再次调整。
 # q的分母为SE/sqrt(2)，所以q=sqrt(2)*abs(t)。这里保留整组k和nu。
 q_value <- sqrt(2) * abs(result$t)
 qden <- result$SE_N / sqrt(2)

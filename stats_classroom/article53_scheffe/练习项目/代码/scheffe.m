@@ -142,6 +142,7 @@ fprintf('在模型前提且对应两组总体均数相等的H0下，单项t^2精
 fprintf('F_scheffe=t^2/(k-1)用于调整P，不把它声称为F(k-1,nu)。\n');
 
 %% 6. Tukey–Kramer：将同一对均数差换到q尺度
+% p_scheffe与p_tukey已各自包含多重比较调整，直接与alpha比较，无需再次调整。
 % anova1的第3个输出是模型统计信息；off关闭图形输出。
 % multcompare使用这份模型信息，CType指定Tukey–Kramer，Alpha为显著性水平。
 % Display=off只返回计算结果，不弹出比较图形。
