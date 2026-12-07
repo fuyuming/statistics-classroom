@@ -2,6 +2,18 @@
 
 按篇号找到你正在读的文章。点题目读正文，点“脚本目录”进入可运行的代码所在文件夹。数据和运行方法见同一行的“数据与说明”。同一篇有多种语言时，建议选一种跟着例题复算。
 
+## 第56篇练习
+
+**同一批人测4次：Friedman怎样检验，之后怎样两两比较？** 用行内秩复算 Friedman 整体检验，再核对教材 q 比较及配对 Wilcoxon 与 Bonferroni。公众号正文待发表。
+
+[下载练习 ZIP](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article56_friedman_posthoc/%E7%BB%9F%E8%AE%A1%E8%AF%BE%E5%A0%8256_Friedman%E4%BA%8B%E5%90%8E%E6%AF%94%E8%BE%83_%E7%BB%83%E4%B9%A0.zip) · [三语脚本](stats_classroom/article56_friedman_posthoc/配套练习/代码/) · [数据与运行说明](stats_classroom/article56_friedman_posthoc/配套练习/README.md) · [项目目录](stats_classroom/article56_friedman_posthoc/)
+
+## 第55篇练习
+
+**同一批人测了4次，球形性是什么？GG校正为什么改变自由度？** 沿用第24篇的四声音反应率数据，复算六对差值的方差、GG 系数、校正自由度及 P 值。
+
+[下载练习 ZIP](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article55_sphericity_gg/%E7%BB%9F%E8%AE%A1%E8%AF%BE%E5%A0%8255_%E4%B8%89%E8%AF%AD%E7%BB%83%E4%B9%A0.zip) · [三语脚本](stats_classroom/article55_sphericity_gg/配套练习/代码/) · [数据与运行说明](stats_classroom/article55_sphericity_gg/配套练习/README.md) · [项目目录](stats_classroom/article55_sphericity_gg/)
+
 ## 第54篇练习
 
 **分类变量怎样进入线性回归？从支架模量认识哑变量** 四种支架设计共20个试件，用三列哑变量表示类别，明确参照组，复算20个拟合值，连接单个系数、整体F检验与A3−A2比较。R、Python、MATLAB任选一种，按六节练习逐步核对。

@@ -1,10 +1,10 @@
-# 《统计课堂》第55篇配套练习：Friedman整体与配对事后比较
+# 《统计课堂》第56篇配套练习：Friedman整体与配对事后比较
 
 ## 新会话先这样运行
 
 请先完整解压，并保持 `数据/颜书例8-9.csv`、`代码/`和本 `Rproj` 的相对位置。数据是颜艳、王彤《医学统计学》第5版例8-9/8-10：8名受试者、A–D四种声音的反应率（%）。三套脚本先显示原始数据，再逐节产生变量；必须从第1节开始，后节使用前节的变量。
 
-- R/RStudio：双击 `统计课堂55-Friedman.Rproj`，打开 `代码/friedman_posthoc.R`，按 `# %%` 顺序运行；或在本目录执行 `Rscript 代码/friedman_posthoc.R`。
+- R/RStudio：双击 `统计课堂56-Friedman.Rproj`，打开 `代码/friedman_posthoc.R`，按 `# %%` 顺序运行；或在本目录执行 `Rscript 代码/friedman_posthoc.R`。
 - Python/Spyder：把本目录设为项目及 Current working directory，打开 `代码/friedman_posthoc.py`，从第一个 `# %%` 用 Shift+Enter 逐节运行；顶层 cell 运行时即使没有 `__file__` 也会从当前目录找数据；或执行 `python 代码/friedman_posthoc.py`。
 - MATLAB：把本目录设为 Current Folder，打开 `代码/friedman_posthoc.m`，从第一个 `%%` 顺序运行或直接 Run。函数输入为数值矩阵和列索引，返回差值、平均绝对差秩、正负秩和及完整符号枚举计数。
 

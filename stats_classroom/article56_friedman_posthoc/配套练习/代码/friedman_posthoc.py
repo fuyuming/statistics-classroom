@@ -1,4 +1,4 @@
-"""统计课堂55：八人四声音反应率的Friedman与事后比较。Spyder按节运行。"""
+"""统计课堂56：八人四声音反应率的Friedman与事后比较。Spyder按节运行。"""
 
 # %% 1. 读取全表、n/g与输入检查
 from itertools import combinations, product

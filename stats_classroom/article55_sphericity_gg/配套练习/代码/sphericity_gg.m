@@ -1,4 +1,4 @@
-%% 统计课堂56：球形性与 Greenhouse–Geisser 校正
+%% 统计课堂55：球形性与 Greenhouse–Geisser 校正
 % 来源：颜艳、王彤《医学统计学》第5版例8-9；原题采用Friedman检验。
 % 本练习借用同一张8人×4声音条件表，演示重复测量方差分析、球形性与GG。
 % 把本目录设为MATLAB Current Folder，按第1—7节依次运行；仅打印结果，不写文件。

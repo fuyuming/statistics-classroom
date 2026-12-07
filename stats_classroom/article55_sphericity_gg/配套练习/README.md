@@ -1,10 +1,10 @@
-# 统计课堂56：球形性与 Greenhouse–Geisser 校正
+# 统计课堂55：球形性与 Greenhouse–Geisser 校正
 
 本练习使用8人×4声音条件反应率（单位：%）。数据来源：颜艳、王彤《医学统计学》第5版例8-9；原题采用Friedman检验，本练习借用同一张表演示重复测量方差分析、球形性与GG校正。每行四个数属于同一名受试者。
 
 ## 运行前准备
 
-1. 解压后进入`统计课堂56_三语练习/`根目录。RStudio打开`统计课堂56.Rproj`，并先安装`rstatix`（`install.packages("rstatix")`）；MATLAB把同一目录设为Current Folder。Python安装`requirements.txt`中的`pandas`、`numpy`、`scipy`、`statsmodels`。
+1. 解压后进入`统计课堂55_三语练习/`根目录。RStudio打开`统计课堂55.Rproj`，并先安装`rstatix`（`install.packages("rstatix")`）；MATLAB把同一目录设为Current Folder。Python安装`requirements.txt`中的`pandas`、`numpy`、`scipy`、`statsmodels`。
 2. R从`代码/sphericity_gg.R`的“---- 1”至“---- 7”依次运行；Python在Spyder打开`代码/sphericity_gg.py`，把当前工作目录设为本目录，从第1个`# %%`至第7个`# %%`依次运行；MATLAB打开`代码/sphericity_gg.m`，按`%% 1`至`%% 7`运行。第一节只读取数据和参数，后续节依赖前面已创建的变量。
 3. Python脚本不依赖`__file__`：会从当前目录向上寻找`数据/四种声音条件反应率.csv`。R在打开Rproj后的项目根目录读取数据。MATLAB以Current Folder为当前目录，整文件运行也可按脚本位置找到数据；仅将目录加入搜索路径并不等于设置Current Folder。三语默认只打印结果，不创建运行结果文件。
 
@@ -30,6 +30,6 @@ MATLAB需要Statistics and Machine Learning Toolbox；把解压目录设为Curre
 
 ## 常见问题
 
-- Python按节运行报找不到数据：把Spyder当前工作目录改为`统计课堂56_三语练习/`，先运行第1节。
-- R找不到数据：在RStudio打开`统计课堂56.Rproj`后从项目根目录Source。
+- Python按节运行报找不到数据：把Spyder当前工作目录改为`统计课堂55_三语练习/`，先运行第1节。
+- R找不到数据：在RStudio打开`统计课堂55.Rproj`后从项目根目录Source。
 - MATLAB找不到数据：把MATLAB Current Folder改为项目根目录；需要Statistics and Machine Learning Toolbox（`fitrm`、`ranova`、`epsilon`、`mauchly`）。
