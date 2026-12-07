@@ -2,6 +2,12 @@
 
 按篇号找到你正在读的文章。点题目读正文，点“脚本目录”进入可运行的代码所在文件夹。数据和运行方法见同一行的“数据与说明”。同一篇有多种语言时，建议选一种跟着例题复算。
 
+## 第54篇练习
+
+**分类变量怎样进入线性回归？从支架模量认识哑变量** 四种支架设计共20个试件，用三列哑变量表示类别，明确参照组，复算20个拟合值，连接单个系数、整体F检验与A3−A2比较。R、Python、MATLAB任选一种，按六节练习逐步核对。
+
+[只下载第54篇练习（ZIP）](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article54_categorical_regression/%E7%AC%AC54%E7%AF%87%E7%BB%83%E4%B9%A0.zip) · [第54篇脚本目录](stats_classroom/article54_categorical_regression/练习项目/代码/) · [数据与运行说明](stats_classroom/article54_categorical_regression/练习项目/README.md) · [项目目录](stats_classroom/article54_categorical_regression/)
+
 ## 第53篇练习
 
 **Scheffé多重比较：统计量怎样计算，为什么用F分布？** 从A、B、C三组独立试样的原始读数开始，复算三对均数差、共同MSE和标准误，解释t²/(k−1)采用共同F界限的理由，计算调整P与同时区间。再与前篇HSD的q统计量逐项对照；本题各组样本量不等，使用Tukey–Kramer写法。R、Python、MATLAB按六节组织，配有新手运行说明和基准结果。
