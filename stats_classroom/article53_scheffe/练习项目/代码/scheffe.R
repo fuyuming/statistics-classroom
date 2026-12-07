@@ -1,89 +1,139 @@
-# 统计课堂53：Scheffé 线性对比（新手分节练习）
-# 目标：从三组原始力值读数计算三个示例对比、普通 t 和 Scheffé 区间。
-# 数据是本篇构造的假设教学数据；单位是 N；UTF-8；依赖 R 自带 stats。
-# 在 RStudio 打开 Rproj，Ctrl/Cmd+Enter 逐节运行，或 Source 全文；结果只显示在控制台。
+# 统计课堂53：Scheffé两两比较（UTF-8）。
+# 目标：从原始读数得到B-A、C-A、B-C的普通t与Scheffé区间。
+# 第6节用同一组比较对照Tukey–Kramer的q、门槛、调整P和同时区间。
+# 数据是本篇假设教学数据（单位N）；依赖R基础stats；结果只打印控制台。
+# RStudio按##小节Ctrl/Cmd+Enter，或Source全文；可从项目根目录或代码目录运行。
 
-## 1. 先读数据：每一行是一个独立试件 -------------------------------
-# 依次试项目根目录和代码目录的上一级；file.exists 返回是否存在的逻辑值。
+## 1. 读取数据与组均数
+# 相对路径先试项目根目录，再试代码目录的上一级；file.exists返回每个路径是否存在。
 csv_candidates <- c("data.csv", file.path("..", "data.csv"))
-# 方括号先保留存在的路径，[1]取第一个；都不存在时得到NA。
-csv_path <- csv_candidates[file.exists(csv_candidates)][1]
-if (is.na(csv_path)) stop("找不到 data.csv：请从项目根目录或代码目录运行。")
-# read.csv返回数据框；stringsAsFactors=FALSE先保留组别为文字，再规定顺序。
+existing <- file.exists(csv_candidates)
+# [existing]保留存在的文件，[1]取其中第一个。
+csv_path <- csv_candidates[existing][1]
+if (length(csv_path) == 0 || is.na(csv_path)) {
+  stop("找不到data.csv，请从项目根目录或代码目录运行。")
+}
+# read.csv返回数据框，stringsAsFactors=FALSE先把组名保留为文字。
 dat <- read.csv(csv_path, stringsAsFactors = FALSE)
-cat("数据列：", paste(names(dat), collapse = ", "), "\n")
+required <- c("id", "group", "force_N")
+has_required <- all(required %in% names(dat))
+if (!has_required) stop("缺少id、group或force_N字段。")
+if (anyNA(dat)) stop("数据含缺失值。")
+# factor把组别设为分类变量，并固定A、B、C的排列。
+dat$group <- factor(dat$group, levels = c("A", "B", "C"))
+if (anyNA(dat$group)) stop("group必须只包含A、B、C。")
 print(head(dat))
-if (anyNA(dat)) stop("数据含缺失值，请先处理后再分析。")
-if (!all(c("id", "group", "force_N") %in% names(dat))) stop("缺少必要字段。")
-dat$group <- factor(dat$group, levels = c("A", "B", "C")) # factor 固定组的顺序
-if (anyNA(dat$group) || nlevels(droplevels(dat$group)) != 3) stop("必须恰有 A、B、C 三组。")
-means <- tapply(dat$force_N, dat$group, mean) # tapply 按组分组后求均值
-ns <- table(dat$group) # table 统计每组有多少个观测
-cat("组均值：", paste(names(means), as.numeric(means), collapse = "; "), "\n")
-cat("样本量：", paste(names(ns), as.numeric(ns), collapse = "; "), "\n")
+# tapply按group分组，对force_N调用mean，返回按组命名的均数向量。
+means <- tapply(dat$force_N, dat$group, mean)
+# table统计每组的试件数；三组必须都有读数。
+ns <- table(dat$group)
+if (any(ns == 0)) stop("A、B、C三组都必须有数据。")
+summary <- data.frame(group = names(means), mean_N = as.numeric(means),
+                      n = as.numeric(ns))
+print(summary)
 
-## 2. 从组内偏差得到共同方差 MSE -------------------------------
-fit <- aov(force_N ~ group, data = dat) # aov 拟合单因素方差分析模型
-k <- length(means)
+## 2. 用aov和残差得到共同误差MSE
+# aov按工艺拟合组均数；force_N是响应，group是分组变量。
+fit <- aov(force_N ~ group, data = dat)
+resid_values <- residuals(fit) # residuals返回每行读数减所属组均数
+k <- nlevels(dat$group)
 N <- nrow(dat)
-nu <- N - k # 每组估计一个均数，因此留下N-k个误差自由度
-resid_values <- residuals(fit) # residuals 是每个读数减去所属组均值
-SSE <- sum(resid_values^2) # 逐个平方后求和，得到组内误差平方和
+nu <- N - k # 每组估计一个均数，留下N-k个误差自由度
+# ^2逐个平方，sum相加；SSE单位N²，MSE仍为N²。
+SSE <- sum(resid_values^2)
 MSE <- SSE / nu
-cat("SSE=", SSE, "  nu=", nu, "  MSE=", MSE, "\n", sep = "")
+cat("SSE=", SSE, " nu=", nu, " MSE=", MSE, "\n", sep = "")
 
-## 3. 逐行计算普通 t：系数、估计、标准误 -------------------------
-alpha <- 0.05  # 改成 0.01 可练习 99% 校准
-# rbind把三组系数按行合并；每行按A、B、C排列，每行的和应为0。
-contrasts <- rbind(
-  "对比1" = c(-1, 1, 0),
-  "对比2" = c(-1, 0, 1),
-  "对比3" = c(-1, 0.5, 0.5)
-)
-colnames(contrasts) <- names(means)
-if (alpha <= 0 || alpha >= 1) stop("alpha 必须在 0 和 1 之间。")
-if (any(abs(rowSums(contrasts)) > 1e-12)) stop("每行对比系数必须加总为 0。")
-cat("\n当前系数（列顺序 A、B、C）：\n")
-print(contrasts)
-t_crit <- qt(1 - alpha / 2, df = nu) # qt 返回 t 分布分位点；.975 对应双侧5%
-# list预留三份结果；rows[[i]]存第i份数值，ci[1]和ci[2]是下限与上限。
-rows <- vector("list", nrow(contrasts))
-for (i in seq_len(nrow(contrasts))) { # seq_len 生成安全的 1,2,3 下标
-  cc <- contrasts[i, ] # [i, ] 取出第 i 行；cc^2 是逐元素平方
-  estimate <- sum(cc * means)
-  se <- sqrt(MSE * sum(cc^2 / as.numeric(ns)))
+## 3. 三个两两比较：直接相减并计算普通t
+alpha <- 0.05 # 练习可改为0.01；它改变阈值和区间，不改变调整P的数值
+if (alpha <= 0 || alpha >= 1) stop("alpha必须在0和1之间。")
+# 每行列出一对待比较组，first减second；contrast是这行的显示名称。
+comparisons <- data.frame(first = c("B", "C", "B"),
+                          second = c("A", "A", "C"),
+                          contrast = c("B-A", "C-A", "B-C"),
+                          stringsAsFactors = FALSE)
+t_crit <- qt(1 - alpha / 2, df = nu) # qt输入左侧概率和df；.975对应双侧5%
+# list预留三份结果；seq_len生成行下标，rows[[i]]存第i份结果。
+rows <- vector("list", nrow(comparisons))
+for (i in seq_len(nrow(comparisons))) {
+  first <- comparisons$first[i] # [i]取第i行的组名
+  second <- comparisons$second[i]
+  estimate <- unname(means[first] - means[second]) # 按组名取均数后直接相减
+  se <- unname(sqrt(MSE * (1 / ns[first] + 1 / ns[second])))
+  # unname去掉取值时携带的组名；后面为结果列统一命名。
   t_value <- estimate / se
-  p_t <- 2 * pt(-abs(t_value), df = nu) # pt 是左尾；乘2得到双侧 P
-  ci <- estimate + c(-1, 1) * t_crit * se
-  rows[[i]] <- c(estimate = estimate, SE = se, t = t_value, p_t = p_t,
-                 t_low = ci[1], t_high = ci[2])
+  # pt返回左尾累计概率；对称t分布取较小一侧，再乘2得到双侧P。
+  p_t <- 2 * pt(-abs(t_value), df = nu)
+  t_low <- estimate - t_crit * se
+  t_high <- estimate + t_crit * se
+  rows[[i]] <- c(estimate_N = estimate, SE_N = se, t = t_value,
+                 p_t = p_t, t_low = t_low, t_high = t_high)
 }
-ordinary <- as.data.frame(do.call(rbind, rows)) # rbind 合并各行；do.call 批量传入
-rownames(ordinary) <- rownames(contrasts)
 
-## 4. 用 Scheffé 共同临界值校准整族对比 ---------------------------
-# qf输入左侧累计概率1-alpha，返回F分位点；alpha=.05时取.95。
-# df1=k-1是组间自由度，df2=nu是误差自由度；pf的lower.tail=FALSE取右尾。
-S <- sqrt((k - 1) * qf(1 - alpha, df1 = k - 1, df2 = nu))
-ordinary$scheffe_low <- ordinary$estimate - S * ordinary$SE
-ordinary$scheffe_high <- ordinary$estimate + S * ordinary$SE
-ordinary$p_scheffe <- pf((ordinary$t / sqrt(k - 1))^2,
-                         df1 = k - 1, df2 = nu, lower.tail = FALSE)
-cat("\nalpha=", alpha, "  t_crit=", t_crit, "  Scheffe_S=", S, "\n", sep = "")
-print(round(ordinary, 8))
-cat("普通区间是单个对比的", 100 * (1 - alpha),
-    "%区间；Scheffé区间保护整族零和线性对比。\n", sep = "")
+# rbind把每一份结果排成一行；do.call把list逐项交给rbind，最后转成数据框。
+result <- as.data.frame(do.call(rbind, rows), check.names = FALSE)
+rownames(result) <- comparisons$contrast
 
-## 5. 判断随输入改变，并回顾整体 ANOVA ---------------------------
-for (nm in rownames(ordinary)) {
-  row <- ordinary[nm, ] # 按行名取结果；$p_t和$p_scheffe取这行的两种P值
-  ordinary_text <- if (row$p_t < alpha) "普通 t：拒绝H0" else "普通 t：不拒绝H0"
-  scheffe_text <- if (row$p_scheffe < alpha) "Scheffé：拒绝H0" else "Scheffé：不拒绝H0"
-  cat(nm, "（对比为0）：", ordinary_text, "；", scheffe_text, "。\n", sep = "")
+## 4. Scheffé：k是模型组数，F右尾给整族调整P
+# qf返回F分位点；df1是组间自由度k-1，df2是误差自由度nu。
+# 第一个参数是左侧累计概率；alpha=.05时为.95，右尾留.05。
+f_crit <- qf(1 - alpha, df1 = k - 1, df2 = nu)
+S <- sqrt((k - 1) * f_crit)
+result$F_scheffe <- (result$t^2) / (k - 1)
+result$p_scheffe <- pf(result$F_scheffe, df1 = k - 1, df2 = nu,
+                       lower.tail = FALSE) # lower.tail=FALSE取右尾
+result$scheffe_low <- result$estimate_N - S * result$SE_N
+result$scheffe_high <- result$estimate_N + S * result$SE_N
+# ifelse对每一行的P与alpha比较，依次返回“拒绝”或“不拒绝”。
+result$ordinary_decision <- ifelse(result$p_t < alpha, "拒绝", "不拒绝")
+result$scheffe_decision <- ifelse(result$p_scheffe < alpha, "拒绝", "不拒绝")
+result$decision <- paste0("普通t:", result$ordinary_decision,
+                          "; Scheffé:", result$scheffe_decision)
+output_columns <- c("estimate_N", "SE_N", "t", "F_scheffe", "p_t", "t_low",
+                    "t_high", "p_scheffe", "scheffe_low", "scheffe_high",
+                    "ordinary_decision", "scheffe_decision", "decision")
+# [, output_columns]保留所有行，并按给定顺序排列结果列。
+result <- result[, output_columns]
+confidence <- 100 * (1 - alpha)
+cat("alpha=", alpha, " S=", S, "（Scheffé置信水平=", confidence, "%）\n",
+    sep = "")
+print(result)
+
+## 5. 动态结论：H0是该两组总体均数相等
+for (i in seq_len(nrow(result))) {
+  contrast_name <- rownames(result)[i]
+  cat(contrast_name, "：H0为两组总体均数相等；", result$decision[i],
+      "。\n", sep = "")
 }
-# anova返回整体方差分析表；[1]取工艺这一行，后一行是残差。
-anova_tab <- anova(fit)
-cat("整体 ANOVA F=", anova_tab$`F value`[1],
-    "，P=", anova_tab$`Pr(>F)`[1], "（整体检验，不是某一对比。）\n", sep = "")
-cat("每个对比的 H0 是该加权均值差等于0；Scheffé 调整 P 用于整族校准，\n",
-    "不表示单项统计量本身服从一个新的 F 分布。\n", sep = "")
+cat("在模型前提且对应两组总体均数相等的H0下，单项t^2精确对应F(1,nu)。\n")
+cat("F_scheffe=t^2/(k-1)用于调整P，不把它声称为F(k-1,nu)。\n")
+
+## 6. Tukey–Kramer：将同一对均数差换到q尺度
+# q的分母为SE/sqrt(2)，所以q=sqrt(2)*abs(t)。这里保留整组k和nu。
+q_value <- sqrt(2) * abs(result$t)
+qden <- result$SE_N / sqrt(2)
+# qtukey输入左侧累计概率、组数nmeans和误差自由度df，返回共同q临界值。
+qcrit <- qtukey(1 - alpha, nmeans = k, df = nu)
+# ptukey的lower.tail=FALSE返回q参考分布右尾，用来校准整族调整P。
+p_tukey <- ptukey(q_value, nmeans = k, df = nu, lower.tail = FALSE)
+tukey_low <- result$estimate_N - qcrit * qden
+tukey_high <- result$estimate_N + qcrit * qden
+qcrit_scheffe <- sqrt(2) * S
+result$q <- q_value
+result$qcrit <- qcrit
+result$p_tukey <- p_tukey
+result$tukey_low <- tukey_low
+result$tukey_high <- tukey_high
+result$qcrit_scheffe <- qcrit_scheffe
+result$tukey_decision <- ifelse(result$p_tukey < alpha, "拒绝", "不拒绝")
+# 同一个q分别与两套门槛比较；Scheffé的判断应与前面F校准的判断相同。
+result$scheffe_q_decision <- ifelse(result$q > result$qcrit_scheffe,
+                                    "拒绝", "不拒绝")
+cat("qcrit=", qcrit, " qcrit_scheffe=", qcrit_scheffe, "\n", sep = "")
+cat("同一q对应的两套门槛和判断（每行H0仍为对应两组总体均数相等）：\n")
+print(result[, c("q", "qcrit", "qcrit_scheffe", "tukey_decision",
+                 "scheffe_q_decision")])
+cat("两种方法各自的调整P和同时区间：\n")
+print(result[, c("p_tukey", "tukey_low", "tukey_high", "p_scheffe",
+                 "scheffe_low", "scheffe_high")])
+cat("Tukey–Kramer按q参考分布校准P；Scheffé改写到q尺度后仍按F界限校准P。\n")

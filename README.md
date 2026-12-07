@@ -4,7 +4,7 @@
 
 ## 第53篇练习
 
-**Scheffé多重比较：从一个差值到所有线性对比** 从A、B、C三组独立试样的原始读数开始，计算共同MSE、对比标准误、普通t区间与Scheffé同时区间。R、Python、MATLAB按相同的五节练习组织，配有新手运行说明和基准结果。
+**Scheffé多重比较：统计量怎样计算，为什么用F分布？** 从A、B、C三组独立试样的原始读数开始，复算三对均数差、共同MSE和标准误，解释t²/(k−1)采用共同F界限的理由，计算调整P与同时区间。再与前篇HSD的q统计量逐项对照；本题各组样本量不等，使用Tukey–Kramer写法。R、Python、MATLAB按六节组织，配有新手运行说明和基准结果。
 
 [只下载第53篇练习（ZIP）](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article53_scheffe/%E7%AC%AC53%E7%AF%87%E7%BB%83%E4%B9%A0.zip) · [第53篇脚本目录](stats_classroom/article53_scheffe/练习项目/代码/) · [数据与运行说明](stats_classroom/article53_scheffe/练习项目/README.md) · [项目目录](stats_classroom/article53_scheffe/)
 

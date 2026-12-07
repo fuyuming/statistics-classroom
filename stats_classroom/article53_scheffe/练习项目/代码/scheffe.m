@@ -1,133 +1,219 @@
-%% 统计课堂53：Scheffé 线性对比（MATLAB 可分节运行）
-% 目标：从本篇构造的假设教学数据（单位 N）计算普通 t 与 Scheffé 区间。
-% 文件使用 UTF-8；需要 Statistics and Machine Learning Toolbox 的 tinv、tcdf、finv、fcdf。
-% 在 MATLAB 按 Run Section 分节运行或 Run 全文；结果只显示在命令窗口。
+% 统计课堂53：Scheffé两两比较（UTF-8，MATLAB可分节运行）
+% 目标：从原始读数得到B-A、C-A、B-C的普通t与Scheffé区间。
+% 第6节用同一组比较对照Tukey–Kramer的q、门槛、调整P和同时区间。
+% 数据是本篇假设教学数据（单位N）；需要Statistics and Machine Learning Toolbox。
+% Current Folder可设为项目根目录或代码目录；Run Section或Run全文。
 
-%% 1. 读取数据：先确认字段和示例行
-code_dir = fileparts(mfilename('fullpath'));
-candidate_paths = {fullfile(pwd, 'data.csv'), fullfile(pwd, '..', 'data.csv'), ...
-    fullfile(code_dir, 'data.csv'), fullfile(code_dir, '..', 'data.csv')};
+%% 1. 读取数据与组均数
+% 按当前目录、上一级目录的顺序找CSV；大括号按位置取一个路径。
+candidate_paths = {'data.csv', fullfile('..', 'data.csv')};
 csv_path = '';
-for i = 1:numel(candidate_paths) % i 是候选路径的下标
-    if isfile(candidate_paths{i})
-        csv_path = candidate_paths{i};
+for i = 1:numel(candidate_paths)
+    candidate = candidate_paths{i};
+    if isfile(candidate)
+        csv_path = candidate;
         break
     end
 end
 if isempty(csv_path)
-    error('找不到 data.csv：请把 Current Folder 设为项目根目录或代码目录。');
+    error('找不到data.csv，请从项目根目录或代码目录运行。');
 end
-data = readtable(csv_path); % readtable读取CSV并返回带字段名的表
-if ~all(ismember({'id','group','force_N'}, data.Properties.VariableNames))
-    error('缺少必要字段id、group或force_N。');
+data = readtable(csv_path); % 返回含id、group、force_N字段的table
+required = {'id', 'group', 'force_N'};
+has_required = all(ismember(required, data.Properties.VariableNames));
+if ~has_required
+    error('缺少id、group或force_N字段。');
 end
 if any(ismissing(data), 'all')
-    error('数据含缺失值，请先处理后再分析。');
+    error('数据含缺失值。');
 end
-disp('数据列：');
-disp(data.Properties.VariableNames');
-disp(head(data));
-data.group = categorical(data.group, {'A','B','C'}); % categorical 固定组类别和顺序
-groups = categorical({'A','B','C'})';
+% categorical把组别定义为类别；三行依次对应A、B、C。
+groups = categorical({'A'; 'B'; 'C'});
+data.group = categorical(data.group, {'A', 'B', 'C'});
 if any(ismissing(data.group))
-    error('group 必须只包含 A、B、C，且不能缺失。');
+    error('group必须只包含A、B、C。');
 end
-means = zeros(3, 1); % zeros 先分配 3x1 数值向量
+disp(head(data));
+means = zeros(3, 1); % zeros预分配三组均数返回向量
 ns = zeros(3, 1);
-for i = 1:3
-    values = data.force_N(data.group == groups(i)); % 逻辑下标筛出第 i 组
+for i = 1:3 % MATLAB下标从1开始，i对应A、B、C
+    group_mask = data.group == groups(i);
+    values = data.force_N(group_mask); % 逻辑索引取第i组
     means(i) = mean(values);
     ns(i) = numel(values);
 end
 if any(ns == 0)
     error('A、B、C三组都必须有数据。');
 end
-fprintf('组均值：A=%.8f；B=%.8f；C=%.8f\n', means);
-fprintf('样本量：A=%d；B=%d；C=%d\n', ns);
+% table把组名、均数和件数分别排成一列。
+summary_table = table(groups, means, ns, ...
+    'VariableNames', {'group', 'mean_N', 'n'});
+disp(summary_table);
 
-%% 2. 用组内偏差计算 SSE、自由度和 MSE
+%% 2. 用组内偏差得到SSE、自由度和MSE
 N = height(data);
 k = numel(groups);
-nu = N - k; % 每组估计一个均数，因此误差自由度是N-k
+nu = N - k; % 估计k个组均数后，误差自由度为N-k
 SSE = 0;
 for i = 1:k
-    values = data.force_N(data.group == groups(i));
+    group_mask = data.group == groups(i);
+    values = data.force_N(group_mask);
     deviations = values - means(i);
-    SSE = SSE + sum(deviations .^ 2); % .^ 2 是逐元素平方
+    squared_deviations = deviations .^ 2; % .^逐个元素平方
+    SSE = SSE + sum(squared_deviations);
 end
 MSE = SSE / nu;
-fprintf('SSE=%.8f；nu=%d；MSE=%.8f\n', SSE, nu, MSE);
+fprintf('SSE=%.8f nu=%d MSE=%.8f\n', SSE, nu, MSE);
 
-%% 3. 每行一个对比，计算普通 t 结果
-alpha = 0.05; % 改成 0.01 可练习 99% 校准
+%% 3. 三个两两比较：直接相减并计算普通t
+alpha = 0.05; % 改为0.01只改变阈值和区间，不改变调整P的数值
 if alpha <= 0 || alpha >= 1
-    error('alpha 必须在 0 和 1 之间。');
+    error('alpha必须在0和1之间。');
 end
-names = {'对比1','对比2','对比3'};
-% 每一行依次是 A、B、C 系数；第三行是等权平均减 A。
-C = [-1 1 0
-     -1 0 1
-     -1 0.5 0.5];
-if any(abs(sum(C, 2)) > 1e-12)
-    error('每行对比系数必须加总为 0。');
-end
-disp('当前系数（列顺序 A、B、C）：');
-disp(array2table(C, 'VariableNames', {'A','B','C'}, 'RowNames', names));
-t_crit = tinv(1 - alpha / 2, nu); % tinv 的 .975 是双侧5%的左侧分位点
+names = {'B-A'; 'C-A'; 'B-C'};
+% first_index/second_index按A=1、B=2、C=3指定每行的两组。
+first_index = [2; 3; 2];
+second_index = [1; 1; 3];
+% tinv输入左侧累计概率和自由度，返回t分位点；双侧alpha=.05时输入.975。
+t_crit = tinv(1 - alpha / 2, nu);
 estimate = zeros(3, 1);
-se = zeros(3, 1);
+SE_N = zeros(3, 1);
 t_value = zeros(3, 1);
 p_t = zeros(3, 1);
-ci_t = zeros(3, 2);
+t_low = zeros(3, 1);
+t_high = zeros(3, 1);
 for i = 1:3
-    coefficients = C(i, :)'; % (i,:) 取第 i 行，' 转成列向量
-    % .*表示对应元素相乘，再sum相加，得到该对比的均数差估计。
-    estimate(i) = sum(coefficients .* means);
-    se(i) = sqrt(MSE * sum(coefficients .^ 2 ./ ns)); % ./ 是逐元素相除
-    t_value(i) = estimate(i) / se(i);
-    p_t(i) = 2 * tcdf(-abs(t_value(i)), nu); % tcdf 给左尾；乘2得到双侧P
-    ci_t(i, :) = estimate(i) + [-1 1] * t_crit * se(i);
+    first = first_index(i);
+    second = second_index(i);
+    estimate(i) = means(first) - means(second);
+    SE_N(i) = sqrt(MSE * (1 / ns(first) + 1 / ns(second)));
+    t_value(i) = estimate(i) / SE_N(i);
+    % tcdf返回左尾累计概率；按t分布对称性乘2，得到双侧P。
+    p_t(i) = 2 * tcdf(-abs(t_value(i)), nu);
+    t_low(i) = estimate(i) - t_crit * SE_N(i);
+    t_high(i) = estimate(i) + t_crit * SE_N(i);
 end
 
-%% 4. Scheffé 校准：保护所有零和线性对比
-% finv输入左侧累计概率、分子自由度k-1、分母自由度nu，返回F临界点。
-% alpha=.05时，累计概率.95对应右尾概率.05。
+%% 4. Scheffé：k是模型组数；F右尾给整族调整P
+% finv返回F分位点：输入左侧累计概率、分子自由度k-1、分母自由度nu。
+% alpha=.05时输入.95，右尾保留.05。
 f_crit = finv(1 - alpha, k - 1, nu);
 S = sqrt((k - 1) * f_crit);
-ci_scheffe = [estimate - S * se, estimate + S * se];
-f_value = (t_value .^ 2) / (k - 1);
-p_scheffe = fcdf(f_value, k - 1, nu, 'upper'); % upper 取 F 分布右尾
-confidence_level = 100 * (1 - alpha);
-fprintf('\nalpha=%.2f；t_crit=%.10f；Scheffe_S=%.10f；区间置信水平=%.1f%%\n', ...
-    alpha, t_crit, S, confidence_level);
-% table把每个向量放入一列；(:,1)和(:,2)分别取所有行的下限和上限。
-result_table = table(estimate, se, t_value, p_t, p_scheffe, ...
-    ci_t(:, 1), ci_t(:, 2), ci_scheffe(:, 1), ci_scheffe(:, 2), ...
-    'RowNames', names, 'VariableNames', {'estimate_N','SE_N','t_value','p_t', ...
-    'p_scheffe','t_low','t_high','scheffe_low','scheffe_high'});
-disp('完整结果表：普通 t 与 Scheffé 的上下限都在表中：');
-disp(result_table);
-fprintf('普通区间针对单项比较；Scheffé区间同时覆盖整族零和线性对比。\n');
-
-%% 5. 让结论随输入改变，并回顾整体 ANOVA
+F_scheffe = t_value .^ 2 ./ (k - 1); % 每个t平方后都除以同一个k-1
+p_scheffe = fcdf(F_scheffe, k - 1, nu, 'upper'); % upper取右尾
+scheffe_low = estimate - S * SE_N;
+scheffe_high = estimate + S * SE_N;
+ordinary_decision = strings(3, 1);
+scheffe_decision = strings(3, 1);
+decision = strings(3, 1);
 for i = 1:3
-    if p_t(i) < alpha
-        ordinary = '普通 t：拒绝H0';
+    ordinary_is_rejected = p_t(i) < alpha;
+    if ordinary_is_rejected
+        ordinary_decision(i) = "拒绝";
     else
-        ordinary = '普通 t：不拒绝H0';
+        ordinary_decision(i) = "不拒绝";
     end
-    if p_scheffe(i) < alpha
-        scheffe_text = 'Scheffé：拒绝H0';
+    scheffe_is_rejected = p_scheffe(i) < alpha;
+    if scheffe_is_rejected
+        scheffe_decision(i) = "拒绝";
     else
-        scheffe_text = 'Scheffé：不拒绝H0';
+        scheffe_decision(i) = "不拒绝";
     end
-    fprintf('%s（对比为0）：%s；%s。\n', names{i}, ordinary, scheffe_text);
+    decision(i) = "普通t:" + ordinary_decision(i) ...
+        + "; Scheffé:" + scheffe_decision(i);
 end
-grand_mean = mean(data.force_N);
-SSB = sum(ns .* (means - grand_mean) .^ 2);
-F_overall = (SSB / (k - 1)) / MSE;
-p_overall = fcdf(F_overall, k - 1, nu, 'upper');
-fprintf('整体 ANOVA F=%.8f，P=%.8f（整体检验，不是某一对比。）\n', ...
-    F_overall, p_overall);
-fprintf('每个对比的 H0 是该加权均值差等于0；Scheffé 调整P用于整族校准，\n');
-fprintf('不表示单项统计量本身服从一个新的F分布。\n');
+% table按给定列名汇总每一行比较；上下限、P和统计量分别成列。
+result_table = table(estimate, SE_N, t_value, F_scheffe, p_t, t_low, t_high, ...
+    p_scheffe, scheffe_low, scheffe_high, ordinary_decision, ...
+    scheffe_decision, decision, 'RowNames', names, ...
+    'VariableNames', {'estimate_N', 'SE_N', 't', 'F_scheffe', 'p_t', ...
+    't_low', 't_high', 'p_scheffe', 'scheffe_low', 'scheffe_high', ...
+    'ordinary_decision', 'scheffe_decision', 'decision'});
+confidence = 100 * (1 - alpha);
+fprintf('alpha=%.2f S=%.8f（Scheffé置信水平=%.1f%%）\n', ...
+    alpha, S, confidence);
+disp(result_table);
+
+%% 5. 动态结论：H0是该两组总体均数相等
+for i = 1:3
+    fprintf('%s：H0为两组总体均数相等；%s。\n', names{i}, decision(i));
+end
+fprintf('在模型前提且对应两组总体均数相等的H0下，单项t^2精确对应F(1,nu)。\n');
+fprintf('F_scheffe=t^2/(k-1)用于调整P，不把它声称为F(k-1,nu)。\n');
+
+%% 6. Tukey–Kramer：将同一对均数差换到q尺度
+% anova1的第3个输出是模型统计信息；off关闭图形输出。
+% multcompare使用这份模型信息，CType指定Tukey–Kramer，Alpha为显著性水平。
+% Display=off只返回计算结果，不弹出比较图形。
+[~, ~, anova_stats] = anova1(data.force_N, data.group, 'off');
+[native_comparisons, ~, ~, ~] = multcompare(anova_stats, ...
+    'CType', 'tukey-kramer', 'Alpha', alpha, 'Display', 'off');
+% multcompare列含义：第1/2列是组下标，第3/5列是区间，第4列是差，第6列是P。
+q_value = sqrt(2) * abs(t_value);
+qden = SE_N / sqrt(2);
+qcrit_scheffe = sqrt(2) * S;
+p_tukey = zeros(3, 1);
+tukey_low = zeros(3, 1);
+tukey_high = zeros(3, 1);
+matched = false(3, 1);
+for i = 1:3
+    first_name = string(groups(first_index(i)));
+    second_name = string(groups(second_index(i)));
+    for j = 1:size(native_comparisons, 1)
+        native_first = string(anova_stats.gnames{native_comparisons(j, 1)});
+        native_second = string(anova_stats.gnames{native_comparisons(j, 2)});
+        same_direction = native_first == first_name && native_second == second_name;
+        reverse_direction = native_first == second_name && native_second == first_name;
+        if same_direction
+            matched(i) = true;
+            p_tukey(i) = native_comparisons(j, 6);
+            tukey_low(i) = native_comparisons(j, 3);
+            tukey_high(i) = native_comparisons(j, 5);
+        elseif reverse_direction
+            matched(i) = true;
+            p_tukey(i) = native_comparisons(j, 6);
+            tukey_low(i) = -native_comparisons(j, 5);
+            tukey_high(i) = -native_comparisons(j, 3);
+        end
+    end
+end
+if any(~matched)
+    error('没有找到对应组对的原生Tukey–Kramer结果。');
+end
+% 先将原生区间对齐到B-A，再用其半宽除以q分母，反推出共同q临界值。
+qcrit = (tukey_high(1) - tukey_low(1)) / (2 * qden(1));
+% repmat把共同门槛复制到每行，便于与各对q并列显示。
+qcrit_column = repmat(qcrit, 3, 1);
+qcrit_scheffe_column = repmat(qcrit_scheffe, 3, 1);
+tukey_decision = strings(3, 1);
+scheffe_q_decision = strings(3, 1);
+for i = 1:3
+    if p_tukey(i) < alpha
+        tukey_decision(i) = "拒绝";
+    else
+        tukey_decision(i) = "不拒绝";
+    end
+end
+for i = 1:3
+    if q_value(i) > qcrit_scheffe
+        scheffe_q_decision(i) = "拒绝";
+    else
+        scheffe_q_decision(i) = "不拒绝";
+    end
+end
+result_table.q = q_value;
+result_table.qcrit = qcrit_column;
+result_table.p_tukey = p_tukey;
+result_table.tukey_low = tukey_low;
+result_table.tukey_high = tukey_high;
+result_table.qcrit_scheffe = qcrit_scheffe_column;
+result_table.tukey_decision = tukey_decision;
+result_table.scheffe_q_decision = scheffe_q_decision;
+fprintf('qcrit=%.8f qcrit_scheffe=%.8f\n', qcrit, qcrit_scheffe);
+disp('同一q对应的两套门槛和判断（H0为对应两组总体均数相等）：');
+disp(result_table(:, {'q', 'qcrit', 'qcrit_scheffe', ...
+    'tukey_decision', 'scheffe_q_decision'}));
+disp('两种方法各自的调整P和同时区间：');
+disp(result_table(:, {'p_tukey', 'tukey_low', 'tukey_high', ...
+    'p_scheffe', 'scheffe_low', 'scheffe_high'}));
+fprintf('Tukey–Kramer按q参考分布校准P；Scheffé改写到q尺度后仍按F界限校准P。\n');
