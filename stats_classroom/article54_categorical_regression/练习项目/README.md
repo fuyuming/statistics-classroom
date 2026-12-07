@@ -1,56 +1,51 @@
 # 统计课堂54练习：分类变量进入线性回归
 
-本项目用同一份 `data.csv` 复算正文的三种手柄例。每人使用一种手柄完成一次任务，`seconds` 是用时（秒）；A、B、C是分类组别，不应把组名编号当作连续剂量。三套脚本均为UTF-8，只在控制台显示结果，不保存文件、不作图。任选R、Python或MATLAB一种即可。
+本项目用第12课“组织工程支架压缩模量”例题复算四种孔结构设计。材料和外形尺寸相同，A1–A4每种独立制备5个试件，随机安排制备与测试顺序，统一测有效压缩模量（MPa）。数据参照李春喜《生物统计学》第6版例7-1，课堂情境为改编练习，不是真实工程研究数据。`data.csv`含20行、`group`和`modulus`两列；脚本另加CSV行号`id`供逐件对照。
 
 ## 解压后先打开哪个文件
 
-- **R/RStudio**：完整解压后进入`练习项目`目录，双击 `统计课堂54.Rproj`，打开 `代码/factorial_regression.R`。从第1节开始逐节运行（macOS Cmd+Enter、Windows Ctrl+Enter），也可用Source运行全文件。只用基础R，无需安装额外R包。
-- **Python/Spyder**：把本项目根目录设为Spyder工作目录，打开 `代码/factorial_regression.py`，从第1个 `# %%` 开始逐节运行（Shift+Enter）或F5运行全文件。命令行可在项目根目录运行 `python 代码/factorial_regression.py`。首次使用请在当前解释器环境运行 `python -m pip install -r requirements.txt`；需要NumPy、pandas、SciPy、statsmodels。
-- **MATLAB**：把本项目根目录设为Current Folder，打开 `代码/factorial_regression.m`，从第1个 `%%` 开始逐节运行或直接Run；也可运行 `matlab -batch "run('代码/factorial_regression.m')"`。需要Statistics and Machine Learning Toolbox。加入搜索路径不等于设置Current Folder。
+- **R/RStudio**：双击`统计课堂54.Rproj`，打开`代码/factorial_regression.R`，从第1节逐节运行（macOS Cmd+Enter、Windows Ctrl+Enter），也可Source整文件。只用基础R。
+- **Python/Spyder**：把项目根目录设为工作目录，打开`代码/factorial_regression.py`，从第1个`# %%`逐节运行或F5整文件；命令行在项目根目录运行`python 代码/factorial_regression.py`。首次使用在当前解释器运行`python -m pip install -r requirements.txt`，需要pandas、SciPy、statsmodels。
+- **MATLAB**：把项目根目录设为Current Folder，打开`代码/factorial_regression.m`，从第1个`%%`逐节运行或直接Run；也可运行`matlab -batch "run('代码/factorial_regression.m')"`。需要Statistics and Machine Learning Toolbox。加入搜索路径不等于设置Current Folder。
 
-R/Python按节运行时依赖前面各节已创建的变量；MATLAB同样按顺序运行。整文件运行时，R和Python会按脚本位置寻找 `data.csv`，MATLAB会按 `mfilename` 寻找数据，因此不依赖绝对路径。Spyder若没有 `__file__`，请先把项目根目录设为工作目录。
+整文件运行时R/Python按脚本位置寻找CSV，MATLAB按`mfilename`寻找数据；Spyder无`__file__`时请先设项目根目录。三套脚本只打印结果，不自动保存文件、不作图。
 
-## 数据字段与六节对应正文
+## 六节怎样对应正文
 
-`data.csv`含12行：`id`为受试者编号，`group`为A/B/C手柄型号，`seconds`为用时（秒）。数据是本篇为讲解构造的完整读数，没有缺失值；脚本第1节会打印原表、字段、各组样本量和均数。
+1. 读取共享CSV，解释`group`（A1–A4）、`modulus`（MPa），添加行号`id`，打印20个观测、各组n与均数。
+2. 以A1为参照，显式建立三列指示变量`I_A2`、`I_A3`、`I_A4`；它们共同表示一个四水平分类因素。
+3. 用原生`lm`、`ols().fit()`或`fitlm`拟合，打印A1截距、A2/A3/A4相对A1系数，以及20个观测、拟合值和残差。随后比较A1组共同拟合值为当前均数、均数+1 MPa时的残差平方和，说明均数使SSE最小。
+4. 改用A2及A4作参照，打印各自三个差值，并逐件核对预测和残差不变；极小浮点差以最大绝对差显示。
+5. 比较只含截距模型与四组模型，打印SSE、SSB、SST、模型/误差自由度、MSE、F、P，并用原生模型返回值交叉核对。只含截距模型把全部观测用一个总均数拟合，因此其SSE就是总平方和SST=22.3055；四组模型的SSE=6.856。结论由当前P与alpha=0.05动态生成。
+6. 指定A3−A2，使用四组合并MSE和当前两组n计算SE、t、双侧P及未调整95%CI；`0.975`是双侧0.05区间的正侧分位点。
 
-1. **读入与描述**：检查字段，按当前数据计算A、B、C的样本量和均数。
-2. **两列指示变量**：展示 `I_B`、`I_C` 的0/1编码；A=(0,0)、B=(1,0)、C=(0,1)。
-3. **A为参照**：用原生 `lm`、`ols().fit()` 或 `fitlm` 拟合；打印截距、B−A、C−A及12人的观测、拟合值、残差。随后只取A组，比较把所有A组人都预测为当前均数、或把共同拟合值上移1秒时的残差平方和；均数处SSE最小，偏离1秒的增加量由当前A组人数计算。
-   脚本显式建立的 `I_B`、`I_C`，与正文R片段把 `group` 设为因子后自动生成的 `groupB`、`groupC`，是同一对0/1列，因此系数6、5相同。
-4. **换参照组**：分别以B、C为参照重拟合；打印系数，并用当前数据计算A/B及A/C参照的拟合值与残差最大差。C参照预期为截距47、A−C=−5、B−C=1，但脚本不硬编码这些结果。
-5. **整体F**：比较只含截距模型与三组模型，打印两者SSE、SSB、模型/误差自由度、MSE、F和P，并用原生模型返回值交叉核对。F检验的是三个总体均数是否全相等，不是某一行系数的t平方。
-6. **指定C−B**：用三组模型当前MSE和当前B、C样本量计算均数差、SE、t、双侧P及未调整95%CI；`0.975`是双侧0.05区间的正侧分位点。
+## 本题首次运行预期
 
-最大差接近0即表示在计算精度内相同；例如1e-14是浮点舍入误差。
-
-## 本题首次运行应看到
-
-|量|预期值（由当前CSV实际计算）|
+|量|预期值（脚本从当前CSV计算）|
 |---|---:|
-|A、B、C组均数|42、48、47秒|
-|A参照：截距、B−A、C−A|42、6、5秒|
-|B参照：截距、A−B、C−B|48、−6、−1秒|
-|C参照：截距、A−C、B−C|47、−5、1秒|
-|共同均数模型SSE|106.6666667秒²|
-|三组模型SSE；SSB|24；82.6666667秒²|
-|F；df；P|15.5；(2,9)；0.001215686|
-|C−B；SE；t；双侧P|−1秒；1.154700；−0.866025；0.408969|
-|C−B未调整95%CI|（−3.612114，1.612114）秒|
-|A组共同拟合值为均数/均数+1秒时SSE|8；12秒²（原始数据）|
+|A1、A2、A3、A4均数（MPa）|18.52、17.28、17.42、16.04|
+|A1参照系数|18.52、−1.24、−1.10、−2.48|
+|A2参照系数|17.28、+1.24、+0.14、−1.24|
+|A4参照系数|16.04、+2.48、+1.24、+1.38|
+|A1共同拟合值均数/均数+1时SSE|18.52/0.408、19.52/5.408|
+|SST；SSB；四组模型SSE|22.3055；15.4495；6.856|
+|F；df；P|12.01828082458；(3,16)；0.000226687541775|
+|A3−A2；SE；t；双侧P|0.14；0.41400483089；0.33816030528；0.73963887862|
+|A3−A2未调整95%CI|（−0.73765103491，1.01765103491）MPa|
 
-这些数字是独立核对值，不是脚本中的固定输出。脚本从输入重新计算；若改变某个用时或各组人数，均数、系数、SSE、F及区间会随之改变（本项目保留A、B、C三组名称）。
+预期值只用于独立核对，不是脚本硬编码。
 
-## 动手改一次
+## 两步变式练习
 
-在副本中把C组第一个读数45改成46，重新从第1节运行。观察C均数、C−A/C−B系数和指定比较的CI怎样改变；不要把改数据当成追求显著性的操作。也可在第4节先只读C参照系数，预测应看到哪一个截距和哪两个差值，再运行核对。
+1. **先读A4参照**：不改数据，运行第4节，先写下你预计的截距及A1、A2、A3三个差值，再与脚本输出核对；同时确认每件试件的预测和残差只存在浮点舍入差。
+2. **再改一个读数**：在副本中把A3首个17.3改为17.4，从第1节重新运行。观察A3均数、A1/A2/A4参照系数、SSE、F和A3−A2区间如何随输入改变。
 
-## 每种语言实际调用什么
+## 每种语言主要函数
 
 |语言|主要函数|依赖|
 |---|---|---|
 |R|`read.csv`、`lm`、`pf`、`pt`、`qt`|基础R|
-|Python|`pandas.read_csv`、`statsmodels.formula.api.ols`、`scipy.stats.f.sf`、`scipy.stats.t.sf/ppf`|`requirements.txt`中的NumPy、pandas、SciPy、statsmodels|
+|Python|`pandas.read_csv`、`statsmodels.formula.api.ols`、`scipy.stats.sf/ppf`|`requirements.txt`|
 |MATLAB|`readtable`、`fitlm`、`predict`、`fcdf`、`tcdf`、`tinv`|MATLAB及Statistics and Machine Learning Toolbox|
 
-三套代码各自在本语言中完成读取、拟合和推断，不调用另一种语言。
+三套代码各自在本语言中完成读取、指示变量编码、普通最小二乘拟合和推断，不调用另一种语言。

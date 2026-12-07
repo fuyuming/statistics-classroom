@@ -1,119 +1,109 @@
 %% 统计课堂54：分类变量进入线性回归（UTF-8）
-% 学习目标：0/1编码、截距/均数差、拟合值/残差、换参照及整体F与单项t。
-% 数据：项目根目录data.csv，三组12人的装配用时（秒），为本篇讲解构造。
-% 依赖：MATLAB及Statistics and Machine Learning Toolbox；文件编码UTF-8。
-% 运行：Current Folder设为项目根目录，从第1节按顺序运行或Run；详见README。
-% 输出：只在命令窗口显示原表、计算步骤与解释，不自动保存文件或作图。
-% 按%%逐节运行或从任意Current Folder整文件运行；只显示结果，不保存文件、不作图。
-
-%% 1. 读取数据：字段、组均数与样本量
+% 四种孔结构设计、20个独立试件；来源为课堂改编的支架CSV，单位是MPa。
+% 把项目根目录设为Current Folder，从第1节按顺序运行；也可Run整文件。
+% 依赖MATLAB及Statistics and Machine Learning Toolbox；只打印结果、不保存文件。
 this_file = mfilename('fullpath');
 if isempty(this_file)
-    % 命令窗口逐节运行时，先把Current Folder设为项目根目录。
-    project_dir = pwd;
+    project_dir = pwd; % 在编辑器逐节运行时，用README指定的项目根目录。
 else
-    % 整文件运行时，脚本位于项目根目录下的“代码”文件夹。
     project_dir = fileparts(fileparts(this_file));
 end
-d = readtable(fullfile(project_dir, 'data.csv'));
+
+%% 1. 读取共享CSV：字段、组均数与样本量
+d = readtable(fullfile(project_dir, 'data.csv')); % 读取共享CSV。
+% height取总行数；(1:height(d))'生成从1开始的列向量行号。
+d.id = (1:height(d))';
 disp(d);
-disp('字段：id=受试者编号；group=手柄型号；seconds=用时（秒）。');
-if any(ismissing(d(:, {'id','group','seconds'})), 'all')
-    error('id、group、seconds不能缺失。');
+disp('字段：group=孔结构设计；modulus=有效压缩模量（MPa）；id=CSV行号。');
+if any(ismissing(d(:, {'group','modulus'})), 'all')
+    error('group、modulus不能缺失。');
 end
-d.group = categorical(d.group, {'A','B','C'});
-% findgroups给每人一个组编号，并返回与编号对应的组名。
+d.group = categorical(d.group, {'A1','A2','A3','A4'});
+% findgroups返回各行所属组编号及组名；splitapply按组计数、求均数。
 [group_id, group_names] = findgroups(d.group);
-% splitapply按组编号分别应用numel（计数）和mean（均数）。
-group_sizes = splitapply(@numel, d.seconds, group_id);
-group_means = splitapply(@mean, d.seconds, group_id);
-disp('各组样本量与均数（均数由当前CSV计算）：');
-disp(table(group_names, group_sizes, group_means, 'VariableNames', {'group','n','mean_seconds'}));
+group_sizes = splitapply(@numel, d.modulus, group_id);
+group_means = splitapply(@mean, d.modulus, group_id);
+disp(table(group_names, group_sizes, group_means, 'VariableNames', {'group','n','mean_modulus'}));
 
-%% 2. 把三组写成两列0/1指示变量
-% logical比较逐行判断组别；double将true/false显示成1/0。
-d.I_B = double(d.group == 'B');
-d.I_C = double(d.group == 'C');
-disp('A为参照：I_B=是否B，I_C=是否C；A=(0,0)、B=(1,0)、C=(0,1)。');
-% 冒号选所有行，花括号中的列名指定要展示的四列。
-disp(d(:, {'id','group','I_B','I_C'}));
+%% 2. 显式建立三列0/1指示变量（A1为参照）
+% 比较先得到逻辑值，double把真/假转为1/0。
+d.I_A2 = double(d.group == 'A2');
+d.I_A3 = double(d.group == 'A3');
+d.I_A4 = double(d.group == 'A4');
+disp('A1为参照：I_A2、I_A3、I_A4分别表示是否属于对应设计；每行只有一个1或全为0。');
+disp(d(:, {'id','group','I_A2','I_A3','I_A4'}));
 
-%% 3. A为参照：fitlm的截距和两个系数，以及逐人拟合值
-% fitlm用普通最小二乘；Coefficients.Estimate是系数，predict给拟合值。
-fit_A = fitlm(d, 'seconds ~ I_B + I_C');
-disp(fit_A.Coefficients);
-fitted_A = predict(fit_A, d);
-residual_A = d.seconds - fitted_A;
-disp(table(d.id, d.seconds, fitted_A, residual_A, 'VariableNames', {'id','observed','fitted','residual'}));
-disp('这些系数的单位均为秒；拟合值是所属组的平均预测。');
-% 取出A组观测；每个观测等权，逐元素平方后求和得到共同拟合值的SSE。
-a_seconds = d.seconds(d.group == 'A');
-a_mean = mean(a_seconds);
-a_fit_mean = a_mean;
-a_fit_plus1 = a_mean + 1;
-sse_at_mean = sum((a_seconds - a_fit_mean).^2);
-sse_at_plus1 = sum((a_seconds - a_fit_plus1).^2);
-disp(table([a_fit_mean; a_fit_plus1], [sse_at_mean; sse_at_plus1], ...
-    'VariableNames', {'common_fitted','residual_sse'}));
-fprintf('A组均数处SSE最小；拟合值偏离均数1秒时，SSE增加A组人数×1²=%.10f。\n', sse_at_plus1-sse_at_mean);
+%% 3. A1为参照：fitlm系数、逐件拟合值/残差与OLS小演示
+% ~左边是模量，右边三列共同表示类别；fitlm默认包含截距。
+fit_A1 = fitlm(d, 'modulus ~ I_A2 + I_A3 + I_A4'); % fitlm返回线性模型对象。
+disp('Coefficients.Estimate是系数；predict给拟合值；观测减拟合值是残差，单位均为MPa。');
+disp(fit_A1.Coefficients);
+fitted_A1 = predict(fit_A1, d);
+residual_A1 = d.modulus - fitted_A1;
+disp(table(d.id, d.modulus, fitted_A1, residual_A1, 'VariableNames', {'id','observed','fitted','residual'}));
+% OLS让每个观测等权；逐元素平方后求和比较两个共同拟合值。
+% 括号中的条件筛选A1行；.^2逐元素平方，sum求和。
+a1_values = d.modulus(d.group == 'A1');
+a1_mean = mean(a1_values);
+a1_fit_mean = a1_mean;
+a1_fit_plus1 = a1_mean + 1;
+sse_at_mean = sum((a1_values - a1_fit_mean).^2);
+sse_at_plus1 = sum((a1_values - a1_fit_plus1).^2);
+disp(table([a1_fit_mean; a1_fit_plus1], [sse_at_mean; sse_at_plus1], 'VariableNames', {'common_fitted','residual_sse'}));
+fprintf('A1均数处SSE最小；上移1 MPa时SSE增加A1人数×1²=%.10f。\n', sse_at_plus1-sse_at_mean);
 
-%% 4. 换参照组：B及C为参照，核对预测和残差
-% C参照的系数由当前数据计算，不把本例的−5、+1写成固定输出。
-d.I_A = double(d.group == 'A');
-fit_B = fitlm(d, 'seconds ~ I_A + I_C');
-fit_C = fitlm(d, 'seconds ~ I_A + I_B');
-disp('B参照系数（截距、A−B、C−B）：');
-disp(fit_B.Coefficients);
-disp('C参照系数（截距、A−C、B−C）：');
-disp(fit_C.Coefficients);
-fitted_B = predict(fit_B, d);
-residual_B = d.seconds - fitted_B;
-fprintf('A/B参照拟合值最大差：%.12g；残差最大差：%.12g\n', max(abs(fitted_A-fitted_B)), max(abs(residual_A-residual_B)));
-disp('换参照只改变系数的比较对象，不改变每个人的预测和残差。');
+%% 4. 改A2及A4参照：三组差值与预测/残差核对
+d.I_A1 = double(d.group == 'A1');
+fit_A2 = fitlm(d, 'modulus ~ I_A1 + I_A3 + I_A4');
+fit_A4 = fitlm(d, 'modulus ~ I_A1 + I_A2 + I_A3');
+disp('A2参照（截距、A1−A2、A3−A2、A4−A2）：');
+disp(fit_A2.Coefficients);
+disp('A4参照（截距、A1−A4、A2−A4、A3−A4）：');
+disp(fit_A4.Coefficients);
+fitted_A2 = predict(fit_A2, d);
+fitted_A4 = predict(fit_A4, d);
+residual_A2 = d.modulus - fitted_A2;
+residual_A4 = d.modulus - fitted_A4;
+fprintf('A1/A2参照拟合值最大差：%.12g；残差最大差：%.12g\n', max(abs(fitted_A1-fitted_A2)), max(abs(residual_A1-residual_A2)));
+fprintf('A1/A4参照拟合值最大差：%.12g；残差最大差：%.12g\n', max(abs(fitted_A1-fitted_A4)), max(abs(residual_A1-residual_A4)));
 
-% C参照也逐人核对；极小的差（如1e-14）来自计算舍入。
-fitted_C = predict(fit_C, d);
-residual_C = d.seconds - fitted_C;
-fprintf('A/C参照拟合值最大差：%.12g；残差最大差：%.12g\n', max(abs(fitted_A-fitted_C)), max(abs(residual_A-residual_C)));
-
-%% 5. 只含截距与三组模型：SSE、SSB、F与P
-% NullModel给所有人一个共同均数；group模型为三组各估计一个均数。
-fit_null = fitlm(d, 'seconds ~ 1');
-fit_group = fitlm(d, 'seconds ~ group');
-sse_null = fit_null.SSE; % SSE是残差平方和。
+%% 5. 只含截距与四组模型：SSE、SSB、F与P
+fit_null = fitlm(d, 'modulus ~ 1');
+fit_group = fitlm(d, 'modulus ~ group');
+sse_null = fit_null.SSE; % SSE是残差平方和，单位MPa²。
 sse_group = fit_group.SSE;
-df_model = fit_group.NumCoefficients - 1; % 相对null模型增加的参数数。
-df_error = fit_group.DFE; % 完整模型误差自由度。
+df_model = fit_group.NumCoefficients - 1;
+df_error = fit_group.DFE;
 ssb = sse_null - sse_group;
-mse = fit_group.MSE;
+mse = fit_group.MSE; % 误差均方，单位MPa²。
 F_value = (ssb / df_model) / mse;
-P_value = 1 - fcdf(F_value, df_model, df_error); % 1-CDF是F右尾P。
-fprintf('共同均数模型SSE=%.10f；三组模型SSE=%.10f；SSB=%.10f\n', sse_null, sse_group, ssb);
-fprintf('df=(%d,%d)；MSE=%.10f；F=%.10f；P=%.10g\n', df_model, df_error, mse, F_value, P_value);
-fprintf('原生fitlm交叉核对：F=%.10f；P=%.10g\n', fit_group.ModelFitVsNullModel.Fstat, fit_group.ModelFitVsNullModel.Pvalue);
+P_value = 1 - fcdf(F_value, df_model, df_error); % 1-CDF是F右尾。
+fprintf('SST（共同均数模型SSE）=%.10f；四组模型SSE=%.10f；SSB=%.10f（单位均为MPa²）\n', sse_null, sse_group, ssb);
+fprintf('df=(%d,%d)；MSE=%.10f；F=%.10f；P=%.12g\n', df_model, df_error, mse, F_value, P_value);
+fprintf('原生fitlm交叉核对：F=%.10f；P=%.12g\n', fit_group.ModelFitVsNullModel.Fstat, fit_group.ModelFitVsNullModel.Pvalue);
 if P_value < 0.05
-    disp('整体F按alpha=0.05拒绝三组均数全相等。');
+    disp('整体F按alpha=0.05拒绝四组均数全相等。');
 else
-    disp('整体F按alpha=0.05尚不足以拒绝三组均数全相等。');
+    disp('整体F按alpha=0.05尚不足以拒绝四组均数全相等。');
 end
 
-%% 6. 指定C−B：均数差、SE、t、P与未调整95%CI
-% tinv(0.975,df)是双侧alpha=0.05的正侧界值；区间未作多重比较调整。
-% find返回该组在汇总表中的行号，用它取对应均数和人数。
-idx_B = find(group_names == 'B');
-idx_C = find(group_names == 'C');
-diff_CB = group_means(idx_C) - group_means(idx_B);
-n_B = group_sizes(idx_B);
-n_C = group_sizes(idx_C);
-se_CB = sqrt(mse * (1/n_B + 1/n_C));
-t_CB = diff_CB / se_CB;
-p_CB = 2 * tcdf(-abs(t_CB), df_error); % t分布对称，左尾P(T≤−|t|)乘2得到双侧P。
-t_cut = tinv(0.975, df_error);
-ci_CB = diff_CB + [-1, 1] * t_cut * se_CB;
-fprintf('C−B=%.10f；SE=%.10f；t(%d)=%.10f；双侧P=%.10g\n', diff_CB, se_CB, df_error, t_CB, p_CB);
-fprintf('未调整95%% CI=(%.10f, %.10f)\n', ci_CB(1), ci_CB(2));
-if p_CB < 0.05
-    disp('C−B按alpha=0.05有统计学证据不为0。');
+%% 6. 指定A3−A2：SE、t、P与未调整95%CI
+% find找到组名对应的位置，随后按位置取该组均数和样本量。
+idx_A2 = find(group_names == 'A2');
+idx_A3 = find(group_names == 'A3');
+diff_32 = group_means(idx_A3) - group_means(idx_A2);
+n_A2 = group_sizes(idx_A2);
+n_A3 = group_sizes(idx_A3);
+se_32 = sqrt(mse * (1/n_A2 + 1/n_A3));
+t_32 = diff_32 / se_32;
+p_32 = 2 * tcdf(-abs(t_32), df_error); % tcdf取负绝对t左侧的尾概率；对称分布乘2得到双侧P。
+% 双侧alpha=0.05，两尾各0.025；tinv返回累计概率0.975处的正侧界值。
+t_cut = tinv(0.975, df_error); % 双侧0.05区间的正侧分位点。
+ci_32 = diff_32 + [-1, 1] * t_cut * se_32;
+fprintf('A3−A2=%.10f MPa；SE=%.10f MPa；t(%d)=%.10f；双侧P=%.12g\n', diff_32, se_32, df_error, t_32, p_32);
+fprintf('未调整95%% CI=(%.10f, %.10f) MPa\n', ci_32(1), ci_32(2));
+if p_32 < 0.05
+    disp('A3−A2按alpha=0.05有统计学证据不为0。');
 else
-    disp('C−B按alpha=0.05尚无充分证据不为0。');
+    disp('A3−A2按alpha=0.05尚无充分证据不为0。');
 end
