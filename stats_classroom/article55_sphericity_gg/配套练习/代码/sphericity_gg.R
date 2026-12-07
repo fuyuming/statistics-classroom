@@ -149,6 +149,17 @@ cat(sprintf("nu=(sum(lambda))^2/sum(lambda^2)=%.10f；3*epsilon_GG=%.10f；一�
 # ---- 7. 只反转D列，均值/方差不变但配对结构改变 ----
 reverse <- y
 reverse[, 4] <- rev(y[, 4])
+
+# 比较同一条件对在反转前后的样本方差；两次都在受试者内作差。
+cat("六对差值方差（原表 -> 反转D）：\n")
+for (i in 1:(k - 1)) {
+  for (j in (i + 1):k) {
+    before_diff <- y[, j] - y[, i]
+    after_diff <- reverse[, j] - reverse[, i]
+    cat(sprintf("  %s-%s: %.10f -> %.10f\n", conds[j], conds[i], var(before_diff), var(after_diff)))
+  }
+}
+
 reverse_subject_mean <- rowMeans(reverse)
 reverse_condition_mean <- colMeans(reverse)
 reverse_grand_mean <- mean(reverse)

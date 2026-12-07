@@ -127,6 +127,15 @@ print(f"nu=(sum(lambda))^2/sum(lambda^2)={nu:.10f}；与3*epsilon_GG={3*epsilon_
 reverse = y.copy()
 # 列索引3是D，步长-1将这一列倒序；其他三列不变。
 reverse[:, 3] = reverse[::-1, 3]
+
+# 比较同一条件对在反转前后的样本方差；两次都在受试者内作差。
+print("六对差值方差（原表 -> 反转D）：")
+for i in range(k):
+    for j in range(i + 1, k):
+        before_diff = y[:, j] - y[:, i]
+        after_diff = reverse[:, j] - reverse[:, i]
+        print(f"  {CONDS[j]}-{CONDS[i]}: {before_diff.var(ddof=1):.10f} -> {after_diff.var(ddof=1):.10f}")
+
 reverse_subject_mean = reverse.mean(axis=1)
 reverse_ss_condition = n * np.sum((reverse.mean(axis=0) - reverse.mean()) ** 2)
 reverse_ss_subject = k * np.sum((reverse_subject_mean - reverse.mean()) ** 2)
