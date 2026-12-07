@@ -1,6 +1,6 @@
 # 统计课堂53：Scheffé两两比较（UTF-8）。
 # 目标：从原始读数得到B-A、C-A、B-C的普通t与Scheffé区间。
-# 第6节用同一组比较对照Tukey–Kramer的q、门槛、调整P和同时区间。
+# 第6节对照Tukey–Kramer；第7节计算B、C均数平均相对A的Scheffé线性对比。
 # 数据是本篇假设教学数据（单位N）；依赖R基础stats；结果只打印控制台。
 # RStudio按##小节Ctrl/Cmd+Enter，或Source全文；可从项目根目录或代码目录运行。
 
@@ -33,6 +33,7 @@ summary <- data.frame(group = names(means), mean_N = as.numeric(means),
 print(summary)
 
 ## 2. 用aov和残差得到共同误差MSE
+# SSE是误差平方和（组内平方和），MSE是均方误差（误差均方）；MSE=SSE/nu。
 # aov按工艺拟合组均数；force_N是响应，group是分组变量。
 fit <- aov(force_N ~ group, data = dat)
 resid_values <- residuals(fit) # residuals返回每行读数减所属组均数
@@ -138,3 +139,23 @@ cat("两种方法各自的调整P和同时区间：\n")
 print(result[, c("p_tukey", "tukey_low", "tukey_high", "p_scheffe",
                  "scheffe_low", "scheffe_high")])
 cat("Tukey–Kramer按q参考分布校准P；Scheffé改写到q尺度后仍按F界限校准P。\n")
+
+## 7. 多组线性对比：B、C两个均数的平均减A
+# 仍用同一模型的MSE、k、nu和S；各组均数按问题给出的权重相加。
+# 先对两个工艺均数各取一半；n不同不会改变这两个均数的目标权重。
+avg_estimate <- unname((means["B"] + means["C"]) / 2 - means["A"])
+# 三组独立：均数方差MSE/n乘权重平方后相加；A的(-1)^2=1。
+avg_variance <- MSE * (1 / ns["A"] + 0.5^2 / ns["B"] + 0.5^2 / ns["C"])
+avg_se <- unname(sqrt(avg_variance))
+avg_t <- avg_estimate / avg_se
+avg_F <- avg_t^2 / (k - 1)
+avg_p <- pf(avg_F, df1 = k - 1, df2 = nu, lower.tail = FALSE)
+# 用独立的avg_result保留结果；前面三对比较的result不改变。
+avg_result <- data.frame(estimate_N = avg_estimate, SE_N = avg_se,
+                         t = avg_t, F_scheffe = avg_F, p_scheffe = avg_p,
+                         scheffe_low = avg_estimate - S * avg_se,
+                         scheffe_high = avg_estimate + S * avg_se)
+cat("B、C均数平均-A：H0为这个加权总体均数差等于0。\n")
+print(avg_result)
+avg_decision <- ifelse(avg_p < alpha, "拒绝", "不拒绝")
+cat("按当前alpha的Scheffé判断：", avg_decision, "。\n", sep = "")

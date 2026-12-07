@@ -1,6 +1,6 @@
 # 统计课堂53：Scheffé两两比较（UTF-8，Spyder可分节运行）
 # 目标：从原始读数得到B-A、C-A、B-C的普通t与Scheffé区间。
-# 第6节用同一组比较对照Tukey–Kramer的q、门槛、调整P和同时区间。
+# 第6节对照Tukey–Kramer；第7节计算B、C均数平均相对A的Scheffé线性对比。
 # 数据是本篇假设教学数据（单位N）；依赖numpy、pandas、scipy；结果只打印。
 # Spyder在项目根目录运行时可Ctrl+Enter/F5；不依赖__file__。
 
@@ -44,6 +44,7 @@ summary = pd.DataFrame({"mean_N": means, "n": ns})
 print(summary)
 
 # %% 2. 用组内偏差得到SSE、自由度和MSE
+# SSE是误差平方和（组内平方和），MSE是均方误差（误差均方）；MSE=SSE/nu。
 N = len(data)
 k = len(groups)
 nu = N - k  # 估计了k个组均数，剩下N-k个误差自由度
@@ -160,3 +161,27 @@ print(results[["p_tukey", "tukey_low", "tukey_high", "p_scheffe",
                "scheffe_low", "scheffe_high"]].to_string(
                    float_format=lambda value: f"{value:.8f}"))
 print("Tukey–Kramer按q参考分布校准P；Scheffé改写到q尺度后仍按F界限校准P。")
+
+# %% 7. 多组线性对比：B、C两个均数的平均减A
+# 仍用同一模型的MSE、k、nu和S；不按样本件数改变两个工艺的目标权重。
+avg_estimate = float((means["B"] + means["C"]) / 2 - means["A"])
+# 三组独立：均数方差MSE/n乘权重平方后相加；A的(-1)^2=1。
+avg_variance = MSE * (1 / ns["A"] + 0.5**2 / ns["B"] + 0.5**2 / ns["C"])
+avg_se = float(np.sqrt(avg_variance))
+avg_t = avg_estimate / avg_se
+avg_F = avg_t**2 / (k - 1)
+avg_p = float(stats.f.sf(avg_F, dfn=k - 1, dfd=nu))
+# 独立的avg_result保留这一行，前面三对比较的results不改变。
+avg_result = pd.DataFrame([{
+    "estimate_N": avg_estimate,
+    "SE_N": avg_se,
+    "t": avg_t,
+    "F_scheffe": avg_F,
+    "p_scheffe": avg_p,
+    "scheffe_low": avg_estimate - S * avg_se,
+    "scheffe_high": avg_estimate + S * avg_se,
+}])
+print("B、C均数平均-A：H0为这个加权总体均数差等于0。")
+print(avg_result.to_string(index=False, float_format=lambda value: f"{value:.8f}"))
+avg_decision = "拒绝" if avg_p < alpha else "不拒绝"
+print(f"按当前alpha的Scheffé判断：{avg_decision}。")

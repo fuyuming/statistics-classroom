@@ -1,6 +1,6 @@
 % 统计课堂53：Scheffé两两比较（UTF-8，MATLAB可分节运行）
 % 目标：从原始读数得到B-A、C-A、B-C的普通t与Scheffé区间。
-% 第6节用同一组比较对照Tukey–Kramer的q、门槛、调整P和同时区间。
+% 第6节对照Tukey–Kramer；第7节计算B、C均数平均相对A的Scheffé线性对比。
 % 数据是本篇假设教学数据（单位N）；需要Statistics and Machine Learning Toolbox。
 % Current Folder可设为项目根目录或代码目录；Run Section或Run全文。
 
@@ -51,6 +51,7 @@ summary_table = table(groups, means, ns, ...
 disp(summary_table);
 
 %% 2. 用组内偏差得到SSE、自由度和MSE
+% SSE是误差平方和（组内平方和），MSE是均方误差（误差均方）；MSE=SSE/nu。
 N = height(data);
 k = numel(groups);
 nu = N - k; % 估计k个组均数后，误差自由度为N-k
@@ -218,3 +219,27 @@ disp('两种方法各自的调整P和同时区间：');
 disp(result_table(:, {'p_tukey', 'tukey_low', 'tukey_high', ...
     'p_scheffe', 'scheffe_low', 'scheffe_high'}));
 fprintf('Tukey–Kramer按q参考分布校准P；Scheffé改写到q尺度后仍按F界限校准P。\n');
+
+%% 7. 多组线性对比：B、C两个均数的平均减A
+% means和ns按A、B、C排列；仍用同一模型的MSE、k、nu和S。
+% 两个工艺均数各取一半，不按样本件数改变目标权重。
+avg_estimate = (means(2) + means(3)) / 2 - means(1);
+% 三组独立：均数方差MSE/n乘权重平方后相加；A的(-1)^2=1。
+avg_variance = MSE * (1 / ns(1) + 0.5^2 / ns(2) + 0.5^2 / ns(3));
+avg_se = sqrt(avg_variance);
+avg_t = avg_estimate / avg_se;
+avg_F = avg_t^2 / (k - 1);
+avg_p = fcdf(avg_F, k - 1, nu, 'upper');
+% 独立的avg_result保留这一行，前面三对比较的result_table不改变。
+avg_result = table(avg_estimate, avg_se, avg_t, avg_F, avg_p, ...
+    avg_estimate - S * avg_se, avg_estimate + S * avg_se, ...
+    'VariableNames', {'estimate_N', 'SE_N', 't', 'F_scheffe', ...
+    'p_scheffe', 'scheffe_low', 'scheffe_high'});
+disp('B、C均数平均-A：H0为这个加权总体均数差等于0。');
+disp(avg_result);
+if avg_p < alpha
+    avg_decision = '拒绝';
+else
+    avg_decision = '不拒绝';
+end
+fprintf('按当前alpha的Scheffé判断：%s。\n', avg_decision);
