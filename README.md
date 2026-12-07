@@ -2,6 +2,12 @@
 
 按篇号找到你正在读的文章。点题目读正文，点“脚本目录”进入可运行的代码所在文件夹。数据和运行方法见同一行的“数据与说明”。同一篇有多种语言时，建议选一种跟着例题复算。
 
+## 第53篇练习
+
+**Scheffé多重比较：从一个差值到所有线性对比** 从A、B、C三组独立试样的原始读数开始，计算共同MSE、对比标准误、普通t区间与Scheffé同时区间。R、Python、MATLAB按相同的五节练习组织，配有新手运行说明和基准结果。
+
+[只下载第53篇练习（ZIP）](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article53_scheffe/%E7%AC%AC53%E7%AF%87%E7%BB%83%E4%B9%A0.zip) · [第53篇脚本目录](stats_classroom/article53_scheffe/练习项目/代码/) · [数据与运行说明](stats_classroom/article53_scheffe/练习项目/README.md) · [项目目录](stats_classroom/article53_scheffe/)
+
 ## 第52篇练习
 
 **四级疗效怎样比较？从构成比到Kruskal–Wallis检验** 从254人的四级频数表复算构成χ²、中秩、H与并列校正，再核对改编码后的结果。R、Python、MATLAB均原生计算，按七节练习对照正文，运行说明和预期输出见下方README。
