@@ -1,0 +1,41 @@
+[
+  {
+    "file": "式1.png",
+    "css_width": 84,
+    "math": [
+      "aX+bY"
+    ]
+  },
+  {
+    "file": "式2.png",
+    "css_width": 171,
+    "math": [
+      "X+Y=2X\\quad(S=+1)",
+      "X+Y=0\\qquad(S=-1)"
+    ]
+  },
+  {
+    "file": "式3.png",
+    "css_width": 135,
+    "math": [
+      "V=0.8X+0.6Z"
+    ]
+  },
+  {
+    "file": "式4.png",
+    "css_width": 230,
+    "math": [
+      "\\mathrm{Var}(X+V)=\\mathrm{Var}(X)+\\mathrm{Var}(V)",
+      "\\qquad+2\\,\\mathrm{Cov}(X,V)",
+      "\\qquad=1+1+2\\times0.8=3.6"
+    ]
+  },
+  {
+    "file": "式5.png",
+    "css_width": 230,
+    "math": [
+      "T_6-T_3=(T_6-T_0)-(T_3-T_0)",
+      "\\qquad =D_6-D_3"
+    ]
+  }
+]

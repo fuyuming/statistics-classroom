@@ -2,6 +2,12 @@
 
 按篇号找到你正在读的文章。点题目读正文，点“脚本目录”进入可运行的代码所在文件夹。数据和运行方法见同一行的“数据与说明”。同一篇有多种语言时，建议选一种跟着例题复算。
 
+## 联合正态分布的正文与练习
+
+**[什么是联合正态分布？从同一个人的三个差值说起](stats_classroom/joint_normality/公众号稿.md)** 从随机翻号和线性组合看联合正态，再复算四条件重复测量的三列差值和联合诊断。
+
+[下载三语练习 ZIP](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/joint_normality/%E8%81%94%E5%90%88%E6%AD%A3%E6%80%81%E5%88%86%E5%B8%83_%E4%B8%89%E8%AF%AD%E7%BB%83%E4%B9%A0.zip) · [三语脚本](stats_classroom/joint_normality/练习项目/) · [数据与运行说明](stats_classroom/joint_normality/练习项目/README.md) · [项目目录](stats_classroom/joint_normality/)
+
 ## 第56篇练习
 
 **同一批人测4次：Friedman怎样检验，之后怎样两两比较？** 用行内秩复算 Friedman 整体检验，再核对教材 q 比较及配对 Wilcoxon 与 Bonferroni。公众号正文待发表。
