@@ -1,4 +1,4 @@
-# 统计课堂57｜生物学重复和技术重复有什么区别？实验到底要重复几次？
+# 统计课堂58｜生物学重复和技术重复有什么区别？实验到底要重复几次？
 
 **选做练习，R、Python、MATLAB 任选一种。** 血清例只需判断样本来自谁。脚本从整笼分配饲料的实验开始。
 
@@ -7,7 +7,7 @@
 
 ## 打开项目
 
-完整解压“统计课堂57-三语练习.zip”。进入“练习项目”，保留“数据”和“代码”两个文件夹。
+完整解压“article57-exercises.zip”。进入“练习项目”，保留“数据”和“代码”两个文件夹。
 
 - **RStudio**　双击 `cage_feed.Rproj`，打开 `代码/cage_feed.R`。选中一节，用 Run 运行，或用 Source 运行全文。仅需基础R。
 - **Spyder**　把工作目录设为“练习项目”，打开 `代码/cage_feed.py`。按 `# %%` 分节运行，或用 F5 运行全文。需要 NumPy、pandas、SciPy 和 Matplotlib。缺包时，在 Spyder 所用的 Python 环境中，进入“练习项目”后执行 `python -m pip install -r requirements.txt`。

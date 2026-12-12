@@ -1,4 +1,4 @@
-"""重画统计课堂57图2。独立运行默认显示，--save 路径 可保存PNG。"""
+"""重画统计课堂58图2。独立运行默认显示，--save 路径 可保存PNG。"""
 import argparse
 from pathlib import Path
 import numpy as np
