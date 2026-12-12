@@ -1,0 +1,43 @@
+  treatment cage animal weight_gain_g
+1  普通饲料   C1      1           1.8
+2  普通饲料   C1      2           2.0
+3  普通饲料   C1      3           2.1
+4  普通饲料   C1      4           2.2
+5  普通饲料   C1      5           2.0
+6  普通饲料   C1      6           1.9
+   treatment cage weight_gain_g
+1   普通饲料   C1      2.000000
+2   普通饲料   C2      2.333333
+3   普通饲料   C3      1.833333
+4   普通饲料   C4      2.166667
+5 添加剂饲料   C5      3.000000
+6 添加剂饲料   C6      3.333333
+7 添加剂饲料   C7      2.833333
+8 添加剂饲料   C8      3.166667
+              A               B pooled_variance
+      2.0833333       3.0833333       0.0462963
+  unit n_A n_B diff        SE        t df           P       low     high
+1 按笼   4   4    1 0.1521452 6.572671  6 0.000594765 0.6277142 1.372286
+
+	Two Sample t-test
+
+data:  b and a
+t = 6.5727, df = 6, p-value = 0.0005948
+alternative hypothesis: true difference in means is not equal to 0
+95 percent confidence interval:
+ 0.6277142 1.3722858
+sample estimates:
+mean of x mean of y
+ 3.083333  2.083333
+
+      unit n_A n_B diff         SE         t df            P       low     high
+1     按笼   4   4    1 0.15214515  6.572671  6 5.947650e-04 0.6277142 1.372286
+2 按鼠误算  24  24    1 0.06845429 14.608287 46 6.771735e-19 0.8622087 1.137791
+误算的SE为按笼分析的45.0%。饲料按笼分配，推断用第一行。
+  change_A  diff       SE        t df           P
+1    0.125 0.875 0.178406 4.904543  6 0.002698493
+希望识别的差异=0.30 g，笼均值标准差=0.25 g。
+每组3笼，功效=0.2068334（20.7%）。
+少一笼 | 每组11笼，功效=0.7633408。
+达到80%目标，每组最少12笼，功效=0.8020788。
+两组合计 24 笼，每笼6只，共 144 只。

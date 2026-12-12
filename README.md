@@ -2,6 +2,12 @@
 
 按篇号找到你正在读的文章。点题目读正文，点“脚本目录”进入可运行的代码所在文件夹。数据和运行方法见同一行的“数据与说明”。同一篇有多种语言时，建议选一种跟着例题复算。
 
+## 第57篇 · 实验设计（一）
+
+**[生物学重复和技术重复有什么区别？实验到底要重复几次？](stats_classroom/article57_biological_technical_replicates/公众号稿.md)** 从三个血清读数和整笼饲喂出发，比较两种算法的标准误，再算每组需要多少个独立重复。
+
+[下载三语练习 ZIP](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article57_biological_technical_replicates/article57-exercises.zip) · [三语脚本](stats_classroom/article57_biological_technical_replicates/练习项目/代码/) · [数据与运行说明](stats_classroom/article57_biological_technical_replicates/练习项目/README.md) · [运行结果](stats_classroom/article57_biological_technical_replicates/运行结果/) · [项目目录](stats_classroom/article57_biological_technical_replicates/)
+
 ## 联合正态分布的正文与练习
 
 **[什么是联合正态分布？从同一个人的三个差值说起](stats_classroom/joint_normality/公众号稿.md)** 从随机翻号和线性组合看联合正态，再复算四条件重复测量的三列差值和联合诊断。
