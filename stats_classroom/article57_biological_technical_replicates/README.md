@@ -4,6 +4,10 @@
 
 [阅读正文](公众号稿.md) · [下载三语练习 ZIP](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article57_biological_technical_replicates/article57-exercises.zip) · [三语脚本](练习项目/代码/) · [数据与运行说明](练习项目/README.md) · [运行结果](运行结果/)
 
+![图1　每笼6个圆点和表示笼均值的菱形同色](文章配图/图1.png)
+
+每笼用一种颜色。圆点表示每只小鼠的7天体重增量，菱形表示该笼的均值。比较两种饲料时，每组有4个独立的笼级重复。
+
 ## 两道选做题
 
 解压本篇 ZIP，进入“练习项目”，先读 [README](练习项目/README.md)。三种语言任选一种。

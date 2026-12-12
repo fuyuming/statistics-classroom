@@ -1,68 +1,12 @@
 # 明哥的微生物世界 · 统计课堂
 
-按篇号找到你正在读的文章。点题目读正文，点“脚本目录”进入可运行的代码所在文件夹。数据和运行方法见同一行的“数据与说明”。同一篇有多种语言时，建议选一种跟着例题复算。
+<a id="已发表文章与练习"></a>
 
-## 第57篇 · 实验设计（一）
+## 统计课堂文章与练习
 
-**[生物学重复和技术重复有什么区别？实验到底要重复几次？](stats_classroom/article57_biological_technical_replicates/公众号稿.md)** 从三个血清读数和整笼饲喂出发，比较两种算法的标准误，再算每组需要多少个独立重复。
+点击题目阅读文章。想单独下载某篇练习，可点击该行的 ZIP。
 
-[下载三语练习 ZIP](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article57_biological_technical_replicates/article57-exercises.zip) · [三语脚本](stats_classroom/article57_biological_technical_replicates/练习项目/代码/) · [数据与运行说明](stats_classroom/article57_biological_technical_replicates/练习项目/README.md) · [运行结果](stats_classroom/article57_biological_technical_replicates/运行结果/) · [项目目录](stats_classroom/article57_biological_technical_replicates/)
-
-## 联合正态分布的正文与练习
-
-**[什么是联合正态分布？从同一个人的三个差值说起](stats_classroom/joint_normality/公众号稿.md)** 从随机翻号和线性组合看联合正态，再复算四条件重复测量的三列差值和联合诊断。
-
-[下载三语练习 ZIP](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/joint_normality/%E8%81%94%E5%90%88%E6%AD%A3%E6%80%81%E5%88%86%E5%B8%83_%E4%B8%89%E8%AF%AD%E7%BB%83%E4%B9%A0.zip) · [三语脚本](stats_classroom/joint_normality/练习项目/) · [数据与运行说明](stats_classroom/joint_normality/练习项目/README.md) · [项目目录](stats_classroom/joint_normality/)
-
-## 第56篇练习
-
-**同一批人测4次：Friedman怎样检验，之后怎样两两比较？** 用行内秩复算 Friedman 整体检验，再核对教材 q 比较及配对 Wilcoxon 与 Bonferroni。公众号正文待发表。
-
-[下载练习 ZIP](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article56_friedman_posthoc/%E7%BB%9F%E8%AE%A1%E8%AF%BE%E5%A0%8256_Friedman%E4%BA%8B%E5%90%8E%E6%AF%94%E8%BE%83_%E7%BB%83%E4%B9%A0.zip) · [三语脚本](stats_classroom/article56_friedman_posthoc/配套练习/代码/) · [数据与运行说明](stats_classroom/article56_friedman_posthoc/配套练习/README.md) · [项目目录](stats_classroom/article56_friedman_posthoc/)
-
-## 第55篇练习
-
-**同一批人测了4次，球形性是什么？GG校正为什么改变自由度？** 沿用第24篇的四声音反应率数据，复算六对差值的方差、GG 系数、校正自由度及 P 值。
-
-[下载练习 ZIP](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article55_sphericity_gg/%E7%BB%9F%E8%AE%A1%E8%AF%BE%E5%A0%8255_%E4%B8%89%E8%AF%AD%E7%BB%83%E4%B9%A0.zip) · [三语脚本](stats_classroom/article55_sphericity_gg/配套练习/代码/) · [数据与运行说明](stats_classroom/article55_sphericity_gg/配套练习/README.md) · [项目目录](stats_classroom/article55_sphericity_gg/)
-
-## 第54篇练习
-
-**分类变量怎样进入线性回归？从支架模量认识哑变量** 四种支架设计共20个试件，用三列哑变量表示类别，明确参照组，复算20个拟合值，连接单个系数、整体F检验与A3−A2比较。R、Python、MATLAB任选一种，按六节练习逐步核对。
-
-[只下载第54篇练习（ZIP）](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article54_categorical_regression/%E7%AC%AC54%E7%AF%87%E7%BB%83%E4%B9%A0.zip) · [第54篇脚本目录](stats_classroom/article54_categorical_regression/练习项目/代码/) · [数据与运行说明](stats_classroom/article54_categorical_regression/练习项目/README.md) · [项目目录](stats_classroom/article54_categorical_regression/)
-
-## 第53篇练习
-
-**Scheffé多重比较：统计量怎样计算，为什么用F分布？** 从三组独立试样的原始读数得到误差平方和SSE、均方误差MSE和标准误，计算三对均数差的Scheffé F统计量、调整P与同时区间，再与Tukey–Kramer的q对照。第七节进一步计算“B、C两个均数的平均−A”，体现Scheffé对所有线性对比的同时保护。R、Python、MATLAB按七节组织，配有新手说明和基准结果。
-
-[只下载第53篇练习（ZIP）](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article53_scheffe/%E7%AC%AC53%E7%AF%87%E7%BB%83%E4%B9%A0.zip) · [第53篇脚本目录](stats_classroom/article53_scheffe/练习项目/代码/) · [数据与运行说明](stats_classroom/article53_scheffe/练习项目/README.md) · [项目目录](stats_classroom/article53_scheffe/)
-
-## 第52篇练习
-
-**四级疗效怎样比较？从构成比到Kruskal–Wallis检验** 从254人的四级频数表复算构成χ²、中秩、H与并列校正，再核对改编码后的结果。R、Python、MATLAB均原生计算，按七节练习对照正文，运行说明和预期输出见下方README。
-
-[只下载第52篇练习（ZIP）](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article52_ordinal_kw/%E7%BB%9F%E8%AE%A1%E8%AF%BE%E5%A0%8252_%E6%9C%89%E5%BA%8F%E7%AD%89%E7%BA%A7%E4%B8%8EKW_%E7%BB%83%E4%B9%A0.zip) · [第52篇脚本目录](stats_classroom/article52_ordinal_kw/练习项目/) · [数据与运行说明](stats_classroom/article52_ordinal_kw/练习项目/README.md) · [项目目录](stats_classroom/article52_ordinal_kw/)
-
-## 第51篇正文与练习
-
-**[数据变换怎么选？从平方根、对数到变换后的检验](stats_classroom/article51_data_transformation/公众号稿.md)** 用三种储存条件的独立样本，对照原值与ln值的形态、方差、ANOVA、t检验与秩检验。
-
-[只下载第51篇练习（ZIP）](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article51_data_transformation/article51.zip) · [第51篇脚本目录](stats_classroom/article51_data_transformation/练习项目/) · [数据与运行说明](stats_classroom/article51_data_transformation/练习项目/README.md)
-
-## 第50篇正文与练习
-
-**[只有两个组，单因素方差分析为什么会得到F＝t²？](stats_classroom/article50_two_groups_t_f/公众号稿.md)** 从组间与组内平方和推导两组F＝t²，再用同一数据对应共同方差与Welch两套分析。
-
-[只下载第50篇练习（ZIP）](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article50_two_groups_t_f/%E7%AC%AC50%E7%AF%87%E7%BB%83%E4%B9%A0.zip) · [第50篇脚本目录](stats_classroom/article50_two_groups_t_f/练习项目/代码/) · [数据与运行说明](stats_classroom/article50_two_groups_t_f/练习项目/README.md)
-
-## 第49篇正文与练习
-
-**[各组样本量不等，Tukey–Kramer怎样比较均数？Tukey HSD与SNK的整族误报率有何不同？](stats_classroom/article49_tukey_calibration/公众号稿.md)** 用四种支架的数据复算六对比较，再模拟哪些情况下会误报。
-
-[只下载第49篇练习（ZIP）](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article49_tukey_calibration/statistics-classroom-49.zip) · [第49篇脚本目录](stats_classroom/article49_tukey_calibration/code/) · [查看第49篇项目与运行说明](stats_classroom/article49_tukey_calibration/)
-
-## 已发表文章与练习
+篇号按公众号发表顺序排列。部分文件夹和压缩包沿用备课时的编号，请按表中的题目选取。
 
 | 篇号 | 文章 | 脚本目录 | 数据与说明 |
 | --- | --- | --- | --- |
@@ -113,8 +57,17 @@
 | 45 | [方差不齐，三个组的均数怎样比较？——Welch与Games–Howell算同一道题](https://mp.weixin.qq.com/s?__biz=MzkxODE4ODY2OA==&mid=2247484473&idx=1&sn=898c383108971c306312cd91972ed5ac) | [R](stats_classroom/article45_welch_games_howell/%E7%BB%83%E4%B9%A0%E9%A1%B9%E7%9B%AE/R/) · [Python](stats_classroom/article45_welch_games_howell/%E7%BB%83%E4%B9%A0%E9%A1%B9%E7%9B%AE/Python/) · [MATLAB](stats_classroom/article45_welch_games_howell/%E7%BB%83%E4%B9%A0%E9%A1%B9%E7%9B%AE/MATLAB/) | [项目说明](stats_classroom/article45_welch_games_howell/) |
 | 46 | [多组均数怎样比较？LSD、Tukey、Dunnett和SNK怎么选](https://mp.weixin.qq.com/s?__biz=MzkxODE4ODY2OA==&mid=2247484474&idx=1&sn=cd39c4f9d8982968fdb741c8e15aee6b) | [脚本目录](stats_classroom/article46_posthoc_selection/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/article46_posthoc_selection/) |
 | 47 | [方差分析的差异有多大？η²、ω²与偏η²怎样理解？](https://mp.weixin.qq.com/s?__biz=MzkxODE4ODY2OA==&mid=2247484475&idx=1&sn=91bca6085aa708964f977a70314404cf) | [R](stats_classroom/article47_anova_effect_sizes/%E7%BB%83%E4%B9%A0%E9%A1%B9%E7%9B%AE/R/) · [Python](stats_classroom/article47_anova_effect_sizes/%E7%BB%83%E4%B9%A0%E9%A1%B9%E7%9B%AE/Python/) · [MATLAB](stats_classroom/article47_anova_effect_sizes/%E7%BB%83%E4%B9%A0%E9%A1%B9%E7%9B%AE/MATLAB/) | [项目说明](stats_classroom/article47_anova_effect_sizes/) |
-| 48 | [Kruskal–Wallis检验：H统计量从哪里来，精确P值与χ²近似怎样算？](stats_classroom/article48_kruskal_wallis/%E5%85%AC%E4%BC%97%E5%8F%B7%E7%A8%BF.md)（仓库正文） | [脚本目录](stats_classroom/article48_kruskal_wallis/%E4%BB%A3%E7%A0%81/) | [项目说明](stats_classroom/article48_kruskal_wallis/) |
-| 52 | 四级疗效怎样比较？从构成比到Kruskal–Wallis检验 | [R / Python / MATLAB脚本](stats_classroom/article52_ordinal_kw/练习项目/) | [数据与运行说明](stats_classroom/article52_ordinal_kw/练习项目/README.md) · [独立ZIP](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article52_ordinal_kw/%E7%BB%9F%E8%AE%A1%E8%AF%BE%E5%A0%8252_%E6%9C%89%E5%BA%8F%E7%AD%89%E7%BA%A7%E4%B8%8EKW_%E7%BB%83%E4%B9%A0.zip) |
+| 48 | [Kruskal–Wallis检验：H统计量从哪里来，精确P值与χ²近似怎样算？](https://mp.weixin.qq.com/s?__biz=MzkxODE4ODY2OA==&mid=2247484488&idx=1&sn=6ca696a0de7b4ea0579b2e8ea3ec6f71) · [仓库正文](stats_classroom/article48_kruskal_wallis/公众号稿.md) | [脚本目录](stats_classroom/article48_kruskal_wallis/代码/) | [说明](stats_classroom/article48_kruskal_wallis/README.md) · [ZIP](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article48_kruskal_wallis/%E7%BB%9F%E8%AE%A1%E8%AF%BE%E5%A0%8248_%E7%BB%83%E4%B9%A0%E9%A1%B9%E7%9B%AE.zip) · [项目](stats_classroom/article48_kruskal_wallis/) |
+| 49 | [各组样本量不等，Tukey–Kramer怎样比较均数？Tukey HSD与SNK的整族误报率有何不同？](https://mp.weixin.qq.com/s?__biz=MzkxODE4ODY2OA==&mid=2247484493&idx=1&sn=a4b3017542c511d7cbcb6d18d107c84b) · [仓库正文](stats_classroom/article49_tukey_calibration/公众号稿.md) | [脚本目录](stats_classroom/article49_tukey_calibration/code/) | [说明](stats_classroom/article49_tukey_calibration/README.md) · [ZIP](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article49_tukey_calibration/statistics-classroom-49.zip) · [项目](stats_classroom/article49_tukey_calibration/) |
+| 50 | [数据变换怎么选？从平方根、对数到变换后的检验](https://mp.weixin.qq.com/s?__biz=MzkxODE4ODY2OA==&mid=2247484509&idx=1&sn=b77d5bba2509b355d9ff1dad07707bab) · [仓库正文](stats_classroom/article51_data_transformation/公众号稿.md) | [脚本目录](stats_classroom/article51_data_transformation/练习项目/) | [说明](stats_classroom/article51_data_transformation/练习项目/README.md) · [ZIP](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article51_data_transformation/article51.zip) · [项目](stats_classroom/article51_data_transformation/) |
+| 51 | [只有两个组，单因素方差分析为什么会得到F＝t²？](https://mp.weixin.qq.com/s?__biz=MzkxODE4ODY2OA==&mid=2247484514&idx=1&sn=7342cd1a068de46ba1e83a12e5551372) · [仓库正文](stats_classroom/article50_two_groups_t_f/公众号稿.md) | [脚本目录](stats_classroom/article50_two_groups_t_f/练习项目/代码/) | [说明](stats_classroom/article50_two_groups_t_f/练习项目/README.md) · [ZIP](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article50_two_groups_t_f/%E7%AC%AC50%E7%AF%87%E7%BB%83%E4%B9%A0.zip) · [项目](stats_classroom/article50_two_groups_t_f/) |
+| 52 | [四级疗效怎样比较？从构成比到Kruskal–Wallis检验](https://mp.weixin.qq.com/s?__biz=MzkxODE4ODY2OA==&mid=2247484529&idx=1&sn=1f5f9abac3ca97831749fda3f8a34a56) | [脚本目录](stats_classroom/article52_ordinal_kw/练习项目/) | [说明](stats_classroom/article52_ordinal_kw/练习项目/README.md) · [ZIP](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article52_ordinal_kw/%E7%BB%9F%E8%AE%A1%E8%AF%BE%E5%A0%8252_%E6%9C%89%E5%BA%8F%E7%AD%89%E7%BA%A7%E4%B8%8EKW_%E7%BB%83%E4%B9%A0.zip) · [项目](stats_classroom/article52_ordinal_kw/) |
+| 53 | [分类变量怎样进入线性回归？从支架模量认识哑变量](https://mp.weixin.qq.com/s?__biz=MzkxODE4ODY2OA==&mid=2247484534&idx=1&sn=3302c56166de7a5a0f01a91105fcc482) | [脚本目录](stats_classroom/article54_categorical_regression/练习项目/代码/) | [说明](stats_classroom/article54_categorical_regression/练习项目/README.md) · [ZIP](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article54_categorical_regression/%E7%AC%AC54%E7%AF%87%E7%BB%83%E4%B9%A0.zip) · [项目](stats_classroom/article54_categorical_regression/) |
+| 54 | [同一批人测了4次，球形性是什么？GG校正为什么改变自由度？](https://mp.weixin.qq.com/s?__biz=MzkxODE4ODY2OA==&mid=2247484539&idx=1&sn=a5c1b6aa56005147e6a69806c1420f36) | [脚本目录](stats_classroom/article55_sphericity_gg/配套练习/代码/) | [说明](stats_classroom/article55_sphericity_gg/配套练习/README.md) · [ZIP](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article55_sphericity_gg/%E7%BB%9F%E8%AE%A1%E8%AF%BE%E5%A0%8255_%E4%B8%89%E8%AF%AD%E7%BB%83%E4%B9%A0.zip) · [项目](stats_classroom/article55_sphericity_gg/) |
+| 55 | [Scheffé多重比较：统计量怎样计算，为什么用F分布？](https://mp.weixin.qq.com/s?__biz=MzkxODE4ODY2OA==&mid=2247484544&idx=1&sn=e13fcdcf3a1cfd9c3cd79b7ec65ea9c7) | [脚本目录](stats_classroom/article53_scheffe/练习项目/代码/) | [说明](stats_classroom/article53_scheffe/练习项目/README.md) · [ZIP](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article53_scheffe/%E7%AC%AC53%E7%AF%87%E7%BB%83%E4%B9%A0.zip) · [项目](stats_classroom/article53_scheffe/) |
+| 56 | [什么是联合正态分布？从同一个人的三个差值说起](https://mp.weixin.qq.com/s?__biz=MzkxODE4ODY2OA==&mid=2247484552&idx=1&sn=fc6b77507bc01c900199e3328c477cf2) · [仓库正文](stats_classroom/joint_normality/公众号稿.md) | [脚本目录](stats_classroom/joint_normality/练习项目/) | [说明](stats_classroom/joint_normality/练习项目/README.md) · [ZIP](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/joint_normality/%E8%81%94%E5%90%88%E6%AD%A3%E6%80%81%E5%88%86%E5%B8%83_%E4%B8%89%E8%AF%AD%E7%BB%83%E4%B9%A0.zip) · [项目](stats_classroom/joint_normality/) |
+| 57 | [生物学重复和技术重复有什么区别？实验到底要重复几次？](stats_classroom/article57_biological_technical_replicates/公众号稿.md)（公众号待发表） | [脚本目录](stats_classroom/article57_biological_technical_replicates/练习项目/代码/) | [说明](stats_classroom/article57_biological_technical_replicates/练习项目/README.md) · [ZIP](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article57_biological_technical_replicates/article57-exercises.zip) · [项目](stats_classroom/article57_biological_technical_replicates/) · [运行结果](stats_classroom/article57_biological_technical_replicates/运行结果/) |
+| 选读 | 同一批人测4次：Friedman怎样检验，之后怎样两两比较？（公众号待发表） | [脚本目录](stats_classroom/article56_friedman_posthoc/配套练习/代码/) | [说明](stats_classroom/article56_friedman_posthoc/配套练习/README.md) · [ZIP](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article56_friedman_posthoc/%E7%BB%9F%E8%AE%A1%E8%AF%BE%E5%A0%8256_Friedman%E4%BA%8B%E5%90%8E%E6%AF%94%E8%BE%83_%E7%BB%83%E4%B9%A0.zip) · [项目](stats_classroom/article56_friedman_posthoc/) |
 
 [下载整个仓库（ZIP）](https://github.com/fuyuming/statistics-classroom/archive/refs/heads/main.zip)
 
