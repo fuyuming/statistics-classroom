@@ -1,3 +1,15 @@
+fields
+['A', 'B', 'duration']
+
+sample
+     A   B  duration
+0  1.0   5       105
+1  1.0   5        80
+2  1.0   5        65
+3  1.0  15       115
+4  1.0  15       105
+5  1.0  15        80
+
 counts27
 B    5   15  30
 A
@@ -12,18 +24,32 @@ A
 2.5   90.00  115.0  135.00
 5.0  110.00   95.0  176.67
 
+a_difference.round(2)
+B
+5     26.67
+15    -5.00
+30    91.67
+dtype: float64
+
 ss27.round(2)
      A_first  B_first       II      III
 A    6572.22  6572.22  6572.22  6572.22
 B    7022.22  7022.22  7022.22  7022.22
 A:B  7872.22  7872.22  7872.22  7872.22
 
+f_A27.round(4)
+A_first    8.4702
+B_first    8.4702
+II         8.4702
+III        8.4702
+Name: A, dtype: float64
+
 interaction.round(6)
 F         5.072792
 PR(>F)    0.006467
 Name: C(A, Sum):C(B, Sum), dtype: float64
 
-pain.loc[omit]
+omitted_row
      A  B  duration
 0  1.0  5       105
 
@@ -34,19 +60,32 @@ A
 2.5   3   3   3
 5.0   3   3   3
 
+rss.round(2)
+mean_only    28424.04
+A_only       21605.56
+B_only       21302.43
+A_plus_B     13667.68
+full          6279.17
+dtype: float64
+
+extra.round(2)
+A_first      6818.48
+A_after_B    7634.75
+A:B          7388.51
+dtype: float64
+
 ss26.round(2)
      A_first  B_first       II      III
 A    6818.48  7634.75  7634.75  7274.72
 B    7937.88  7121.61  7937.88  7675.97
 A:B  7388.51  7388.51  7388.51  7388.51
 
-rss.round(2)
-mean_only      28424.04
-A_only         21605.56
-B_only         21302.43
-additive       13667.68
-interaction     6279.17
-dtype: float64
+f_A.round(2)
+A_first     9.23
+B_first    10.34
+II         10.34
+III         9.85
+Name: A, dtype: float64
 
 cell26.round(2)
 B       5      15      30
@@ -55,15 +94,15 @@ A
 2.5   90.0  115.0  135.00
 5.0  110.0   95.0  176.67
 
+first_by_person
+87.5
+
 row26.round(4)
 A
 1.0     85.8333
 2.5    113.3333
 5.0    127.2222
 dtype: float64
-
-first_by_person
-87.5
 
 precision
 A
@@ -73,7 +112,9 @@ A
 dtype: float64
 
 center
-109.94444444444444
+109.94444444444443
 
-ss_A_III
-7274.722222222223
+check_III.round(4)
+by_hand     7274.7222
+by_model    7274.7222
+dtype: float64
