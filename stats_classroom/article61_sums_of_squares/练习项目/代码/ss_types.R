@@ -59,18 +59,24 @@ options(digits = 8)
 summary(ab)[[1]][, 1:2]
 summary(ba)[[1]][, 1:2]
 
-# 按已纳入的因素求误差平方和。公式中的1表示只用总均数，+ 不自动包含交互。
-# residuals 取每个人的实测值减去估计值。逐人平方再相加，得到RSS。
-m0 <- aov(duration ~ 1, data = p26)
-ma <- aov(duration ~ A, data = p26)
-mb <- aov(duration ~ B, data = p26)
+# 1 表示只用26人的总均数估计镇痛时间
+m0 <- aov(duration ~ 1, data = p26) # 空模型
+ma <- aov(duration ~ A, data = p26) # 只看A
+mb <- aov(duration ~ B, data = p26) # 只看B
+
+# 加性模型包含A和B，不含交互项
 add <- aov(duration ~ A + B, data = p26)
+
+# ab 是上面拟合的完整模型，含A、B和A×B
+# 每个模型都取出残差，逐个平方后求和
 rss <- c(
   mean_only = sum(residuals(m0)^2),
   A_only = sum(residuals(ma)^2),
   B_only = sum(residuals(mb)^2),
   A_plus_B = sum(residuals(add)^2),
   full = sum(residuals(ab)^2))
+
+# 把五个残差平方和排成一列，保留两位小数
 round(as.matrix(rss), 2)
 # A先放，拿只用总均数的RSS减去只考虑A的RSS。A后放，先有B，再加入A。
 # 交互项在两种顺序下都最后加入，两次都从同一个加性模型开始。
@@ -81,7 +87,8 @@ round(extra, 2)
 same_fit <- isTRUE(all.equal(fitted(ab), fitted(ba)))
 same_fit
 # 在同一份含交互项的模型上调用 car::Anova。只取A、B、A:B三行的Sum Sq。
-# Ⅱ型计算A的平方和时调整B，Ⅲ型保留交互，比较三个等权行平均。
+# 计算A的Ⅱ型平方和，只调整B。从mb到add，残差平方和的减少量就是这一项。
+# 计算A的Ⅲ型平方和，同时调整B和A×B。本例采用contr.sum，比较三个等权行平均。
 ii <- car::Anova(ab, type = 2)
 iii <- car::Anova(ab, type = 3)
 term <- c("A", "B", "A:B")
