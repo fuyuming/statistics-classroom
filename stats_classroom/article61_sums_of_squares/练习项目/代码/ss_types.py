@@ -14,6 +14,12 @@ birth = pd.read_csv(root / "数据/birth_weight.csv")
 # 每行一名孕妇。先数人数，10个区组中每种补充剂都出现一次。
 counts30 = pd.crosstab(birth["block"], birth["supplement"])
 counts30
+# pivot 按区组排成行，按补充剂排成列。axis=1 横向取均数，axis=0 纵向取均数。
+# 每个区组都是3人，所以右下角的10个行均数的平均也就是全体30人的均数。
+cell1 = birth.pivot(index="block", columns="supplement", values="weight")
+table1 = cell1.assign(Mean=cell1.mean(axis=1))
+table1.loc["Mean"] = table1.mean(axis=0)
+table1.round(2)
 # C() 按分类变量拟合，区组编号不表示一条连续上升的直线。
 # typ=1 按公式顺序计算，sum_sq 是平方和。比较时根据行名找补充剂，不能都读第1行。
 s30 = ols("weight ~ C(supplement) + C(block)", data=birth).fit()
@@ -31,6 +37,9 @@ birth.loc[one]
 d = birth.loc[~one].copy()
 counts29 = pd.crosstab(d["block"], d["supplement"])
 counts29
+# 第1区组只剩B、C，用两条记录的均数说明缺失后的区组信息。
+block1_BC_mean = d.loc[d["block"] == 1, "weight"].mean()
+block1_BC_mean
 s = ols("weight ~ C(supplement) + C(block)", data=d).fit()
 b = ols("weight ~ C(block) + C(supplement)", data=d).fit()
 # DataFrame 按名称把两张表的同一因素对齐。先读补充剂，再看 Residual 一行。

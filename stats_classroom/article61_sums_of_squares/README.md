@@ -1,6 +1,6 @@
 # 统计课堂 61 · 同一份数据，为什么改变因素的先后顺序，方差分析结果就变了？——Ⅰ型、Ⅱ型与Ⅲ型平方和
 
-同样的29条出生体重记录，补充剂先进入模型，平方和为1,065,881.80，最后进入却变成1,194,135.74。两种写法各自比较了什么？
+先用30人的出生体重表计算区组均数和补充剂均数，弄清Ⅰ型、Ⅱ型、Ⅲ型平方和各算什么。再用同一批29人交换因素顺序。R 练习用 `aov()` 做方差分析，对照 `summary()` 和 `car::Anova()` 的结果。
 
 [阅读正文](公众号稿.md) · [下载三语练习 ZIP](https://raw.githubusercontent.com/fuyuming/statistics-classroom/main/stats_classroom/article61_sums_of_squares/article61-exercises.zip) · [脚本目录](练习项目/代码/) · [数据与运行说明](练习项目/README.md) · [运行结果](练习项目/运行结果/)
 

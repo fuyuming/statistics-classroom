@@ -14,6 +14,13 @@ y = birth.weight;
 % crosstab 只用第一个返回值，数每一格有几人。应为10行3列，每格1人。
 counts30 = crosstab(B,S);
 counts30
+% 每格只有1人。行对应原始区组编号，列对应 A、B、C。mean(cell1,2) 横向求均数。
+% 末行是各列均数，右下角是全部30人的总均数。只在展示时四舍五入。
+cell1 = accumarray([birth.block,double(S)],y);
+table1 = array2table(round([cell1, mean(cell1,2); mean(cell1,1), mean(y)],2), ...
+    'VariableNames',{'A','B','C','Mean'}, ...
+    'RowNames',[compose('Block%d',(1:10)'); {'Mean'}]);
+table1
 % linear 指只放主效应，sstype 指定平方和类型，off 关闭图窗。第二个返回值是分析表。
 [~,s30] = anovan(y,{S,B},'model','linear','sstype',1,'display','off');
 [~,b30] = anovan(y,{B,S},'model','linear','sstype',1,'display','off');
@@ -32,6 +39,9 @@ s = S(~omit);
 b = B(~omit);
 counts29 = crosstab(b,s);
 counts29
+% 第1区组只剩B、C，用两条记录的均数说明缺失后的区组信息。
+block1_BC_mean = mean(y29(b == '1'));
+block1_BC_mean
 [~,s29] = anovan(y29,{s,b},'model','linear','sstype',1,'display','off');
 [~,b29] = anovan(y29,{b,s},'model','linear','sstype',1,'display','off');
 % 同一批人，最终模型相同，RSS不变。只看同一行在两种计算顺序下的变化。
