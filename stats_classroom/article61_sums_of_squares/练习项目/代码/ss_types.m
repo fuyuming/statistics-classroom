@@ -117,7 +117,8 @@ sound_comparison
 
 %% 6. 有交互时，平均差怎样加权？
 % 假设例。行分别为未涂层和涂层，列分别为未打磨和打磨，均数单位为 N。
-% 两列在每一行的件数相同，各件独立且方差相同。只有在这种布局下才这样取权重。
+% 每行两格的件数相同，各件独立且方差相同。n1、n2 是每行每格件数，
+% 不是两列的总件数。这里只用均数和件数算平方和，不模拟原始数据或 P 值。
 cell_means = [10 14; 20 16];
 n_per_cell = [2;6];
 differences = cell_means(:,2)-cell_means(:,1);
@@ -127,4 +128,33 @@ weighted_difference = sum(n_per_cell.*differences)/sum(n_per_cell);
 equal_difference = mean(differences);
 weighted_difference
 equal_difference
+
+% 三个效应的平方和。I先A 与 I先B 是两种加入顺序，II、III 为调整后的结果。
+n1 = n_per_cell(1);
+n2 = n_per_cell(2);
+row_means = mean(cell_means,2);
+row_difference = row_means(2)-row_means(1);
+interaction_difference = differences(2)-differences(1);
+% A代表打磨，B代表涂层。两列里涂层比例相同，两个主效应正交，所以Ⅰ型交换次序结果不变。
+% 每个对比只有1个自由度。对比值平方除以方差系数，得到该项的平方和。
+% 每列有 n1+n2 件。两列均数相减时，方差系数为 1/(n1+n2) 加 1/(n1+n2)。
+SS_A_I_first = weighted_difference^2/(2/(n1+n2));
+SS_A_II = SS_A_I_first;
+% 每行打磨差的方差系数为 2/n。两行等权时，每个系数乘 (1/2) 的平方，再相加。
+SS_A_III = equal_difference^2/((2/n1+2/n2)/4);
+% 涂层比较两行均数，件数分别为 2*n1 和 2*n2。两行里打磨件均占一半。
+SS_B_I_first = row_difference^2/(1/(2*n1)+1/(2*n2));
+SS_B_II = SS_B_I_first;
+SS_B_III = SS_B_I_first;
+% 交互作用比较两行的打磨差。两行独立，所以方差系数相加。
+SS_AB = interaction_difference^2/(2/n1+2/n2);
+effect_name = ["打磨A";"涂层B";"交互作用AB"];
+ss_table = table(effect_name, ...
+    [SS_A_I_first;SS_B_I_first;SS_AB], ...
+    [SS_A_I_first;SS_B_I_first;SS_AB], ...
+    [SS_A_II;SS_B_II;SS_AB], ...
+    [SS_A_III;SS_B_III;SS_AB], ...
+    'VariableNames',{'effect','I_first_A','I_first_B','type_II','type_III'});
+ss_table
+
 % 尝试将 n_per_cell 改为 [6;2] 后重跑本节。哪个平均差改变了？

@@ -225,3 +225,15 @@ weighted_difference =
 equal_difference =
 
      0
+
+
+ss_table =
+
+  3×5 table
+
+      effect       I_first_A    I_first_B    type_II    type_III
+    ___________    _________    _________    _______    ________
+
+    "打磨A"            16           16          16          0
+    "涂层B"           108          108         108        108
+    "交互作用AB"        48           48          48         48

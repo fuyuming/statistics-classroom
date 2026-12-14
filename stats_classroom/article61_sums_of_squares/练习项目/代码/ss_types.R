@@ -12,8 +12,9 @@ yd
 # 表内的0表示这种搭配没有出现，和表1中剂量为0是两件事。
 line_counts <- with(yd, table(line, component))
 dose_counts <- with(yd, table(dose, component))
-line_counts
+# 对照正文表2和表3。各行总数即使不同，只要各列占比相同，两个主效应仍正交。
 dose_counts
+line_counts
 
 # 2. 先放组分和后放组分，哪一行的平方和变了？ ----
 # 加号表示三个主效应同时保留。这里只改变加入次序，不改数据或交互项。
@@ -107,17 +108,65 @@ sound_check <- c(rank_order, II = sound_II["condition", "Sum Sq"],
                  III = sound_III["condition", "Sum Sq"])
 round(sound_check, 4)
 
+# 对照正文第七节的表8。下面三种调用都不指定平方和类型。
+# summary(aov(...)) 返回列表，[[1]] 是第一张方差分析表。这个模型的组分在第1或第3行。
+aov_first <- aov(response ~ component + line + dose, data = yd)
+aov_last <- aov(response ~ line + dose + component, data = yd)
+aov_table_first <- summary(aov_first)[[1]]
+aov_table_last <- summary(aov_last)[[1]]
+# 对单个 lm 模型，小写 anova 默认按顺序给Ⅰ型。大写 Anova 来自 car，默认给Ⅱ型。
+default_ss <- data.frame(
+  first = c(anova(y_first)["component", "Sum Sq"], aov_table_first[1, "Sum Sq"],
+            car::Anova(y_first)["component", "Sum Sq"]),
+  last = c(anova(y_last)["component", "Sum Sq"], aov_table_last[3, "Sum Sq"],
+           car::Anova(y_last)["component", "Sum Sq"]),
+  row.names = c("anova", "summary(aov)", "car::Anova"))
+round(default_ss, 2)
+
+# 只想回答“调整另外两项后，组分之间还有差别吗”，就保留组分在前，明写Ⅱ型。
+fit <- lm(response ~ component +
+  line + dose, data = yd)
+ans <- car::Anova(fit, type = 2)
+# 第1列是平方和，第4列是P值。看 component 行，与第3节嵌套模型的检验核对。
+round(ans[, c(1, 4)], 3)
+
 # 6. 两种涂层条件下，打磨的平均差应该怎样合并？ ----
-# 假设断裂力的单位为 N。每行两个均数依次对应未打磨、打磨。只比较目标，不计算 F。
+# 假设断裂力的单位为 N。每行两个均数依次对应未打磨、打磨。由各组均数和件数算表7，缺少组内变异，不能据此算 F。
 uncoated_means <- c(10, 14)
 coated_means <- c(20, 16)
 layer_counts <- c(未涂层 = 2, 涂层 = 6)
 layer_differences <- c(未涂层 = diff(uncoated_means), 涂层 = diff(coated_means))
 layer_differences
-# 独立且等方差，每层两组件数相同。此时共同差按每层的每组件数加权。
+# 独立且等方差，每层两组件数相同。这种分配下，Ⅱ型对应的差按每层的每格件数加权。
 weighted_type2_difference <- weighted.mean(layer_differences, layer_counts)
 # 保留交互、两因素都用和为零的编码时，Ⅲ型打磨主效应对应两层等权的差。
 equal_type3_difference <- mean(layer_differences)
 weighted_type2_difference
 equal_type3_difference
-# 把 layer_counts 的2和6对调，重跑本节，再看哪一个差发生了变化。
+
+# 表6中每行两个格子的件数相同。先看打磨与未打磨两列中涂层的比例。
+coated_share <- layer_counts[2] / sum(layer_counts)
+coated_share
+# 四个独立的格均数有一个共同的组内方差。下列运算只用这个等方差假设，
+# 无须构造16个试件的原始值。一个自由度的对比平方和等于对比值的平方除以方差系数。
+# 格均数的方差是组内方差的 1/n。独立均数做差，两个方差相加。
+# 每列总计8件，两列涂层比例相同，打磨的Ⅰ型（两种顺序）和Ⅱ型平方和一致。
+column_n <- sum(layer_counts)
+ss_polish <- weighted_type2_difference^2 / (2 / column_n)
+# 每一行两组均数之差的方差系数是2/n。两行的差各乘1/2再相加，
+# 方差系数要分别乘(1/2)^2。这是和为零编码的Ⅲ型在本例中检验的等权差。
+row_diff_factor <- 2 / layer_counts
+ss_polish_equal <- equal_type3_difference^2 / (sum(row_diff_factor) / 4)
+# 涂层作用看两行均数之差。每行两格等大，一行的总件数是每格的2倍。
+row_means <- c(mean(uncoated_means), mean(coated_means))
+ss_coating <- diff(row_means)^2 / sum(1 / (2 * layer_counts))
+# 交互作用看两行打磨差之差。两行互相独立，相减后仍把方差系数相加。
+ss_interaction <- diff(layer_differences)^2 / sum(row_diff_factor)
+# 比例相同保证这个例子的两个主效应正交。Ⅰ型计算均把交互项放在最后。
+# 第四列只有打磨行改变，因为两种涂层条件下的试件数不同，而两列各有8件。
+ss_common <- c(ss_polish, ss_coating, ss_interaction)
+ss_table <- data.frame(I_A_first = ss_common, I_B_first = ss_common, II = ss_common,
+                       III = c(ss_polish_equal, ss_coating, ss_interaction),
+                       row.names = c("打磨", "涂层", "交互作用"))
+round(ss_table, 2)
+# 把 layer_counts 的2和6对调，重跑本节。加权差变号后，平方和是否也改变？

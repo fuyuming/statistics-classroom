@@ -110,19 +110,48 @@ sound_check = pd.Series({"first": sound_order["first"], "last": sound_order["las
                          "III": sound_type3.loc["C(condition)", "sum_sq"]})
 sound_check.round(4)
 
-# %% 6. 断裂力短例：用均数与例数对象比较目标，不拟合或推断
-# 每行两个均数依次表示未打磨和打磨。每层两组件数相同，各件独立且方差相同。
+# %% 6. 表6中的件数和均数，怎样算出表7的三类平方和？
+# 每行两个均数依次表示未打磨和打磨。每行两格件数相同，各件独立且方差相同。
+# 这里的 n1、n2 是两行每格的件数，不是两列的总件数。
 uncoated_means = np.array([10.0, 14.0])
 coated_means = np.array([20.0, 16.0])
 layer_sample_sizes = np.array([2.0, 6.0])
 layer_differences = np.array([uncoated_means[1] - uncoated_means[0],
                               coated_means[1] - coated_means[0]])
-# 只在这个布局下，Ⅱ型可按每组件数加权。Ⅲ型在含交互且两个因素均和为零编码时等权。
+# 在这个布局下，Ⅱ型可按每格件数加权。Ⅲ型在含交互且两个因素均和为零编码时等权。
 weighted_type2_difference = float(np.average(layer_differences, weights=layer_sample_sizes))
 equal_type3_difference = float(np.mean(layer_differences))
 layer_differences
 weighted_type2_difference
 equal_type3_difference
+
+# 只用均数和件数计算平方和，不模拟原始数据，也不计算 P 值。
+n1, n2 = layer_sample_sizes
+cell_means = np.vstack([uncoated_means, coated_means])
+row_means = cell_means.mean(axis=1)
+row_difference = row_means[1] - row_means[0]
+interaction_difference = layer_differences[1] - layer_differences[0]
+
+# A代表打磨，B代表涂层。两列里涂层比例相同，两个主效应正交，所以Ⅰ型交换次序结果不变。
+# 每个对比只有1个自由度。对比值平方除以方差系数，得到该项的平方和。
+# 每列有 n1+n2 件。两列均数相减时，方差系数为 1/(n1+n2) 加 1/(n1+n2)。
+ss_a_i_first = weighted_type2_difference ** 2 / (2 / (n1 + n2))
+ss_a_ii = ss_a_i_first
+# 每行打磨差的方差系数为 2/n。两行等权时，每个系数乘 (1/2) 的平方，再相加。
+ss_a_iii = equal_type3_difference ** 2 / ((2 / n1 + 2 / n2) / 4)
+# 涂层比较两行均数，件数分别为 2*n1 和 2*n2。两行里打磨件均占一半。
+ss_b_i_first = row_difference ** 2 / (1 / (2 * n1) + 1 / (2 * n2))
+ss_b_ii = ss_b_i_first
+ss_b_iii = ss_b_i_first
+# 交互作用比较两行的打磨差。两行独立，所以方差系数相加。
+ss_ab = interaction_difference ** 2 / (2 / n1 + 2 / n2)
+ss_table = pd.DataFrame(
+    {"I先A": [ss_a_i_first, ss_b_i_first, ss_ab],
+     "I先B": [ss_a_i_first, ss_b_i_first, ss_ab],
+     "II": [ss_a_ii, ss_b_ii, ss_ab],
+     "III": [ss_a_iii, ss_b_iii, ss_ab]},
+    index=["打磨A", "涂层B", "交互作用AB"])
+ss_table.round(2)
 
 # 交换 layer_sample_sizes 的2和6，重跑本节。哪个平均差会变？
 
