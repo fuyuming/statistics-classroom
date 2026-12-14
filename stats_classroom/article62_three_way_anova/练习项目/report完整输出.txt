@@ -1,0 +1,34 @@
+> report::report(m0)
+The ANOVA (formula: score ~ suit * env * state) suggests that:
+
+  - The main effect of suit is statistically significant and medium (F(4, 80) = 3.03, p =
+0.022; Eta2 (partial) = 0.13, 95% CI [0.01, 1.00])
+  - The main effect of env is statistically significant and large (F(1, 80) = 23.08, p <
+.001; Eta2 (partial) = 0.22, 95% CI [0.10, 1.00])
+  - The main effect of state is statistically significant and large (F(1, 80) = 659.10, p
+< .001; Eta2 (partial) = 0.89, 95% CI [0.86, 1.00])
+  - The interaction between suit and env is statistically not significant and small (F(4,
+80) = 1.13, p = 0.347; Eta2 (partial) = 0.05, 95% CI [0.00, 1.00])
+  - The interaction between suit and state is statistically not significant and small
+(F(4, 80) = 0.86, p = 0.491; Eta2 (partial) = 0.04, 95% CI [0.00, 1.00])
+  - The interaction between env and state is statistically significant and large (F(1,
+80) = 29.52, p < .001; Eta2 (partial) = 0.27, 95% CI [0.14, 1.00])
+  - The interaction between suit, env and state is statistically not significant and
+small (F(4, 80) = 0.94, p = 0.448; Eta2 (partial) = 0.04, 95% CI [0.00, 1.00])
+
+Effect sizes were labelled following Field's (2013) recommendations.
+
+> report::report(m3)
+The ANOVA (formula: score ~ suit + env + state + env:state) suggests that:
+
+  - The main effect of suit is statistically significant and medium (F(4, 92) = 3.04, p =
+0.021; Eta2 (partial) = 0.12, 95% CI [0.01, 1.00])
+  - The main effect of env is statistically significant and large (F(1, 92) = 23.15, p <
+.001; Eta2 (partial) = 0.20, 95% CI [0.09, 1.00])
+  - The main effect of state is statistically significant and large (F(1, 92) = 661.13, p
+< .001; Eta2 (partial) = 0.88, 95% CI [0.84, 1.00])
+  - The interaction between env and state is statistically significant and large (F(1,
+92) = 29.61, p < .001; Eta2 (partial) = 0.24, 95% CI [0.13, 1.00])
+
+Effect sizes were labelled following Field's (2013) recommendations.
+
