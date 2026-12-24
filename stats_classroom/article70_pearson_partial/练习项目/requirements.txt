@@ -1,0 +1,5 @@
+numpy
+pandas
+matplotlib
+scipy>=1.10
+statsmodels
