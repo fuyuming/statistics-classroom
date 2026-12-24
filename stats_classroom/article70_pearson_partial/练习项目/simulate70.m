@@ -1,10 +1,17 @@
-% 统计课堂70  一元线性回归的蒙特卡洛练习（含截距）
-% 先将工作目录设为本脚本所在的练习项目文件夹，再从第一节开始运行。
+% 统计课堂70　图4的一元回归模拟（UTF-8）
+% 当总体斜率为0时，斜率检验和相关检验的 t 值相同吗？双侧 t 检验和右尾 F 检验会作出相同判断吗？
+% 把工作目录设为“练习项目”。本脚本可单独运行，无需先运行主练习。
+% 需要 Statistics and Machine Learning Toolbox。逐节运行，在命令窗口或工作区查看结果。
+% 表1取自 Rosner 第8版表11.8。只取原表的16个出生体重，收缩压由模拟生成。
+
 %% 第一节：读入表1的16个体重，固定横坐标
+% 先看原表的 id 和 weight。1号体重135 oz，共16人。每轮模拟都使用相同的16个体重。
 data = readtable('infant_bp.csv');
-x = double(data.weight);
+data
+weight_column = data.weight;
+x = double(weight_column);
 n = numel(x);
-% 每次模拟都使用这16个体重，收缩压由模型重新生成。B是重复次数。
+% n 是一批样本中的婴儿人数，B 是要生成的样本批数。
 % 直线估计截距和斜率，误差自由度为16－2＝14。
 B = 10000;
 df_error = n - 2;
@@ -12,12 +19,17 @@ x_mean = mean(x);
 x_deviation = x - x_mean;
 x_deviation_square = x_deviation.^2;
 Sxx = sum(x_deviation_square);
+Sxx
+df_error
+% 核对体重的离差平方和 Sxx＝5273.4375，误差自由度 df_error＝14。
 
 %% 第二节：重复生成Y并计算斜率、标准误、相关及两种统计量
+% 每一轮生成16个收缩压值，拟合一条直线。i 是模拟批次编号，一行保存一批的7项结果。
+% 固定随机种子70便于在同一软件中复算。不同软件的随机数序列可以不同。
 rng(70,'twister');
 results = zeros(B,7);
 for i = 1:B
-    % 设总体斜率为0。所有人的收缩压均数都是88，误差标准差设为4 mmHg。
+    % 生成16个独立的正态误差，均数为0，标准差为4 mmHg。加上88后，各体重的收缩压期望相同，总体斜率为0。
     epsilon = 4 * randn(n,1);
     y = 88 + epsilon;
     y_mean = mean(y);
@@ -47,9 +59,13 @@ for i = 1:B
     results(i,:) = [slope,se,r,t_slope,t_cor,F,t_sq];
 end
 mc = array2table(results,'VariableNames',{'slope','se','r','t_slope','t_cor','F','t_sq'});
+% 1:5 选前5行，第二个冒号表示保留全部列。
 mc_first = mc(1:5,:)
+% 看 mc_first 前5行。每行比较 t_slope 与 t_cor，再比较 F 与 t_sq。下一节核对全部10000行。
 
 %% 第三节：检查模拟均值、斜率标准差和恒等关系
+% 这里计算 B 个斜率的样本标准差，方差的分母为 B−1＝9999。
+% 由式（4a）可知，斜率的理论标准差等于误差标准差4除以体重离差平方和的平方根。
 F_minus_t_sq = mc.F - mc.t_sq;
 abs_F_minus_t_sq = abs(F_minus_t_sq);
 t_slope_minus_t_cor = mc.t_slope - mc.t_cor;
@@ -66,10 +82,15 @@ mc_check = table( ...
     theoretical_sd, ...
     max_abs_F_minus_t_sq, ...
     max_abs_t_slope_minus_t_cor)
+% 在 mc_check 中对照 sd_slope 和 theoretical_sd，均应接近0.05508。两项最大绝对差可能因浮点舍入略大于0。
 
 %% 第四节：双侧t与F右尾的拒绝次数和蒙特卡洛标准误
 % t检验看左右两尾，F检验只看右尾。临界值按原始精度比较。
 % different按每次模拟比较两个判断，不能只比较最后的总次数。
+% tinv(1-alpha/2)给双侧t的正侧界值，finv(1-alpha)给F的右尾界值。
+% t 检验两端各留0.025。F 检验右尾留0.05，回归与误差自由度分别为1和14。
+% 每轮拒绝记为1，未拒绝记为0。取均值得到拒绝比例，求和得到拒绝次数。
+% 将拒绝比例记为 p。√[p(1−p)/B] 估计重复整项模拟时拒绝比例的标准差。
 alpha = 0.05;
 t_critical_two_sided = tinv(1-alpha/2,df_error);
 F_critical_right = finv(1-alpha,1,df_error);
@@ -93,3 +114,5 @@ mc_reject = table( ...
     F_proportion, ...
     t_mc_se, ...
     F_mc_se)
+% 原例用本软件跑10000次，两种检验各拒绝484次。看 different_count＝0，表示每一轮的判断都一致。
+% 练习　把 alpha 改为0.10，只重跑本节。观察两种拒绝比例如何变化，再检查 different_count。

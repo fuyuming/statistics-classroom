@@ -16,16 +16,22 @@
 
 ## 读哪些结果
 
+同一份主脚本在一个会话中按顺序运行。问题3、4、6、7的节内编号可用作停下来核对结果的位置。在 Python 中，如果整节只显示最后一个对象，在 IPython 控制台输入下表中的对象名即可查看。
+
 |问题|看什么|原表给出的结果|
 |---|---|---|
 |1|raw_table、n|16 人、4 列。拿第 1 行对照表 1。|
 |2|图 1|1 号在两条均数线的右上方，10 号在左上方。|
-|3|xy_deviation_table、xy_totals、Sxx、Syy、Sxy、pearson_manual、pearson_fisher_interval|用 dx、dy 核对表2的两列离差平方与一列乘积。r 约为 0.4411，双侧 P 约为 0.0872，近似 95% 置信区间为 −0.070 至 0.769。|
-|4|z_deviation_table、z_totals、age_line_manual、age3_raw_means、age3_person1_fitted、residual_table、residual_check|看表3中1号的离差与残差，再核对表4和两条直线共用的分母 Szz。1号的离差为 14.6875 oz 和 0.9375 mmHg，残差约为 15.3488 oz 和 2.8605 mmHg。|
+|3|xy_deviation_table、sample_cov_xy、sample_sd_x、sample_sd_y、r_from_cov、pearson_manual、pearson_fisher_interval|按式（1b）用协方差55.3125除以两个标准差的乘积，再和式（1c）核对。两种算法的 r 都约为0.4411。双侧 P 约为0.0872，近似95%置信区间为 −0.070 至 0.769。|
+|4|z_deviation_table、z_totals、age_line_manual、residual_check、age3_raw_means、age3_person1_fitted|用表4的 Szz 核对两条直线。在 residual_check 的1号这一行，实测体重135减全体均数120.3125是离差14.6875 oz，减3天拟合值119.6512是残差15.3488 oz。对照图2的点和拟合值。|
 |5|图 3|体重与收缩压残差在同一行配对。|
-|6|residual_product_table、residual_product_totals、partial_manual|表5最后三列依次合计 5213.2558、162.1209、654.6977。式（3）用最后一列合计作分子。偏相关约为 0.7121，自由度 13，双侧 P 约为 0.0029。|
-|7|test_decomposition、test_decomposition_check、partial_formula_check|表6比较加入体重前后的残差平方和。从体重系数 slope 和标准误 se 算 t，再从回归均方和误差均方 mse 分别算 F。核对式（4b）、（4c）。普通相关 t 约 1.8390，偏相关 t 约 3.6575，和软件直接检验的差都接近0。|
+|6|residual_product_table、residual_product_totals、numerator_kept、denominator_kept、partial_manual|用表5最后三列合计5213.2558、162.1209、654.6977复算式（3）。分子保留约79%，分母保留约49%。偏相关约0.7121，自由度13，双侧 P 约为0.0029。|
+|7|partial_formula_check、partial_lm_check、test_decomposition、test_decomposition_check|先用三个普通相关系数核对偏相关，再看控制日龄后的体重系数。表6的两列在 test_decomposition 中排成两行。逐行比较 F 和 t 的平方，核对体重这一项的检验。|
 |8|weight_g_coefficients、unit_check|换成克后体重斜率的数值改变，相关系数和拟合值保持不变。|
+
+### 读表6时先找体重这一项
+
+问题7中，R 查看 partial_summary 的 x 行，Python 查看 partial_summary 的 x1 行，MATLAB 查看 partial_coefficient_table 的第二行。体重的 t 约为3.6575，双侧 P 约为0.0029。控制日龄后加入体重，残差平方和从162.1209降为79.9019。差值82.2191除以误差均方6.1463，得到部分 F 约为13.3770。模型整体 F 同时检验日龄和体重两项。
 
 ## 图4中的一万次模拟
 
@@ -40,6 +46,8 @@
 
 三种语言都设种子70，但随机数生成方式不同。R、Python、MATLAB 本次分别拒绝546、506、484次，各语言内部两种检验逐次一致。图4用 R 的 `mc$t_slope` 绘制，临界值是 t 分布的0.975分位数和 F 分布的0.95分位数。比较时保留软件精度，图上显示的数字已取近似。R 中 F 与斜率检验 t² 的最大绝对差约为 4.7×10⁻¹⁴，来自浮点舍入。练习脚本保留全部模拟对象。
 
+只把第四节的 alpha 从0.05改成0.10，重跑第四节。两种检验各多拒绝了多少次？再看 different_count 能否保持为0。
+
 ## 自己改一次
 
-先用盎司为单位运行原例。问题 8 用每盎司 28.3495 克进行换算。把乘数换成 0.0283495 就能改用千克，重跑本节。此时名称带 g 的对象按千克解释。预测同一人的收缩压时，斜率数值相对每克的结果变成多少倍？核对 `unit_check`，观察相关系数和拟合值。请保留 CSV 原始单位。
+先用盎司为单位运行原例。问题 8 用每盎司 28.3495 克进行换算。把乘数换成 0.0283495 就能改用千克，重跑本节。此时名称带 g 的对象按千克解释。体重系数改为每千克对应的变化后，数值是每克的多少倍？核对 `unit_check`，观察相关系数和拟合值。请保留 CSV 原始单位。
