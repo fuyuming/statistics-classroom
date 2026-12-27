@@ -98,6 +98,59 @@ transition_axis.legend()
 fig_transition.tight_layout()
 plt.show()
 
+# 只测了一个变量。把这列数和它的平方放进方程，两列的相关系数有多大？
+# 模型含截距，另有两列。用它们的相关系数 r 算每列的 VIF。
+raw_correlation_matrix = np.corrcoef(concentration_values, x2)
+r_raw = raw_correlation_matrix[0, 1]
+vif_raw = 1 / (1 - r_raw ** 2)
+r_raw
+vif_raw
+# 用12行浓度的均值作为新原点。先减均值，再平方。
+x_mean = concentration_values.mean()
+xc = concentration_values - x_mean
+xc2 = xc ** 2
+centered_correlation_matrix = np.corrcoef(xc, xc2)
+r_center = centered_correlation_matrix[0, 1]
+vif_center = 1 / (1 - r_center ** 2)
+x_mean
+r_center
+vif_center
+# 保留截距、一次项和平方项。逐行比较两次拟合值，再看最大绝对差。
+quad_center_design = pd.DataFrame({"intercept": 1, "xc": xc, "xc2": xc2})
+quad_center_model = sm.OLS(rate_values, quad_center_design)
+quad_center = quad_center_model.fit()
+quad_center_summary = quad_center.summary()
+quad_center_summary
+quad_center_coefficients = quad_center.params
+quad_center_coefficients
+quad_center_fitted = quad_center.fittedvalues
+quad_raw_fitted = quadratic_fit.fittedvalues
+quad_fitted_difference = quad_raw_fitted - quad_center_fitted
+quad_fitted_absolute_difference = np.abs(quad_fitted_difference)
+max_abs_fit_difference = np.max(quad_fitted_absolute_difference)
+quad_center_residual = rate_values - quad_center_fitted
+quad_center_rss = np.sum(quad_center_residual ** 2)
+max_abs_fit_difference
+quad_center_rss
+# 对照图4。先画原模型的橙色实线，再在原浓度轴上叠加中心化后的蓝色虚线。
+grid_centered = comparison_concentration - x_mean
+grid_centered_squared = grid_centered ** 2
+quad_center_grid_design = pd.DataFrame({"intercept": 1,
+                                        "xc": grid_centered,
+                                        "xc2": grid_centered_squared})
+curve_q_center = quad_center.predict(quad_center_grid_design)
+fig_centered, centered_axis = plt.subplots(figsize=(6, 4))
+centered_axis.scatter(concentration, rate, color="black", label="Observed")
+centered_axis.plot(comparison_concentration, quadratic_curve_rate_transition,
+                   color="darkorange", linewidth=3, label="Raw x, x²")
+centered_axis.plot(comparison_concentration, curve_q_center,
+                   color="royalblue", linestyle="--", linewidth=1, label="Centered xc, xc²")
+centered_axis.set(xlabel="Substrate concentration (ppm)",
+                  ylabel="Initial rate (counts/min/min)")
+centered_axis.legend()
+fig_centered.tight_layout()
+plt.show()
+
 # %% 问题3　K 已知和 K 要估计，差别在哪里？
 # 固定K时，先逐档计算 x、x² 和 x/(K+x)；拟合时K未知，会随参数更新而改变。
 unique_concentrations = concentration.unique()
@@ -168,7 +221,7 @@ half_V_1
 sat_at_011 = saturation_model(parameters_1, target_conc_011)
 sat_at_011
 
-# 对照图3，单独复算高斯－牛顿法的第一步。三种软件原本的迭代过程可以不同。
+# 对照图5，单独复算高斯－牛顿法的第一步。三种软件原本的迭代过程可以不同。
 # 每次固定另一个参数。scale_V 和 scale_K 是初速分别对 V、K 的变化率（偏导数）。
 # 两个公式的来历和0.06 ppm这一行的数字见 README。
 scale_V = initial_fraction
@@ -187,7 +240,7 @@ step1_fitted = saturation_model(step1_parameters, concentration_values)
 step1_residual = rate_values - step1_fitted
 step1_square = step1_residual ** 2
 step1_rss = np.sum(step1_square)
-# 对照图4第二组。这里用公式算变化率，nls 用数值近似。K 核对到小数点后六位。
+# 对照图6第二组。这里用公式算变化率，nls 用数值近似。K 核对到小数点后六位。
 # 比较 step1_rss 与 initial_rss，判断这一步有没有使12个残差的平方和下降。
 step1_V
 step1_K
@@ -253,7 +306,7 @@ row_5 = residual_table.iloc[row_5_index]
 row_6 = residual_table.iloc[row_6_index]
 row_5
 row_6
-# 像图5一样把六档浓度等距排开。unique 返回各档的浓度和每行所属的档号。
+# 像图7一样把六档浓度等距排开。unique 返回各档的浓度和每行所属的档号。
 levels_x, group_index = np.unique(concentration_values, return_inverse=True)
 n_levels = len(levels_x)
 ticks_x = np.arange(n_levels)
