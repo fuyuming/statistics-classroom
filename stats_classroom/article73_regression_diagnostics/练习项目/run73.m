@@ -166,7 +166,45 @@ xlabel('Theoretical quantile')
 ylabel('Standardized residual')
 % 对照图4。两端各只有少量点，单凭这张图难以判断尾部形状。
 
-%% 问题5　每次只拿掉一个人，斜率变化最大的是谁？
+%% 问题5　图5谁的杠杆值最大？图6谁对斜率的影响最大？
+% p=2 是截距和斜率两个参数；本例 n=9。两条线是常用参考线。
+parameter_count = numel(cf);
+leverage_reference = table(2 * parameter_count / n, 3 * parameter_count / n, ...
+    'VariableNames', {'two_p_over_n', 'three_p_over_n'});
+leverage_reference
+figure
+plot(ids, leverage, 'o')
+hold on
+yline(leverage_reference.two_p_over_n, '--', '2p/n')
+yline(leverage_reference.three_p_over_n, '--', '3p/n')
+ylim([0 0.72])
+text(ids, leverage, labels, 'VerticalAlignment', 'bottom')
+xlabel('Person')
+ylabel('Leverage')
+hold off
+
+% 从原表出发，每次只把9号或8号的总胆固醇增加0.10，再按原模型重拟合。
+% 线性回归中目标点自身的拟合值升幅应为杠杆值 h_i 乘以0.10。
+y_plus9 = y;
+y_plus9(9) = y_plus9(9) + 0.10;
+table_plus9 = d;
+table_plus9.y_plus = y_plus9;
+fit_plus9 = fitlm(table_plus9, 'y_plus ~ x_age_years');
+changed_fitted_9 = fit_plus9.Fitted;
+fit_rise_9 = changed_fitted_9 - fitted_values;
+y_plus8 = y;
+y_plus8(8) = y_plus8(8) + 0.10;
+table_plus8 = d;
+table_plus8.y_plus = y_plus8;
+fit_plus8 = fitlm(table_plus8, 'y_plus ~ x_age_years');
+changed_fitted_8 = fit_plus8.Fitted;
+fit_rise_8 = changed_fitted_8 - fitted_values;
+fit_rise_check = table([d.id(9); d.id(8)], [leverage(9); leverage(8)], ...
+    [fit_rise_9(9); fit_rise_8(8)], [leverage(9); leverage(8)] * 0.10, ...
+    'VariableNames', {'id', 'h_target', 'fit_rise', 'h_target_times_0_10'});
+fit_rise_check
+
+% 逐人暂时拿掉一人，斜率变化最大的是谁？这部分仍属于问题5的诊断实验。
 % 建立两列存放结果。第 i 次用编号不等于 i 的8行，每次都从 d 开始选。
 slopes_without = zeros(n, 1);
 intercepts_without = zeros(n, 1);
@@ -179,7 +217,7 @@ for i = 1:n
     slopes_without(i) = reduced_cf(2);
     intercepts_without(i) = reduced_cf(1);
 end
-% 对照图5，用全部9人的系数减去其余8人的系数。比较斜率差的绝对值。
+% 对照图6，用全部9人的系数减去其余8人的系数。比较斜率差的绝对值。
 slope_change = b1 - slopes_without;
 intercept_change = b0 - intercepts_without;
 change_size = abs(slope_change);
@@ -200,7 +238,6 @@ mean40_ci
 [one40, one40_ci] = predict(fit, new40, 'Prediction', 'observation', 'Alpha', 0.05);
 one40
 one40_ci
-
 %% 问题7　按拓展练习复算40岁处两个区间的端点
 age40 = new40.x_age_years;
 fitted40 = b0 + b1 * age40;
@@ -240,7 +277,7 @@ width_target_mean = target_mean_ci(2) - target_mean_ci(1);
 width_comparison = table(target_age, width40_mean, width_target_mean);
 width_comparison
 
-%% 问题9　图6的检验能发现哪种方差变化？
+%% 问题9　图9的检验能发现哪种方差变化？怎样核对其余 car 图？
 % 下面按 car::ncvTest(fit) 的默认经典正态得分检验复现。先将残差平方除以其均值 SSE/n。
 residual_mean_square = mean(squared_residuals);
 normalized_residual_squares = squared_residuals / residual_mean_square;
@@ -254,8 +291,24 @@ score_p = chi2cdf(score_chisq, 1, 'upper');
 score_chisq
 score_p
 % 9人未显示方差随拟合值变化的单向趋势。P 值大仍不能证明同方差。
+% 对照图7、8、10、11、12。先查9人的各项指标，再检查8号的单项和校正 P 值。
+external_studentized_df6 = residual_info.Studentized;
+external_studentized_abs = abs(external_studentized_df6);
+external_8_abs = external_studentized_abs(8);
+external_8_p = 2 * tcdf(-external_8_abs, 6);
+external_8_p_bonferroni = min(1, 9 * external_8_p);
+cook_core = fit.Diagnostics.CooksDistance;
+component_plus_residual = y - y_bar;
+diagnostic_core_values = table(d.id, leverage, component_plus_residual, ...
+    external_studentized_df6, external_studentized_abs, cook_core, ...
+    'VariableNames', {'id', 'leverage', 'component_plus_residual', ...
+    'external_studentized_df6', 'abs_external_studentized', 'Cook'});
+diagnostic_core_values
+bonferroni_8 = table(external_8_p, external_8_p_bonferroni, 6, ...
+    'VariableNames', {'raw_p', 'bonferroni_p_for_9', 'df'});
+bonferroni_8
 
-%% 问题10　图7的每条线来自多少个读数？
+%% 问题10　图13的每条线来自多少个读数？
 % 固定9个年龄，各自在拟合值上加独立正态误差。50列代表50组模拟资料。
 % 73是任选的随机种子。不同软件使用的随机数序列和密度平滑方式会有差异。
 rng(73)
@@ -283,7 +336,7 @@ ylabel('Density')
 hold off
 % 整体分布相似，还得看各年龄拟合得怎样。
 
-%% 问题11　对照图8、图9，分别看中心和散布
+%% 问题11　对照图14、图15，分别看中心和散布
 % 上图用原始残差看零线两侧的中心形状；下图看标准化残差绝对值的平方根。
 abs_standard = abs(rstandard_values);
 scale_location = sqrt(abs_standard);
@@ -295,16 +348,16 @@ yline(0, '--')
 text(fitted_values, residuals_fit, labels, 'VerticalAlignment', 'bottom')
 xlabel('Fitted value (mmol/L)')
 ylabel('Residual (mmol/L)')
-title('Figure 10  Residuals vs fitted values')
+title('Figure 14  Residuals vs fitted values')
 nexttile
 scatter(fitted_values, scale_location, 'filled')
 text(fitted_values, scale_location, labels, 'VerticalAlignment', 'bottom')
 xlabel('Fitted value (mmol/L)')
 ylabel('sqrt(abs(standardized residual))')
-title('Figure 11  Scale-location')
+title('Figure 15  Scale-location')
 % 3号和8号仍是原表编号。两图都只提供诊断线索，不能替代对研究设计的判断。
 
-%% 问题12　图10里的9个人，谁对整条直线的影响较大？
+%% 问题12　图16里的9个人，谁对整条直线的影响较大？
 % CooksDistance 给出各人的库克距离。用问题5的对照表比较对斜率的影响。
 diagnostics = fit.Diagnostics;
 cook_values = diagnostics.CooksDistance;
@@ -330,7 +383,7 @@ ylabel('Standardized residual')
 hold off
 % 为了对照原表，全部9人都标编号。注意7号和8号距横轴、纵轴的远近。
 
-%% 问题13　图11的8号为什么比图4更靠下？
+%% 问题13　图17的8号为什么比图4更靠下？
 % Studentized 使用逐人暂不纳入后估计的误差标准差，不同于问题4的 Standardized。
 external_values = residual_info.Studentized;
 external_values

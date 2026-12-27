@@ -176,8 +176,54 @@ for i in range(n):
 fig3.tight_layout()
 plt.show()
 
-# %% 问题5　每次暂时拿掉一人，斜率会变多少？
-# 逐行对应图5。每次从完整 d 开始，drop 只去掉指定的一个索引。
+# %% 问题5　图5谁的杠杆值最大？图6谁对斜率的影响最大？
+# 2p/n 与 3p/n 是本例 p=2 个模型参数、n=9 人时的参考线。
+parameter_count = len(fit.params)
+leverage_reference = pd.Series({"2p/n": 2 * parameter_count / n,
+                                "3p/n": 3 * parameter_count / n})
+leverage_reference
+fig_hat, ax_hat = plt.subplots(figsize=(6, 4))
+person_ids = np.arange(1, n + 1)
+ax_hat.scatter(person_ids, leverage)
+ax_hat.axhline(leverage_reference["2p/n"], color="orange", linestyle="--",
+            label="2p/n")
+ax_hat.axhline(leverage_reference["3p/n"], color="tomato", linestyle="--",
+            label="3p/n")
+ax_hat.set(xlabel="Person", ylabel="Leverage")
+ax_hat.legend()
+for i in range(n):
+    label = str(i + 1)
+    position = (i + 1, leverage.iloc[i])
+    ax_hat.annotate(label, position,
+                 xytext=(4, 3), textcoords="offset points")
+fig_hat.tight_layout()
+plt.show()
+
+# 从原表出发，每次只把9号或8号的总胆固醇增加0.10，再用原模型形式重拟合。
+# 线性回归中目标点自身的拟合值升幅应为 h_i × 0.10。
+y_plus9 = y.copy()
+y_plus9.iloc[8] += 0.10
+y_plus9_data = pd.DataFrame({"y_plus": y_plus9, "x_age_years": x})
+y_plus9_model = smf.ols("y_plus ~ x_age_years", data=y_plus9_data)
+y_plus9_fit = y_plus9_model.fit()
+y_plus8 = y.copy()
+y_plus8.iloc[7] += 0.10
+y_plus8_data = pd.DataFrame({"y_plus": y_plus8, "x_age_years": x})
+y_plus8_model = smf.ols("y_plus ~ x_age_years", data=y_plus8_data)
+y_plus8_fit = y_plus8_model.fit()
+changed_fitted_9 = y_plus9_fit.fittedvalues
+changed_fitted_8 = y_plus8_fit.fittedvalues
+fit_rise_9 = changed_fitted_9 - fitted_values
+fit_rise_8 = changed_fitted_8 - fitted_values
+fit_rise_check = pd.DataFrame({
+    "id": [d["id"].iloc[8], d["id"].iloc[7]],
+    "h_target": [leverage.iloc[8], leverage.iloc[7]],
+    "fit_rise": [fit_rise_9[8], fit_rise_8[7]],
+    "h_target_times_0.10": [leverage.iloc[8] * 0.10,
+                             leverage.iloc[7] * 0.10]})
+fit_rise_check
+
+# 逐行对应图6。每次从完整 d 开始，drop 只去掉指定的一个索引。
 slopes_without = np.empty(n)
 intercepts_without = np.empty(n)
 for i in range(n):
@@ -252,9 +298,9 @@ width_comparison = pd.Series({"age": target_age, "width40": width40_mean,
                               "width_target": width_target_mean})
 width_comparison
 
-# %% 问题9　图6的检验能发现哪种方差变化？
+# %% 问题9　图9的检验能发现哪种方差变化？怎样核对其余 car 图？
 # 这是 car::ncvTest(fit) 的默认经典正态得分检验。用常数列和拟合值解释残差平方。
-# robust=False 选原始得分检验，与图6一致。默认的稳健版本用另一种方式计算统计量。
+# robust=False 选原始得分检验，与图9一致。默认的稳健版本用另一种方式计算统计量。
 from statsmodels.stats.diagnostic import het_breuschpagan
 
 intercept_column = np.ones(n)
@@ -263,7 +309,7 @@ bp_result = het_breuschpagan(
     residuals_fit, constant_and_fitted, robust=False
 )
 bp_result
-# 前两项对应图6的卡方统计量和右尾 P 值，后两项是辅助回归的 F 统计量和 P 值。
+# 前两项对应图9的卡方统计量和右尾 P 值，后两项是辅助回归的 F 统计量和 P 值。
 bp_lm_stat, bp_lm_pvalue, bp_f_stat, bp_f_pvalue = bp_result
 score_chisq = bp_lm_stat
 score_p = bp_lm_pvalue
@@ -275,8 +321,30 @@ ncv_test_results = pd.Series({
 })
 ncv_test_results
 # 9人未显示方差随拟合值变化的单向趋势。P 值大仍不能证明同方差。
+# 对照图7、8、10、11、12。先查9人的各项指标，再检查8号的单项和校正 P 值。
+external_studentized_df6 = influence.resid_studentized_external
+external_studentized_abs = np.abs(external_studentized_df6)
+external_8_abs = external_studentized_abs[7]
+external_8_p = 2 * stats.t.sf(external_8_abs, df=6)
+external_8_p_bonferroni = min(1, 9 * external_8_p)
+cook_all = influence.cooks_distance
+cook_core = cook_all[0]
+component_plus_residual = y - y_bar
+diagnostic_core_values = pd.DataFrame({
+    "id": d["id"],
+    "leverage": leverage,
+    "component_plus_residual": component_plus_residual,
+    "external_studentized_df6": external_studentized_df6,
+    "abs_external_studentized": external_studentized_abs,
+    "Cook": cook_core,
+})
+diagnostic_core_values
+bonferroni_8 = pd.Series({"raw_p": external_8_p,
+                          "bonferroni_p_for_9": external_8_p_bonferroni,
+                          "df": 6})
+bonferroni_8
 
-# %% 问题10　图7的每条线来自多少个读数？
+# %% 问题10　图13的每条线来自多少个读数？
 # 每列保留原来的9个年龄。以拟合值为中心，加独立正态误差，模拟50列。
 # 73 是任选的随机种子。不同软件的随机数序列不同，逐条蓝线会有差异。
 rng = np.random.default_rng(73)
@@ -305,7 +373,7 @@ fig_sim.tight_layout()
 plt.show()
 # 绿线是实测分布。整体重叠不能判断每个年龄上的拟合是否合适。
 
-# %% 问题11　对照图8、图9，分别看中心和散布
+# %% 问题11　对照图14、图15，分别看中心和散布
 # 上图用原始残差看零线两侧的中心形状；下图用标准化残差绝对值的平方根看散布。
 abs_standard = np.abs(rstandard_values)
 scale_location = np.sqrt(abs_standard)
@@ -313,11 +381,11 @@ fig4, (ax4, ax5) = plt.subplots(2, 1, figsize=(6, 7), sharex=True)
 ax4.scatter(fitted_values, residuals_fit)
 ax4.axhline(0, color="grey", linestyle="--")
 ax4.set_ylabel("Residual (mmol/L)")
-ax4.set_title("Figure 10  Residuals vs fitted values")
+ax4.set_title("Figure 14  Residuals vs fitted values")
 ax5.scatter(fitted_values, scale_location)
 ax5.set_xlabel("Fitted value (mmol/L)")
 ax5.set_ylabel("sqrt(abs(standardized residual))")
-ax5.set_title("Figure 11  Scale-location")
+ax5.set_title("Figure 15  Scale-location")
 for i in range(n):
     label = str(i + 1)
     ax4.annotate(label, (fitted_values.iloc[i], residuals_fit.iloc[i]),
@@ -328,7 +396,7 @@ fig4.tight_layout()
 plt.show()
 # 3号和8号仍是原表编号。两图都只提供诊断线索，不能替代对研究设计的判断。
 
-# %% 问题12　图10里的9个人，谁对整条直线的影响较大？
+# %% 问题12　图16里的9个人，谁对整条直线的影响较大？
 # 第一项是各人的库克距离，第二项是配套的近似概率，此处只拿距离画等值线。
 cook_result = influence.cooks_distance
 cook_result
@@ -358,7 +426,7 @@ fig_cook.tight_layout()
 plt.show()
 # 为了对照原表，这里给全部9人编号。比较库克距离与问题5的斜率差绝对值。
 
-# %% 问题13　图11的8号为什么比图4更靠下？
+# %% 问题13　图17的8号为什么比图4更靠下？
 # 外部学生化残差按每个人暂不纳入后的误差标准差计算，仍按原顺序查看。
 external_values = influence.resid_studentized_external
 external_values
