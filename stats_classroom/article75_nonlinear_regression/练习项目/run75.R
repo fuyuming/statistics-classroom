@@ -1,5 +1,5 @@
-# 统计课堂74　拟合出来是曲线，就一定是非线性回归吗？（UTF-8）
-# 先打开同目录的统计课堂74.Rproj。只用 R 自带的函数，按问题1至6依次运行。
+# 统计课堂75　从线性回归到非线性回归：拟合出来是曲线，就一定是非线性回归吗？（UTF-8）
+# 先打开同目录的统计课堂75.Rproj。只用 R 自带的函数，按问题1至6依次运行。
 # 原始数据为 datasets::Puromycin 中 treated 的12条初速。浓度单位 ppm，初速为 counts/min/min。
 # 数值留在工作空间，图在 Plots。用 Rscript 跑完整脚本时，图默认写入当前目录的 Rplots.pdf。
 
@@ -111,7 +111,7 @@ initial_pair <- initial_square[3] + initial_square[4]
 initial_pair
 initial_rss <- sum(initial_square)
 initial_rss
-# nls 按非线性最小二乘法一起调整 V、K。先看图3完整输出和末尾收敛信息。
+# nls 按非线性最小二乘法一起调整 V、K。先看图4的R原生完整输出和末尾收敛信息。
 # trace=TRUE 会从 start1 起点显示迭代；新手可先观察前5轮RSS怎样下降，再看最终sat。
 sat <- nls(rate ~ V * conc/(K + conc),
            data = d, start = start1,
@@ -149,7 +149,7 @@ step1_fitted <- step1_parameters[["V"]] * x / (step1_parameters[["K"]] + x)
 step1_residual <- y - step1_fitted
 step1_square <- step1_residual^2
 step1_rss <- sum(step1_square)
-# 对照图3第二组。这里用公式算变化率，nls 用数值近似。K 核对到小数点后六位。
+# 对照图4第二组。这里用公式算变化率，nls 用数值近似。K 核对到小数点后六位。
 # 比较 step1_rss 与 initial_rss，判断这一步有没有使12个残差的平方和下降。
 step1_V
 step1_K
@@ -190,14 +190,14 @@ row_5 <- residual_table[5, ]
 row_6 <- residual_table[6, ]
 row_5
 row_6
-# 对全体记录先逐个平方再求和，对照图2与图3。第5条和第6条各自又怎样变化？
+# 对全体记录先逐个平方再求和，对照图2与图4。第5条和第6条各自又怎样变化？
 squares_q <- res_q^2
 squares_s <- res_s^2
 quadratic_rss <- sum(squares_q)
 saturation_rss <- sum(squares_s)
 quadratic_rss
 saturation_rss
-# 与图4一样按浓度从低到高等距放置。同档两次读数共用一个横坐标。
+# 与图5一样按浓度从低到高等距放置。同档两次读数共用一个横坐标。
 level_id <- match(x, levels_x)
 ticks_x <- seq_along(levels_x)
 limits_y <- c(-42, 32)
@@ -216,7 +216,7 @@ abline(h = 0, lty = 2)
 par(old_plot)
 
 # 问题6　两条曲线在0.80、1.10、1.50 ppm处各给出怎样的估计？ ----
-# 沿用问题2的浓度网格，叠加米氏曲线，对照正文图5。
+# 沿用问题2的浓度网格，叠加米氏曲线，对照正文图6。
 curve_s <- predict(sat, newdata = grid_d)
 all_rates <- c(y, curve_q, curve_s)
 limits_rate <- range(all_rates)
@@ -229,7 +229,7 @@ legend_types <- c(2, 1)
 legend_colors <- c("#b74921", "#017470")
 legend("bottomright", legend = legend_names, lty = legend_types,
        col = legend_colors, lwd = 2, bty = "n")
-# 对照图6。第二次只把下一行第一个目标从0.80改成0.22，再运行本节。
+# 对照图7。第二次只把下一行第一个目标从0.80改成0.22，再运行本节。
 target <- c(0.80, 1.10, 1.50)
 new_d <- data.frame(conc = target)
 new_d$x2 <- target^2

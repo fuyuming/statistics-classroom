@@ -1,4 +1,4 @@
-% 统计课堂74　非线性回归（UTF-8）
+% 统计课堂75　从线性回归到非线性回归：拟合出来是曲线，就一定是非线性回归吗？（UTF-8）
 % 数据来源：R datasets::Puromycin 的 treated 组12条记录。
 % conc 是底物浓度（ppm），rate 是反应初速（counts/min/min）；6档浓度各2条，非12个独立生物样本。
 % 需要 MATLAB 基础函数 fminsearch；不需要额外工具箱。Current Folder 请设为本练习项目。
@@ -154,7 +154,7 @@ step1_fitted = step1_parameters(1) * concentration ...
 step1_residual = rate - step1_fitted;
 step1_square = step1_residual.^2;
 step1_rss = sum(step1_square);
-% 对照图3第二组。这里用公式算变化率，nls 用数值近似。K 核对到小数点后六位。
+% 对照图4第二组。这里用公式算变化率，nls 用数值近似。K 核对到小数点后六位。
 % 比较 step1_rss 与 initial_rss，判断这一步有没有使12个残差的平方和下降。
 % 短格式可能把 K 显示为0.0638，工作区中的数仍保留计算精度。
 step1_V

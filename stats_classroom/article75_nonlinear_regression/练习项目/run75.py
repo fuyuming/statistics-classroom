@@ -1,4 +1,4 @@
-# 统计课堂74　非线性回归（UTF-8）
+# 统计课堂75　从线性回归到非线性回归：拟合出来是曲线，就一定是非线性回归吗？（UTF-8）
 # 数据来源：R datasets::Puromycin 的 treated 组12条记录；rate 为 counts/min/min，conc 为 ppm。
 # conc 的6个水平各有2条记录；它们不是12个独立生物样本，也不是处理效果比较。
 # 依赖：pandas、numpy、scipy、statsmodels、matplotlib（见 requirements.txt）。
@@ -187,7 +187,7 @@ step1_fitted = saturation_model(step1_parameters, concentration_values)
 step1_residual = rate_values - step1_fitted
 step1_square = step1_residual ** 2
 step1_rss = np.sum(step1_square)
-# 对照图3第二组。这里用公式算变化率，nls 用数值近似。K 核对到小数点后六位。
+# 对照图4第二组。这里用公式算变化率，nls 用数值近似。K 核对到小数点后六位。
 # 比较 step1_rss 与 initial_rss，判断这一步有没有使12个残差的平方和下降。
 step1_V
 step1_K
@@ -253,7 +253,7 @@ row_5 = residual_table.iloc[row_5_index]
 row_6 = residual_table.iloc[row_6_index]
 row_5
 row_6
-# 像图4一样把六档浓度等距排开。unique 返回各档的浓度和每行所属的档号。
+# 像图5一样把六档浓度等距排开。unique 返回各档的浓度和每行所属的档号。
 levels_x, group_index = np.unique(concentration_values, return_inverse=True)
 n_levels = len(levels_x)
 ticks_x = np.arange(n_levels)
