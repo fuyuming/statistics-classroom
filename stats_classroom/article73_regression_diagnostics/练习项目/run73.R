@@ -168,7 +168,7 @@ one40 <- predict(fit, newdata = new40,
   interval = "prediction", level = 0.95)
 one40
 
-# 问题7　从式（7）至式（9）逐步复算区间 ----
+# 问题7　按拓展练习复算40岁处两个区间的端点 ----
 age40 <- new40$x
 fitted40 <- b0 + b1 * age40
 distance40 <- age40 - x_bar
@@ -207,7 +207,7 @@ width_target_mean <- target_mean[1, "upr"] - target_mean[1, "lwr"]
 width_comparison <- data.frame(target_age, width40_mean, width_target_mean)
 width_comparison
 
-# 问题9　图8的检验究竟检查哪一种方差变化？ ----
+# 问题9　图6的检验究竟检查哪一种方差变化？ ----
 # 包名和函数名之间用两个冒号。先查看整个原生结果，第二行说明用了拟合值。
 variance_test <- car::ncvTest(fit)
 variance_test
@@ -218,7 +218,7 @@ score_p <- variance_test$p
 score_chisq
 score_p
 
-# 问题10　图9的50条模拟曲线来自哪里？ ----
+# 问题10　图7的50条模拟曲线来自哪里？ ----
 # 固定随机种子，便于在同一版本中重复。每组固定9个年龄并模拟9个新读数。
 set.seed(73)
 # panel 设为 FALSE 以便逐张看。保留 Q-Q 斜线，隐藏平滑线的置信带。
@@ -232,7 +232,7 @@ plots <- plot(checks)
 plots$PP_CHECK
 # 绿线来自实测，蓝线来自模拟。位置、宽窄相似仍不能判断逐人的配对。
 
-# 问题11　图10的两个点怎样移到图11？ ----
+# 问题11　图8的两个点怎样移到图9？ ----
 # NCV 横轴是拟合值，纵轴是有正负的原始残差。绿线概括附近的中心。
 plots$NCV
 # 用问题4的内部标准化残差去掉正负，再开方。比较3、8号两个位置。
@@ -242,7 +242,7 @@ scale_location
 # 纵轴看偏离大小。3号和8号都高。关注绿线是否水平，不要求靠近零。
 plots$HOMOGENEITY
 
-# 问题12　图12的绿色虚线和点旁的编号有什么不同？ ----
+# 问题12　图10的绿色虚线和点旁的编号有什么不同？ ----
 # 横轴是杠杆值，纵轴是标准化残差。标号方便回查原记录，不能照着删人。
 plots$OUTLIERS
 # 先取9个人各自的库克距离，回到问题5比较“影响全部拟合值”和“影响斜率”。
@@ -257,7 +257,7 @@ cook_reference <- qf(0.5, parameter_count, df_residual)
 cook_reference
 # 参考值按一位小数标在绿虚线旁。不要和文中排球研究使用的4/人数混用。
 
-# 问题13　图13的8号为什么比图4更靠下？ ----
+# 问题13　图11的8号为什么比图4更靠下？ ----
 # QQ 的纵轴用外部学生化残差，按大小与理论分位数配对。
 plots$QQ
 external_values <- rstudent(fit)
@@ -271,4 +271,4 @@ root_8 <- sqrt(remaining[8])
 scale_8 <- s_without_8 * root_8
 external_8 <- residuals_fit[8] / scale_8
 external_8
-# 对照图4、图13。小样本的外部学生化残差即使在正态误差下也有较重的尾部。
+# 对照图4、图11。小样本的外部学生化残差即使在正态误差下也有较重的尾部。

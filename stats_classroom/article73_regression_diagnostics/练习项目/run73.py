@@ -214,7 +214,7 @@ mean40
 one40
 prediction40_summary
 
-# %% 问题7　用式（7）至式（9）的中间量核对两组端点
+# %% 问题7　按拓展练习复算40岁处两个区间的端点
 age40 = new40.at[0, "x_age_years"]
 fitted40 = b0 + b1 * age40
 distance40 = age40 - x_bar
@@ -252,9 +252,9 @@ width_comparison = pd.Series({"age": target_age, "width40": width40_mean,
                               "width_target": width_target_mean})
 width_comparison
 
-# %% 问题9　图8的检验能发现哪种方差变化？
+# %% 问题9　图6的检验能发现哪种方差变化？
 # 这是 car::ncvTest(fit) 的默认经典正态得分检验。用常数列和拟合值解释残差平方。
-# robust=False 选原始得分检验，与图8一致。默认的稳健版本用另一种方式计算统计量。
+# robust=False 选原始得分检验，与图6一致。默认的稳健版本用另一种方式计算统计量。
 from statsmodels.stats.diagnostic import het_breuschpagan
 
 intercept_column = np.ones(n)
@@ -263,7 +263,7 @@ bp_result = het_breuschpagan(
     residuals_fit, constant_and_fitted, robust=False
 )
 bp_result
-# 前两项对应图8的卡方统计量和右尾 P 值，后两项是辅助回归的 F 统计量和 P 值。
+# 前两项对应图6的卡方统计量和右尾 P 值，后两项是辅助回归的 F 统计量和 P 值。
 bp_lm_stat, bp_lm_pvalue, bp_f_stat, bp_f_pvalue = bp_result
 score_chisq = bp_lm_stat
 score_p = bp_lm_pvalue
@@ -276,7 +276,7 @@ ncv_test_results = pd.Series({
 ncv_test_results
 # 9人未显示方差随拟合值变化的单向趋势。P 值大仍不能证明同方差。
 
-# %% 问题10　图9的每条线来自多少个读数？
+# %% 问题10　图7的每条线来自多少个读数？
 # 每列保留原来的9个年龄。以拟合值为中心，加独立正态误差，模拟50列。
 # 73 是任选的随机种子。不同软件的随机数序列不同，逐条蓝线会有差异。
 rng = np.random.default_rng(73)
@@ -305,7 +305,7 @@ fig_sim.tight_layout()
 plt.show()
 # 绿线是实测分布。整体重叠不能判断每个年龄上的拟合是否合适。
 
-# %% 问题11　对照图10、图11，分别看中心和散布
+# %% 问题11　对照图8、图9，分别看中心和散布
 # 上图用原始残差看零线两侧的中心形状；下图用标准化残差绝对值的平方根看散布。
 abs_standard = np.abs(rstandard_values)
 scale_location = np.sqrt(abs_standard)
@@ -328,7 +328,7 @@ fig4.tight_layout()
 plt.show()
 # 3号和8号仍是原表编号。两图都只提供诊断线索，不能替代对研究设计的判断。
 
-# %% 问题12　图12里的9个人，谁对整条直线的影响较大？
+# %% 问题12　图10里的9个人，谁对整条直线的影响较大？
 # 第一项是各人的库克距离，第二项是配套的近似概率，此处只拿距离画等值线。
 cook_result = influence.cooks_distance
 cook_result
@@ -358,7 +358,7 @@ fig_cook.tight_layout()
 plt.show()
 # 为了对照原表，这里给全部9人编号。比较库克距离与问题5的斜率差绝对值。
 
-# %% 问题13　图13的8号为什么比图4更靠下？
+# %% 问题13　图11的8号为什么比图4更靠下？
 # 外部学生化残差按每个人暂不纳入后的误差标准差计算，仍按原顺序查看。
 external_values = influence.resid_studentized_external
 external_values

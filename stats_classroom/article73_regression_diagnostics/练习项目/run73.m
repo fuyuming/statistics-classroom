@@ -201,7 +201,7 @@ mean40_ci
 one40
 one40_ci
 
-%% 问题7　从式（7）到式（9）核对两种区间
+%% 问题7　按拓展练习复算40岁处两个区间的端点
 age40 = new40.x_age_years;
 fitted40 = b0 + b1 * age40;
 distance40 = age40 - x_bar;
@@ -240,7 +240,7 @@ width_target_mean = target_mean_ci(2) - target_mean_ci(1);
 width_comparison = table(target_age, width40_mean, width_target_mean);
 width_comparison
 
-%% 问题9　图8的检验能发现哪种方差变化？
+%% 问题9　图6的检验能发现哪种方差变化？
 % 下面按 car::ncvTest(fit) 的默认经典正态得分检验复现。先将残差平方除以其均值 SSE/n。
 residual_mean_square = mean(squared_residuals);
 normalized_residual_squares = squared_residuals / residual_mean_square;
@@ -255,7 +255,7 @@ score_chisq
 score_p
 % 9人未显示方差随拟合值变化的单向趋势。P 值大仍不能证明同方差。
 
-%% 问题10　图9的每条线来自多少个读数？
+%% 问题10　图7的每条线来自多少个读数？
 % 固定9个年龄，各自在拟合值上加独立正态误差。50列代表50组模拟资料。
 % 73是任选的随机种子。不同软件使用的随机数序列和密度平滑方式会有差异。
 rng(73)
@@ -283,7 +283,7 @@ ylabel('Density')
 hold off
 % 整体分布相似，还得看各年龄拟合得怎样。
 
-%% 问题11　对照图10、图11，分别看中心和散布
+%% 问题11　对照图8、图9，分别看中心和散布
 % 上图用原始残差看零线两侧的中心形状；下图看标准化残差绝对值的平方根。
 abs_standard = abs(rstandard_values);
 scale_location = sqrt(abs_standard);
@@ -304,7 +304,7 @@ ylabel('sqrt(abs(standardized residual))')
 title('Figure 11  Scale-location')
 % 3号和8号仍是原表编号。两图都只提供诊断线索，不能替代对研究设计的判断。
 
-%% 问题12　图12里的9个人，谁对整条直线的影响较大？
+%% 问题12　图10里的9个人，谁对整条直线的影响较大？
 % CooksDistance 给出各人的库克距离。用问题5的对照表比较对斜率的影响。
 diagnostics = fit.Diagnostics;
 cook_values = diagnostics.CooksDistance;
@@ -330,7 +330,7 @@ ylabel('Standardized residual')
 hold off
 % 为了对照原表，全部9人都标编号。注意7号和8号距横轴、纵轴的远近。
 
-%% 问题13　图13的8号为什么比图4更靠下？
+%% 问题13　图11的8号为什么比图4更靠下？
 % Studentized 使用逐人暂不纳入后估计的误差标准差，不同于问题4的 Standardized。
 external_values = residual_info.Studentized;
 external_values
