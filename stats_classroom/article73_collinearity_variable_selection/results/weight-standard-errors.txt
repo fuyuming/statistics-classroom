@@ -1,0 +1,54 @@
+> options(width = 96, digits = 8)
+
+> adult_raw <- read.csv("adult_bp.csv")
+
+> keep <- complete.cases(adult_raw)
+
+> adult <- adult_raw[keep, ]
+
+> n_adult <- nrow(adult)
+
+> n_adult
+[1] 951
+
+> full <- lm(sbp ~ age + weight + bmi + height, data = adult)
+
+> full_summary <- summary(full)
+
+> full_table <- coef(full_summary)
+
+> full_table
+                Estimate   Std. Error     t value      Pr(>|t|)
+(Intercept) 137.34214584 36.410521378  3.77204557 1.7197292e-04
+age           0.43272498  0.029236513 14.80084107 9.7210729e-45
+weight        0.37071158  0.205009637  1.80826418 7.0882844e-02
+bmi          -0.50930117  0.578189554 -0.88085501 3.7862003e-01
+height       -0.30287004  0.216926305 -1.39618862 1.6298523e-01
+
+> se_full <- full_table["weight", "Std. Error"]
+
+> se_full
+[1] 0.20500964
+
+> fit_weight <- lm(sbp ~ age + height + weight, data = adult)
+
+> weight_summary <- summary(fit_weight)
+
+> weight_table <- coef(weight_summary)
+
+> weight_table
+                Estimate  Std. Error    t value      Pr(>|t|)
+(Intercept) 106.27356253 9.037013259 11.7598104 6.7317403e-30
+age           0.43371225 0.029211565 14.8472786 5.4894267e-45
+height       -0.11844331 0.056740255 -2.0874652 3.7112922e-02
+weight        0.19142400 0.024516087  7.8080977 1.5346124e-14
+
+> se_weight <- weight_table["weight", "Std. Error"]
+
+> se_weight
+[1] 0.024516087
+
+> se_ratio <- se_full/se_weight
+
+> se_ratio
+[1] 8.3622496
