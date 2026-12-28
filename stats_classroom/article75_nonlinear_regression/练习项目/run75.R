@@ -76,7 +76,7 @@ legend("bottomright", legend = first_names, lty = first_types,
        col = first_colors, lwd = 2, bty = "n")
 
 # 只测了一个变量。把这列数和它的平方放进方程，两列的相关系数有多大？
-# 模型含截距，另有两列。用它们的相关系数 r 算每列的 VIF。
+# 对照练习图A。含截距，另有浓度和浓度平方两列。用 r 算 VIF，观察换原点前后的变化。
 r_raw <- cor(x, d$x2)
 vif_raw <- 1 / (1 - r_raw^2)
 raw_pair <- c(r = r_raw, VIF = vif_raw)
@@ -106,7 +106,7 @@ quad_center_residual <- y - quad_center_fitted
 quad_center_rss <- sum(quad_center_residual^2)
 max_abs_fit_difference
 quad_center_rss
-# 对照图4。先画原模型的橙色实线，再在原浓度轴上叠加中心化后的蓝色虚线。
+# 对照练习图B。先画原模型的橙色实线，再在原浓度轴上叠加中心化后的蓝色虚线。
 grid_centered <- grid_x - x_mean
 grid_centered_squared <- grid_centered^2
 grid_centered_data <- data.frame(xc = grid_centered, xc2 = grid_centered_squared)
@@ -161,7 +161,7 @@ initial_pair <- initial_square[3] + initial_square[4]
 initial_pair
 initial_rss <- sum(initial_square)
 initial_rss
-# nls 按非线性最小二乘法一起调整 V、K。先看图6的R原生完整输出和末尾收敛信息。
+# nls 按非线性最小二乘法一起调整 V、K。先看图4的R原生完整输出和末尾收敛信息。
 # trace=TRUE 会从 start1 起点显示迭代；新手可先观察前5轮RSS怎样下降，再看最终sat。
 sat <- nls(rate ~ V * conc/(K + conc),
            data = d, start = start1,
@@ -180,7 +180,7 @@ half_V_1
 sat_at_011 <- V_1 * x0 / (K_1 + x0)
 sat_at_011
 
-# 对照图5，单独复算高斯－牛顿法的第一步。三种软件原本的迭代过程可以不同。
+# 对照图3，单独复算高斯－牛顿法的第一步。三种软件原本的迭代过程可以不同。
 # 每次固定另一个参数。scale_V 和 scale_K 是初速分别对 V、K 的变化率（偏导数）。
 # 两个公式的来历和0.06 ppm这一行的数字见 README。
 scale_V <- initial_fraction
@@ -199,7 +199,7 @@ step1_fitted <- step1_parameters[["V"]] * x / (step1_parameters[["K"]] + x)
 step1_residual <- y - step1_fitted
 step1_square <- step1_residual^2
 step1_rss <- sum(step1_square)
-# 对照图6第二组。这里用公式算变化率，nls 用数值近似。K 核对到小数点后六位。
+# 对照图4第二组。这里用公式算变化率，nls 用数值近似。K 核对到小数点后六位。
 # 比较 step1_rss 与 initial_rss，判断这一步有没有使12个残差的平方和下降。
 step1_V
 step1_K
@@ -240,14 +240,14 @@ row_5 <- residual_table[5, ]
 row_6 <- residual_table[6, ]
 row_5
 row_6
-# 对全体记录先逐个平方再求和，对照图2与图6。第5条和第6条各自又怎样变化？
+# 对全体记录先逐个平方再求和，对照图2与图4。第5条和第6条各自又怎样变化？
 squares_q <- res_q^2
 squares_s <- res_s^2
 quadratic_rss <- sum(squares_q)
 saturation_rss <- sum(squares_s)
 quadratic_rss
 saturation_rss
-# 与图7一样按浓度从低到高等距放置。同档两次读数共用一个横坐标。
+# 与图5一样按浓度从低到高等距放置。同档两次读数共用一个横坐标。
 level_id <- match(x, levels_x)
 ticks_x <- seq_along(levels_x)
 limits_y <- c(-42, 32)
@@ -266,7 +266,7 @@ abline(h = 0, lty = 2)
 par(old_plot)
 
 # 问题6　两条曲线在0.80、1.10、1.50 ppm处各给出怎样的估计？ ----
-# 沿用问题2的浓度网格，叠加米氏曲线，对照正文图8。
+# 沿用问题2的浓度网格，叠加米氏曲线，对照正文图6。
 curve_s <- predict(sat, newdata = grid_d)
 all_rates <- c(y, curve_q, curve_s)
 limits_rate <- range(all_rates)
@@ -279,7 +279,7 @@ legend_types <- c(2, 1)
 legend_colors <- c("#b74921", "#017470")
 legend("bottomright", legend = legend_names, lty = legend_types,
        col = legend_colors, lwd = 2, bty = "n")
-# 对照图9。第二次只把下一行第一个目标从0.80改成0.22，再运行本节。
+# 对照图7。第二次只把下一行第一个目标从0.80改成0.22，再运行本节。
 target <- c(0.80, 1.10, 1.50)
 new_d <- data.frame(conc = target)
 new_d$x2 <- target^2

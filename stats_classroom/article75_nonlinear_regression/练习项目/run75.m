@@ -85,7 +85,7 @@ legend('Observed', 'Linear', 'Quadratic', '0.80 ppm', 'Location', 'best')
 hold off
 
 % 只测了一个变量。把这列数和它的平方放进方程，两列的相关系数有多大？
-% 模型含截距，另有两列。用它们的相关系数 r 算每列的 VIF。
+% 对照练习图A。含截距，另有浓度和浓度平方两列。用 r 算 VIF，观察换原点前后的变化。
 raw_correlation_matrix = corrcoef(concentration, x2);
 r_raw = raw_correlation_matrix(1, 2);
 vif_raw = 1 / (1 - r_raw^2);
@@ -113,7 +113,7 @@ quad_center_residual = rate - quad_center_fitted;
 quad_center_rss = sum(quad_center_residual.^2);
 max_abs_fit_difference
 quad_center_rss
-% 对照图4。先画原模型的橙色实线，再在原浓度轴上叠加中心化后的蓝色虚线。
+% 对照练习图B。先画原模型的橙色实线，再在原浓度轴上叠加中心化后的蓝色虚线。
 grid_centered = comparison_concentration - x_mean;
 grid_centered_squared = grid_centered.^2;
 grid_centered_n = length(comparison_concentration);
@@ -183,7 +183,7 @@ half_V_1
 sat_at_011 = V_1 * target_conc_011 / (K_1 + target_conc_011);
 sat_at_011
 
-% 对照图5，单独复算高斯－牛顿法的第一步。三种软件原本的迭代过程可以不同。
+% 对照图3，单独复算高斯－牛顿法的第一步。三种软件原本的迭代过程可以不同。
 % 每次固定另一个参数。scale_V 和 scale_K 是初速分别对 V、K 的变化率（偏导数）。
 % 两个公式的来历和0.06 ppm这一行的数字见 README。
 scale_V = initial_fraction;
@@ -202,7 +202,7 @@ step1_fitted = step1_parameters(1) * concentration ...
 step1_residual = rate - step1_fitted;
 step1_square = step1_residual.^2;
 step1_rss = sum(step1_square);
-% 对照图6第二组。这里用公式算变化率，nls 用数值近似。K 核对到小数点后六位。
+% 对照图4第二组。这里用公式算变化率，nls 用数值近似。K 核对到小数点后六位。
 % 比较 step1_rss 与 initial_rss，判断这一步有没有使12个残差的平方和下降。
 % 短格式可能把 K 显示为0.0638，工作区中的数仍保留计算精度。
 step1_V
